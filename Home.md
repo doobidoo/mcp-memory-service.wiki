@@ -113,17 +113,17 @@ Create periodic memory maintenance routines:
 
 ### Core Guides
 1. **[Memory Cleanup Example](./Memory-Cleanup-Example)** - Learn how to maintain a clean, organized memory database
-2. **[Tag System Migration and Management](./Tag-System-Migration)** - Comprehensive guide to organizing memories with tags
-3. **[Building a React Dashboard](./React-Dashboard-Guide)** - Create a visual interface for your memories
-4. **[Performance Optimization](./Performance-Optimization)** - Make your memory service lightning fast
+2. **[Tag System Migration and Management](./Tag-System-Migration-and-Management)** - Comprehensive guide to organizing memories with tags
+3. **[Building a React Dashboard](./Building-a-React-Dashboard-for-MCP-Memory-Service)** - Create a visual interface for your memories
+4. **[Performance Optimization](./Performance-Optimization-‐-From-8‐10s-to-Under-1s)** - Make your memory service lightning fast
 
 ### Technical Deep Dives
-1. **[Timestamp Precision Fix](./Timestamp-Precision-Fix)** - How natural language time queries work
-2. **[Debugging MCP Protocol](./Debugging-MCP-Protocol)** - Troubleshooting guide for common issues
-3. **[Query Time Tracking](./Query-Time-Tracking)** - Implementation case study
+1. **[Timestamp Precision Fix](./Timestamp-Precision-Fix-and-Time‐Based-Recall)** - How natural language time queries work
+2. **[Debugging MCP Protocol](./Debugging-MCP-Protocol-Issues)** - Troubleshooting guide for common issues
+3. **[Query Time Tracking](./Real‐World-Query-Time-Tracking-Implementationg)** - Implementation case study
 
 ### Advanced Features
-1. **[Memory Re-tagging System](./Memory-Retagging-System)** - Three-phase approach to organization
+1. **[Memory Re-tagging System](./Memory-Re‐tagging-and-Organization-System)** - Three-phase approach to organization
 2. **[Integration Patterns](./Integration-Patterns)** - Connect with other tools and services
 3. **[Best Practices](./Best-Practices)** - Tips for effective memory management
 
