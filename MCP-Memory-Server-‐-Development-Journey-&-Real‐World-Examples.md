@@ -3,13 +3,13 @@
 > *A collection of real conversations and debugging sessions that shaped the MCP Memory Server project*
 
 ## Table of Contents
-1. [[Introduction](https://claude.ai/chat/58077dfb-0a2d-44ec-8eff-c0d95d78c1a0#introduction)](#introduction)
-2. [[The Architecture Pivot](https://claude.ai/chat/58077dfb-0a2d-44ec-8eff-c0d95d78c1a0#the-architecture-pivot)](#the-architecture-pivot)
-3. [[The Tool Registration Breakthrough](https://claude.ai/chat/58077dfb-0a2d-44ec-8eff-c0d95d78c1a0#the-tool-registration-breakthrough)](#the-tool-registration-breakthrough)
-4. [[The "Never Executes" Debugging Marathon](https://claude.ai/chat/58077dfb-0a2d-44ec-8eff-c0d95d78c1a0#the-never-executes-debugging-marathon)](#the-never-executes-debugging-marathon)
-5. [[The Lazy Loading Discovery](https://claude.ai/chat/58077dfb-0a2d-44ec-8eff-c0d95d78c1a0#the-lazy-loading-discovery)](#the-lazy-loading-discovery)
-6. [[Project Completion & Success Metrics](https://claude.ai/chat/58077dfb-0a2d-44ec-8eff-c0d95d78c1a0#project-completion--success-metrics)](#project-completion--success-metrics)
-7. [[Key Learnings & Best Practices](https://claude.ai/chat/58077dfb-0a2d-44ec-8eff-c0d95d78c1a0#key-learnings--best-practices)](#key-learnings--best-practices)
+1. [Introduction](#introduction)
+2. [The Architecture Pivot](#the-architecture-pivot)
+3. [The Tool Registration Breakthrough](#the-tool-registration-breakthrough)
+4. [The "Never Executes" Debugging Marathon](#the-never-executes-debugging-marathon)
+5. [The Lazy Loading Discovery](#the-lazy-loading-discovery)
+6. [Project Completion & Success Metrics](#project-completion--success-metrics)
+7. [Key Learnings & Best Practices](#key-learnings--best-practices)
 
 ---
 
