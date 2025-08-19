@@ -142,6 +142,7 @@ Create periodic memory maintenance routines:
 1. **[Memory Re-tagging System](./Memory-Re‐tagging-and-Organization-System)** - Three-phase approach to organization
 2. **[Integration Patterns](./Integration-Patterns)** - Connect with other tools and services
 3. **[Best Practices](./Best-Practices)** - Tips for effective memory management
+4. **[Ngrok Connectivity Guide](./Ngrok-Connectivity-Guide)** - Secure external access for remote clients
 
 ## 💡 Use Case Examples
 
