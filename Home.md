@@ -127,6 +127,7 @@ Transform your development workflow with intelligent memory that:
 
 ### 🆕 New Guides & Features
 - **[🧠 Claude Code Memory Awareness Guide](./Claude-Code-Memory-Awareness-Guide)** - **NEW!** Complete guide to intelligent development with Phase 1 & 2
+- **[🔧 Claude Code Hooks Installation Guide](./Claude-Code-Hooks-Installation-Guide)** - **NEW!** Step-by-step installation and testing of memory awareness hooks
 - **[⚡ Claude Code Quick Reference](./Claude-Code-Quick-Reference)** - **NEW!** Essential commands, configuration, and troubleshooting
 - **[🔍 Debugging Case Study](./DEBUGGING-CASE-STUDY)** - How we went from crisis to v5.0.4 
 - **[🧠 CLAUDE.md Memory Pattern](./CLAUDE.md-MEMORY-PATTERN)** - Our innovative 3-layer context system
@@ -135,9 +136,10 @@ Transform your development workflow with intelligent memory that:
 
 ### 🌟 Featured Guides  
 1. **[🧠 Claude Code Memory Awareness Guide](./Claude-Code-Memory-Awareness-Guide)** - **MUST READ!** Complete workflow guide for intelligent development with memory-aware coding
-2. **[⚡ Claude Code Quick Reference](./Claude-Code-Quick-Reference)** - **START HERE!** Essential commands, setup, and troubleshooting for immediate productivity
-3. **[🔍 Debugging Case Study](./DEBUGGING-CASE-STUDY)** - Real-world debugging journey from production failure to major improvements
-4. **[🧠 CLAUDE.md Memory Pattern](./CLAUDE.md-MEMORY-PATTERN)** - Revolutionary context management for AI development (65% token reduction!)
+2. **[🔧 Claude Code Hooks Installation Guide](./Claude-Code-Hooks-Installation-Guide)** - **NEW!** Complete installation and testing guide for memory awareness hooks system
+3. **[⚡ Claude Code Quick Reference](./Claude-Code-Quick-Reference)** - **START HERE!** Essential commands, setup, and troubleshooting for immediate productivity
+4. **[🔍 Debugging Case Study](./DEBUGGING-CASE-STUDY)** - Real-world debugging journey from production failure to major improvements
+5. **[🧠 CLAUDE.md Memory Pattern](./CLAUDE.md-MEMORY-PATTERN)** - Revolutionary context management for AI development (65% token reduction!)
 
 ### Core Guides
 1. **[Memory Cleanup Example](./Memory-Cleanup-Example)** - Learn how to maintain a clean, organized memory database
