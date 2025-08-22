@@ -146,9 +146,10 @@ Transform your development workflow with intelligent memory that:
 4. **[Performance Optimization](./Performance-Optimization-‐-From-8‐10s-to-Under-1s)** - Make your memory service lightning fast
 
 ### Technical Deep Dives
-1. **[Timestamp Precision Fix](./Timestamp-Precision-Fix-and-Time‐Based-Recall)** - How natural language time queries work
-2. **[Debugging MCP Protocol](./Debugging-MCP-Protocol-Issues)** - Troubleshooting guide for common issues
-3. **[Query Time Tracking](./Real‐World-Query-Time-Tracking-Implementationg)** - Implementation case study
+1. **[🔧 Troubleshooting Guide](./TROUBLESHOOTING)** - **NEW!** Comprehensive solutions for deployment, database, and service issues
+2. **[Timestamp Precision Fix](./Timestamp-Precision-Fix-and-Time‐Based-Recall)** - How natural language time queries work
+3. **[Debugging MCP Protocol](./Debugging-MCP-Protocol-Issues)** - Troubleshooting guide for common issues
+4. **[Query Time Tracking](./Real‐World-Query-Time-Tracking-Implementationg)** - Implementation case study
 
 ### Advanced Features
 1. **[Memory Re-tagging System](./Memory-Re‐tagging-and-Organization-System)** - Three-phase approach to organization
@@ -322,6 +323,7 @@ Stay tuned for upcoming features:
 
 ## 📞 Getting Help
 
+- **🔧 Troubleshooting**: Start with our comprehensive [Troubleshooting Guide](./TROUBLESHOOTING) for common deployment and service issues
 - **Issues**: Report bugs and request features on [GitHub Issues](https://github.com/doobidoo/mcp-memory-service/issues)
 - **Discussions**: Join the community in [GitHub Discussions](https://github.com/doobidoo/mcp-memory-service/discussions)
 - **Documentation**: Check the [README](https://github.com/doobidoo/mcp-memory-service) for setup instructions
