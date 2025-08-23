@@ -56,6 +56,7 @@ Essential guides to get you productive quickly:
 | **[Installation Guide](./01-Installation-Guide)** | Complete setup for all platforms and backends |
 | **[Platform Setup Guide](./02-Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
 | **[Integration Guide](./03-Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
+| **[Claude Code Commands & Hooks](./Claude-Code-Commands-Wiki)** | Complete guide to commands and automatic memory hooks |
 
 ### Advanced Topics
 For power users and complex deployments:
