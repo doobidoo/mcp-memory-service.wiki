@@ -141,7 +141,12 @@ Transform your development workflow with intelligent memory that:
 4. **[🔍 Debugging Case Study](./DEBUGGING-CASE-STUDY)** - Real-world debugging journey from production failure to major improvements
 5. **[🧠 CLAUDE.md Memory Pattern](./CLAUDE.md-MEMORY-PATTERN)** - Revolutionary context management for AI development (65% token reduction!)
 
-### Core Guides
+### 🚀 Setup & Installation Guides
+1. **[📋 Installation Guide](./Installation-Guide)** - **COMPREHENSIVE!** Single source for all installation methods, platforms, and use cases
+2. **[🖥️ Platform Setup Guide](./Platform-Setup-Guide)** - Platform-optimized instructions for Windows, macOS, and Linux
+3. **[🔗 Integration Guide](./Integration-Guide)** - Complete guide for Claude Desktop, Claude Code, VS Code, and other IDE integrations
+
+### Core Guides  
 1. **[Memory Cleanup Example](./Memory-Cleanup-Example)** - Learn how to maintain a clean, organized memory database
 2. **[Tag System Migration and Management](./Tag-System-Migration-and-Management)** - Comprehensive guide to organizing memories with tags
 3. **[Building a React Dashboard](./Building-a-React-Dashboard-for-MCP-Memory-Service)** - Create a visual interface for your memories
