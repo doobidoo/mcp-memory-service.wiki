@@ -251,7 +251,7 @@ systemctl restart mcp-memory-service
 
 ### Getting help
 If you're still having issues:
-1. Check the [Troubleshooting Guide](./TROUBLESHOOTING.md)
+1. Check the [Troubleshooting Guide](./07-TROUBLESHOOTING)
 2. Search existing [GitHub issues](https://github.com/doobidoo/mcp-memory-service/issues)
 3. Create a new issue with:
    - Operating system and Python version

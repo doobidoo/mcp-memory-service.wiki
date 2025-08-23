@@ -53,27 +53,27 @@ Essential guides to get you productive quickly:
 
 | Guide | Description |
 |-------|-------------|
-| **[Installation Guide](./Installation-Guide)** | Complete setup for all platforms and backends |
-| **[Platform Setup Guide](./Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
-| **[Integration Guide](./Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
+| **[Installation Guide](./01-Installation-Guide)** | Complete setup for all platforms and backends |
+| **[Platform Setup Guide](./02-Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
+| **[Integration Guide](./03-Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
 
 ### Advanced Topics
 For power users and complex deployments:
 
 | Guide | Description |
 |-------|-------------|
-| **[Advanced Configuration](./Advanced-Configuration)** | Integration patterns, best practices, workflows |
-| **[Performance Optimization](./Performance-Optimization)** | Speed up queries, optimize resources, scaling |
-| **[Development Reference](./Development-Reference)** | Claude Code hooks, API reference, debugging |
+| **[Advanced Configuration](./04-Advanced-Configuration)** | Integration patterns, best practices, workflows |
+| **[Performance Optimization](./05-Performance-Optimization)** | Speed up queries, optimize resources, scaling |
+| **[Development Reference](./06-Development-Reference)** | Claude Code hooks, API reference, debugging |
 
 ### Help & Reference
 When you need answers:
 
 | Resource | Description |
 |----------|-------------|
-| **[Troubleshooting](./TROUBLESHOOTING)** | Common issues and solutions |
-| **[FAQ](./FAQ)** | Frequently asked questions |
-| **[Examples](./Examples)** | Practical code examples and workflows |
+| **[Troubleshooting](./07-TROUBLESHOOTING)** | Common issues and solutions |
+| **[FAQ](./08-FAQ)** | Frequently asked questions |
+| **[Examples](./09-Examples)** | Practical code examples and workflows |
 
 ---
 
@@ -125,10 +125,10 @@ When you need answers:
 ## 🚦 Getting Help
 
 ### Quick Support
-- **Installation issues?** → [Installation Guide](./Installation-Guide)
-- **Can't find something?** → [FAQ](./FAQ)
-- **Service not working?** → [Troubleshooting](./TROUBLESHOOTING)
-- **Need examples?** → [Examples](./Examples)
+- **Installation issues?** → [Installation Guide](./01-Installation-Guide)
+- **Can't find something?** → [FAQ](./08-FAQ)
+- **Service not working?** → [Troubleshooting](./07-TROUBLESHOOTING)
+- **Need examples?** → [Examples](./09-Examples)
 
 ### Community & Support
 - **GitHub Issues**: [Report bugs](https://github.com/doobidoo/mcp-memory-service/issues)
