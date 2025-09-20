@@ -73,6 +73,46 @@ Restart Claude Desktop and look for the memory tools in the tool list. You shoul
 }
 ```
 
+**Remote Server Configuration:**
+
+For connecting Claude Desktop to a remote MCP Memory Service instance (running on a VPS, server, or different machine), use the HTTP-to-MCP bridge:
+
+```json
+{
+  "mcpServers": {
+    "memory": {
+      "command": "node",
+      "args": ["/path/to/mcp-memory-service/examples/http-mcp-bridge.js"],
+      "env": {
+        "MCP_MEMORY_HTTP_ENDPOINT": "https://your-server:8000/api",
+        "MCP_MEMORY_API_KEY": "your-secure-api-key"
+      }
+    }
+  }
+}
+```
+
+**Setup Steps:**
+1. Download [`examples/http-mcp-bridge.js`](https://github.com/doobidoo/mcp-memory-service/blob/main/examples/http-mcp-bridge.js) to your local machine
+2. Replace `/path/to/mcp-memory-service/examples/http-mcp-bridge.js` with the actual file path
+3. Replace `https://your-server:8000/api` with your server's endpoint
+4. Replace `your-secure-api-key` with your actual API key
+5. Restart Claude Desktop
+
+**Configuration Options:**
+- `MCP_MEMORY_HTTP_ENDPOINT`: Remote server API endpoint
+- `MCP_MEMORY_API_KEY`: Authentication token
+- `MCP_MEMORY_AUTO_DISCOVER`: Enable mDNS service discovery (`true`/`false`)
+- `MCP_MEMORY_PREFER_HTTPS`: Prefer HTTPS over HTTP when discovering (`true`/`false`)
+
+**Troubleshooting Remote Connections:**
+- **Connection refused**: Verify server is running and accessible, check firewall rules
+- **SSL issues**: Bridge automatically accepts self-signed certificates
+- **Auth failed**: Verify API key is correctly set on both server and bridge
+- **No logs**: Bridge logs appear in Claude Desktop's console/stderr
+
+Complete examples: [`claude-desktop-http-config.json`](https://github.com/doobidoo/mcp-memory-service/blob/main/examples/claude-desktop-http-config.json)
+
 ---
 
 ## 💻 Claude Code Integration
