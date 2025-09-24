@@ -19,11 +19,46 @@ Guide to optimizing MCP Memory Service for maximum performance and scalability.
 
 | Backend | Read Time | Use Case | Pros | Cons |
 |---------|-----------|----------|------|------|
+| **Hybrid** ⚡ | ~5ms | **Production (Recommended)** | **Best of both worlds**, Fast reads, Cloud sync | Requires Cloudflare config |
 | **SQLite-vec** | ~5ms | Development, Single-user | Lightning fast, No network, No limits | Local only, No sharing |
 | **ChromaDB** | ~15ms | Multi-client local | Fast, Multi-client support | More memory usage |
-| **Cloudflare** | 50-500ms+ | Production, Multi-device | Global sync, High availability | Network latency |
+| **Cloudflare** | 50-500ms+ | Legacy cloud-only | Global sync, High availability | Network latency |
 
 #### Detailed Backend Analysis
+
+**Hybrid (SQLite-vec + Cloudflare)** ⚡🌟 **RECOMMENDED**
+```bash
+export MCP_MEMORY_STORAGE_BACKEND=hybrid
+export MCP_HYBRID_SYNC_INTERVAL=300  # 5 minutes
+export MCP_HYBRID_BATCH_SIZE=50
+```
+- **Performance**: ~5ms read time (SQLite-vec speed)
+- **Write Speed**: ~5ms (immediate to SQLite-vec, async to Cloudflare)
+- **Architecture**: Write-through cache with background sync
+- **Best for**: **Production environments**, multi-device workflows, best user experience
+- **Benefits**:
+  - ✅ **Lightning-fast operations** - All reads/writes use SQLite-vec
+  - ✅ **Cloud persistence** - Automatic background sync to Cloudflare
+  - ✅ **Multi-device sync** - Access memories across all devices
+  - ✅ **Graceful degradation** - Works offline, syncs when online
+  - ✅ **Zero user-facing latency** - Cloud operations happen in background
+- **Requirements**: Cloudflare credentials (falls back to SQLite-only if missing)
+- **Configuration Options**:
+  ```bash
+  # Sync timing
+  MCP_HYBRID_SYNC_INTERVAL=300        # Background sync every 5 minutes
+  MCP_HYBRID_BATCH_SIZE=50            # Sync 50 operations at a time
+  MCP_HYBRID_MAX_QUEUE_SIZE=1000      # Maximum pending operations
+
+  # Health monitoring
+  MCP_HYBRID_ENABLE_HEALTH_CHECKS=true
+  MCP_HYBRID_HEALTH_CHECK_INTERVAL=60
+  MCP_HYBRID_SYNC_ON_STARTUP=true
+
+  # Fallback behavior
+  MCP_HYBRID_FALLBACK_TO_PRIMARY=true
+  MCP_HYBRID_WARN_ON_SECONDARY_FAILURE=true
+  ```
 
 **SQLite-vec (Local Storage)** 🏃‍♂️💨
 ```bash
