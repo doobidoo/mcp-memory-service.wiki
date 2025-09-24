@@ -4,6 +4,7 @@ Guide to optimizing MCP Memory Service for maximum performance and scalability.
 
 ## Table of Contents
 - [Quick Wins](#quick-wins)
+  - [Backend Performance Comparison](#1-choose-the-right-backend)
 - [Database Optimization](#database-optimization)
 - [Query Performance](#query-performance)
 - [Memory Management](#memory-management)
@@ -13,19 +14,61 @@ Guide to optimizing MCP Memory Service for maximum performance and scalability.
 ## Quick Wins
 
 ### 1. Choose the Right Backend
+
+#### Performance Comparison
+
+| Backend | Read Time | Use Case | Pros | Cons |
+|---------|-----------|----------|------|------|
+| **SQLite-vec** | ~5ms | Development, Single-user | Lightning fast, No network, No limits | Local only, No sharing |
+| **ChromaDB** | ~15ms | Multi-client local | Fast, Multi-client support | More memory usage |
+| **Cloudflare** | 50-500ms+ | Production, Multi-device | Global sync, High availability | Network latency |
+
+#### Detailed Backend Analysis
+
+**SQLite-vec (Local Storage)** 🏃‍♂️💨
 ```bash
-# SQLite-vec (Recommended for single-client)
 export MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
-# Average read time: ~5ms
-
-# ChromaDB (For multi-client)
-export MCP_MEMORY_STORAGE_BACKEND=chroma
-# Average read time: ~15ms
-
-# Cloudflare (For distributed/production)
-export MCP_MEMORY_STORAGE_BACKEND=cloudflare
-# Network dependent
 ```
+- **Performance**: ~5ms average read time
+- **Latency**: Zero network latency - direct disk I/O
+- **Throughput**: Unlimited operations (no rate limits)
+- **Best for**: Development, testing, speed-critical applications, offline usage
+- **Limitations**: Single machine only, manual backup required
+
+**ChromaDB (Local Multi-client)** 🔄
+```bash
+export MCP_MEMORY_STORAGE_BACKEND=chroma
+```
+- **Performance**: ~15ms average read time
+- **Latency**: Low - local HTTP API calls
+- **Throughput**: High with connection pooling
+- **Best for**: Team development, local multi-client scenarios
+- **Limitations**: Higher memory usage, single machine
+
+**Cloudflare (Cloud Storage)** 🌐
+```bash
+export MCP_MEMORY_STORAGE_BACKEND=cloudflare
+```
+- **Performance**: 50-500ms+ (network dependent)
+- **Latency**: Variable based on geographic distance to edge
+- **Throughput**: Limited by API rate limits (generous but present)
+- **Architecture**: Multiple API calls required (D1 + Vectorize)
+- **Best for**: Production, multi-device sync, team sharing, automatic backups
+- **Limitations**: Network dependency, higher latency, API costs
+
+#### Performance Factors for Cloudflare
+
+**Network Latency Components**:
+- Geographic distance to nearest Cloudflare edge
+- API request/response overhead
+- Multiple service coordination (D1 database + Vectorize embeddings)
+- Internet connection quality and stability
+
+**Optimization Tips**:
+- Use regions closest to your location
+- Implement client-side caching for frequently accessed memories
+- Batch operations when possible
+- Consider hybrid approach (SQLite-vec for speed + Cloudflare for sync)
 
 ### 2. Enable HTTP/HTTPS for Better Performance
 ```bash
