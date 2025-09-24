@@ -32,7 +32,7 @@
 │  │ MCP Memory      ││                ││ MCP Memory      │  │
 │  │ Service         ││                ││ Service         │  │
 │  └─────────────────┘│                │└─────────────────┘  │
-│           ↕          │                │          ↕           │
+│           ↕         │                │          ↕          │
 │  ┌─────────────────┐│                │┌─────────────────┐  │
 │  │ sqlite_vec      ││                ││ sqlite_vec      │  │
 │  │ (Local Backup)  ││                ││ (Local Backup)  │  │
