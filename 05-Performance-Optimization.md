@@ -5,6 +5,7 @@ Guide to optimizing MCP Memory Service for maximum performance and scalability.
 ## Table of Contents
 - [Quick Wins](#quick-wins)
   - [Backend Performance Comparison](#1-choose-the-right-backend)
+  - [⚠️ Critical: Cloudflare Service Limitations](#️-critical-cloudflare-service-limitations)
 - [Database Optimization](#database-optimization)
 - [Query Performance](#query-performance)
 - [Memory Management](#memory-management)
@@ -89,7 +90,7 @@ export MCP_MEMORY_STORAGE_BACKEND=cloudflare
 - **Throughput**: Limited by API rate limits (generous but present)
 - **Architecture**: Multiple API calls required (D1 + Vectorize)
 - **Best for**: Production, multi-device sync, team sharing, automatic backups
-- **Limitations**: Network dependency, higher latency, API costs
+- **Limitations**: Network dependency, higher latency, API costs, **service limits** (see below)
 
 #### Performance Factors for Cloudflare
 
@@ -104,6 +105,214 @@ export MCP_MEMORY_STORAGE_BACKEND=cloudflare
 - Implement client-side caching for frequently accessed memories
 - Batch operations when possible
 - Consider hybrid approach (SQLite-vec for speed + Cloudflare for sync)
+
+### ⚠️ Critical: Cloudflare Service Limitations
+
+**Unlike SQLite-vec which has unlimited capacity, Cloudflare has strict service limits that can cause sync failures if not handled properly.**
+
+#### Hard Service Limits
+
+| Service | Limit | SQLite-vec | Impact |
+|---------|-------|------------|---------|
+| **D1 Database** | 10 GB per database | Unlimited | ❌ **Hard stop** - No more memories can be stored |
+| **Vectorize Index** | 5 million vectors | Unlimited | ❌ **Hard stop** - No more embeddings can be created |
+| **Metadata per vector** | 10 KB per entry | Unlimited | ❌ **Skip memories** with large metadata |
+| **Filter query size** | 2 KB per query | Unlimited | ❌ **Query failures** for complex filters |
+| **String index size** | 64 bytes truncated | Unlimited | ⚠️ **Data truncation** in search metadata |
+| **Batch operations** | 200,000 vectors max | Unlimited | ⚠️ **Slower bulk imports** |
+
+#### Capacity Planning Guidelines
+
+**Memory Count Estimation**:
+```python
+# Typical memory sizes
+average_content_size = 500    # bytes (typical note)
+average_metadata_size = 200   # bytes (tags + timestamps)
+embedding_size = 384 * 4      # bytes (768 floats for bge-base-en-v1.5)
+
+# D1 storage per memory ≈ 700 bytes
+# Vectorize storage per memory ≈ 1.5 KB
+
+# Estimated limits:
+max_memories_d1 = 10_GB / 700_bytes ≈ 15_million_memories
+max_memories_vectorize = 5_million_vectors  # Hard limit
+
+# Practical limit: 5 million memories (Vectorize constraint)
+```
+
+**Warning Thresholds** (implemented in hybrid backend):
+- **80% capacity** (4M memories): Warning alerts start
+- **95% capacity** (4.75M memories): Critical alerts, consider action
+- **100% capacity** (5M memories): New memories rejected
+
+#### Impact on Different Backends
+
+**Cloudflare-only Backend** (`cloudflare`):
+```bash
+export MCP_MEMORY_STORAGE_BACKEND=cloudflare
+```
+❌ **High Risk**: Hits limits directly
+- No local fallback when limits reached
+- All operations become slower near limits
+- Risk of data loss if limits exceeded unexpectedly
+- Manual intervention required to continue service
+
+**Hybrid Backend** (`hybrid`) ⚡ **RECOMMENDED**:
+```bash
+export MCP_MEMORY_STORAGE_BACKEND=hybrid
+```
+✅ **Protected**: Intelligent limit handling
+- **Pre-sync validation**: Rejects oversized memories before sync
+- **Capacity monitoring**: Real-time tracking with warnings
+- **Graceful degradation**: Continues working locally when cloud limits hit
+- **Smart error handling**: Distinguishes temporary vs permanent failures
+- **Automatic fallback**: Falls back to SQLite-only mode if needed
+
+#### Limit Protection Features (Hybrid Backend)
+
+The hybrid backend includes comprehensive protection against Cloudflare limits:
+
+**1. Pre-sync Validation**
+```python
+# Automatically validates before syncing to Cloudflare
+if metadata_size > 10_KB:
+    logger.warning("Memory metadata too large, skipping Cloudflare sync")
+    # Memory stays in local SQLite-vec only
+```
+
+**2. Capacity Monitoring**
+```bash
+# Check current capacity usage
+claude /memory-health
+
+# Expected output:
+# Cloudflare Capacity:
+#   Vectors: 3.2M / 5M (64% - OK)
+#   Warnings: None
+#   Status: Healthy
+```
+
+**3. Intelligent Error Handling**
+```python
+# Permanent limit errors → No retry (saves resources)
+# Temporary network errors → Exponential backoff retry
+# Quota exceeded → Skip and log, continue with local storage
+```
+
+**4. Configuration Options**
+```bash
+# Monitoring thresholds (hybrid backend only)
+export MCP_CLOUDFLARE_WARNING_THRESHOLD=80   # Warn at 80%
+export MCP_CLOUDFLARE_CRITICAL_THRESHOLD=95  # Critical at 95%
+
+# Batch size limits
+export MCP_HYBRID_BATCH_SIZE=50              # Conservative batch size
+export MCP_HYBRID_MAX_QUEUE_SIZE=1000        # Limit memory usage
+```
+
+#### Recommendations by Usage Scale
+
+**Small Scale** (< 100K memories):
+```bash
+# Any backend works fine
+export MCP_MEMORY_STORAGE_BACKEND=hybrid  # Best performance + safety
+```
+
+**Medium Scale** (100K - 1M memories):
+```bash
+# Hybrid recommended for performance + limit protection
+export MCP_MEMORY_STORAGE_BACKEND=hybrid
+export MCP_HYBRID_ENABLE_HEALTH_CHECKS=true
+```
+
+**Large Scale** (1M - 4M memories):
+```bash
+# Hybrid with monitoring essential
+export MCP_MEMORY_STORAGE_BACKEND=hybrid
+export MCP_HYBRID_SYNC_INTERVAL=600         # Longer intervals
+export MCP_HYBRID_BATCH_SIZE=25             # Smaller batches
+export MCP_CLOUDFLARE_WARNING_THRESHOLD=70  # Earlier warnings
+```
+
+**Enterprise Scale** (4M+ memories):
+```bash
+# Approaching Cloudflare limits - monitor closely
+export MCP_MEMORY_STORAGE_BACKEND=hybrid
+export MCP_HYBRID_SYNC_INTERVAL=900         # Conservative sync
+export MCP_HYBRID_BATCH_SIZE=10             # Small batches
+export MCP_CLOUDFLARE_WARNING_THRESHOLD=60  # Early warnings
+export MCP_CLOUDFLARE_CRITICAL_THRESHOLD=80 # Early critical alerts
+
+# Consider database partitioning strategies
+```
+
+#### Monitoring Cloudflare Limits
+
+**Built-in Monitoring** (hybrid backend):
+```bash
+# Real-time capacity check
+curl https://localhost:8443/api/health
+
+# Detailed capacity information
+curl https://localhost:8443/api/capacity
+
+# Sync service status
+curl https://localhost:8443/api/sync/status
+```
+
+**Manual Capacity Checks**:
+```bash
+# Cloudflare Dashboard
+# → D1 Database → View size
+# → Vectorize Index → View vector count
+
+# Or via API
+curl -X GET "https://api.cloudflare.com/client/v4/accounts/{account}/d1/database/{db}/stats" \
+  -H "Authorization: Bearer {token}"
+```
+
+#### What to Do When Approaching Limits
+
+**At 80% Capacity** (Warning):
+1. **Monitor closely**: Check capacity daily
+2. **Optimize data**: Remove old/duplicate memories
+3. **Plan migration**: Consider multiple Cloudflare accounts or alternative storage
+
+**At 95% Capacity** (Critical):
+1. **Immediate action required**
+2. **Stop non-essential sync**: Pause bulk imports
+3. **Archive old data**: Move historical memories to separate storage
+4. **Prepare fallback**: Ensure hybrid backend can operate in SQLite-only mode
+
+**At 100% Capacity** (Limit Reached):
+- **Cloudflare-only**: Service becomes read-only
+- **Hybrid**: Continues working locally, stops syncing to cloud
+
+#### Alternative Strategies for Scale
+
+**Multiple Cloudflare Accounts**:
+```bash
+# Partition by user, team, or time period
+export CLOUDFLARE_ACCOUNT_ID_PRIMARY=account1
+export CLOUDFLARE_ACCOUNT_ID_ARCHIVE=account2
+```
+
+**Tiered Storage Architecture**:
+```python
+# Hot data: Recent memories (< 30 days) → Cloudflare
+# Warm data: Older memories (30-365 days) → Archive Cloudflare account
+# Cold data: Historical memories (> 1 year) → S3 or similar
+```
+
+**Data Lifecycle Management**:
+```bash
+# Automatic archiving
+export MCP_AUTO_ARCHIVE_DAYS=365
+export MCP_ARCHIVE_BACKEND=s3
+export MCP_DELETE_ARCHIVED_LOCAL=false  # Keep local copies
+```
+
+> **💡 Key Takeaway**: Always use the **hybrid backend** for production deployments. It provides the performance of SQLite-vec with the persistence of Cloudflare, plus intelligent protection against service limits that can cause data loss or service interruption.
 
 ### 2. Enable HTTP/HTTPS for Better Performance
 ```bash
