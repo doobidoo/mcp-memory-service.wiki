@@ -23,7 +23,8 @@ claude /memory-health  # Test it works!
 #### 📚 Wiki Contents
 - **[Installation Guide](#installation-guide)** - Complete setup instructions
 - **[Command Reference](#command-reference)** - All 5 commands with examples
-- **[Memory Awareness Hooks](#memory-awareness-hooks)** - Automatic background memory system
+- **[Natural Memory Triggers v7.1.0](#natural-memory-triggers-v710)** - Intelligent automatic memory system
+- **[Memory Awareness Hooks](#memory-awareness-hooks)** - Legacy automatic background memory system
 - **[Usage Examples](#usage-examples)** - Real-world workflows
 - **[Commands vs MCP Server vs Hooks](#commands-vs-mcp-server-vs-hooks)** - Which approach to choose
 - **[Troubleshooting](#troubleshooting)** - Common issues and solutions
@@ -287,9 +288,114 @@ claude /memory-health --fix-issues
 
 ---
 
+## Natural Memory Triggers v7.1.0
+
+### Overview - Intelligent Automatic Memory System
+
+**Natural Memory Triggers v7.1.0** represents the latest evolution of Claude Code memory awareness, providing **intelligent automatic memory retrieval** that understands when you need context from your development history.
+
+> **🆕 Latest Release!** This is the recommended memory awareness system. For legacy hooks information, see [Memory Awareness Hooks](#memory-awareness-hooks) below.
+
+#### 🧠 **How Natural Memory Triggers Work**
+
+Unlike manual commands or basic hooks, Natural Memory Triggers use **advanced semantic analysis** to automatically detect when Claude should retrieve relevant memories:
+
+**Intelligent Pattern Detection**:
+- ✅ "What approach did we use for authentication?" → **Automatic architecture context**
+- ✅ "How did we handle similar errors before?" → **Automatic debugging history**
+- ✅ "What were the main decisions we made?" → **Automatic decision context**
+- ✅ "Similar to what we implemented earlier..." → **Automatic implementation patterns**
+
+#### ⚡ **Multi-Tier Performance System**
+
+Natural Memory Triggers use a sophisticated three-tier processing architecture:
+
+| Tier | Latency | Processing | Use Case |
+|------|---------|------------|----------|
+| **Instant** | < 50ms | Pattern matching, cache checks | Common memory-seeking phrases |
+| **Fast** | < 150ms | Lightweight semantic analysis | Topic shifts, question patterns |
+| **Intensive** | < 500ms | Deep semantic understanding | Complex context analysis |
+
+#### 🎮 **CLI Management Integration**
+
+Natural Memory Triggers work seamlessly alongside manual commands, with real-time management:
+
+```bash
+# Check trigger system status
+node ~/.claude/hooks/memory-mode-controller.js status
+
+# Adjust sensitivity for your workflow
+node ~/.claude/hooks/memory-mode-controller.js sensitivity 0.7
+
+# Switch performance profiles
+node ~/.claude/hooks/memory-mode-controller.js profile balanced
+```
+
+#### 🔄 **Command + Trigger Integration**
+
+**Best of Both Worlds**: Use manual commands when you need specific control, let triggers handle automatic context:
+
+```bash
+# Manual memory operations (explicit control)
+claude /memory-store "Specific architectural decision about OAuth"
+claude /memory-search --tags "oauth,security"
+
+# Automatic trigger detection (seamless context)
+# Simply ask: "What security considerations did we discuss for OAuth?"
+# → Triggers automatically detect and provide relevant context
+```
+
+#### 🎯 **Performance Profiles for Different Workflows**
+
+Choose the right profile for your current work:
+
+```bash
+# Quick coding sessions - minimal interruption
+node memory-mode-controller.js profile speed_focused
+
+# General development work - balanced performance (recommended)
+node memory-mode-controller.js profile balanced
+
+# Architecture/research work - maximum context awareness
+node memory-mode-controller.js profile memory_aware
+
+# Let the system learn your preferences
+node memory-mode-controller.js profile adaptive
+```
+
+#### 📊 **Trigger Accuracy & Performance**
+
+**Real-World Performance Metrics**:
+- ✅ **85%+ trigger accuracy** for memory-seeking pattern detection
+- ✅ **<50ms response time** for instant analysis tier
+- ✅ **<150ms response time** for fast semantic analysis
+- ✅ **<5ms cache performance** with LRU management
+- ✅ **Zero user-facing latency** with background processing
+
+#### 🚀 **Installation & Setup**
+
+**Quick Installation**:
+```bash
+# Install Natural Memory Triggers v7.1.0
+cd mcp-memory-service/claude-hooks
+./install-natural-triggers.sh
+
+# Test installation
+node test-natural-triggers.js
+node memory-mode-controller.js status
+```
+
+**Zero-Restart Setup**: Natural Memory Triggers install and activate without requiring Claude Code restart.
+
+#### 🔗 **Complete Documentation**
+
+For comprehensive setup, configuration, troubleshooting, and advanced features, see our **[Natural Memory Triggers v7.1.0 Complete Guide](./Natural-Memory-Triggers-v7.1.0)**.
+
+---
+
 ## Memory Awareness Hooks
 
-### Overview - Automatic Background Memory System
+### Overview - Legacy Automatic Background Memory System
 
 **Memory Awareness Hooks** transform Claude Code into a **memory-aware development assistant** that automatically maintains perfect context across all interactions without any manual intervention.
 

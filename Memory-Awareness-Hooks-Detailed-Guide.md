@@ -2,13 +2,49 @@
 
 This is the comprehensive guide for Claude Code Memory Awareness Hooks, providing detailed installation, configuration, troubleshooting, and architecture information.
 
+> **🆕 Natural Memory Triggers v7.1.0 Available!** This guide covers the foundational memory hooks system. For the latest intelligent trigger detection with automatic pattern recognition, see our **[Natural Memory Triggers v7.1.0 Guide](./Natural-Memory-Triggers-v7.1.0)** which builds upon this foundation with 85%+ trigger accuracy and multi-tier performance.
+
 ## Table of Contents
+- [Evolution to Natural Memory Triggers](#evolution-to-natural-memory-triggers)
 - [Architecture](#architecture)
 - [Installation Methods](#installation-methods)
 - [Configuration Details](#configuration-details)
 - [Troubleshooting](#troubleshooting)
 - [Advanced Usage](#advanced-usage)
 - [Development](#development)
+
+## Evolution to Natural Memory Triggers
+
+The memory awareness system has evolved significantly:
+
+### 📈 **From Basic Hooks to Intelligent Triggers**
+
+| Feature | Memory Hooks (Legacy) | Natural Memory Triggers v7.1.0 |
+|---------|----------------------|--------------------------------|
+| **Activation** | Manual session events | Automatic pattern detection |
+| **Intelligence** | Static rule-based | AI-powered semantic analysis |
+| **Performance** | Single processing tier | Multi-tier optimization (50ms/150ms/500ms) |
+| **Management** | JSON file editing | CLI controller with real-time updates |
+| **Learning** | Fixed behavior | Adaptive user preference learning |
+| **Context** | Basic project detection | Git-integrated repository awareness |
+
+### 🚀 **Upgrade Path**
+
+For new installations, we recommend **[Natural Memory Triggers v7.1.0](./Natural-Memory-Triggers-v7.1.0)** which provides:
+
+- ✅ **Intelligent Trigger Detection**: Automatic memory retrieval with 85%+ accuracy
+- ✅ **CLI Management**: Real-time configuration without editing files
+- ✅ **Performance Optimization**: Multi-tier processing for optimal response times
+- ✅ **Git Integration**: Repository-aware context for enhanced relevance
+
+### 📚 **When to Use This Guide**
+
+This guide remains relevant for:
+- Understanding the foundational architecture
+- Troubleshooting legacy hook installations
+- Custom hook development
+- Advanced integration scenarios
+- Educational purposes and system understanding
 
 ## Architecture
 

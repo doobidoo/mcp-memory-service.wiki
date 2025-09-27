@@ -327,6 +327,77 @@ async def share_team_update(update_type, content, team_members):
 
 ## Performance Optimization
 
+### Natural Memory Triggers v7.1.0 Performance
+
+**Multi-Tier Performance Configuration:**
+
+Configure performance profiles for different workflows:
+
+```bash
+# Speed-focused for quick coding sessions (< 100ms)
+node ~/.claude/hooks/memory-mode-controller.js profile speed_focused
+
+# Balanced for general development (< 200ms, recommended)
+node ~/.claude/hooks/memory-mode-controller.js profile balanced
+
+# Memory-aware for architecture work (< 500ms)
+node ~/.claude/hooks/memory-mode-controller.js profile memory_aware
+
+# Adaptive learning profile
+node ~/.claude/hooks/memory-mode-controller.js profile adaptive
+```
+
+**Performance Monitoring:**
+
+```bash
+# Monitor system performance
+node ~/.claude/hooks/memory-mode-controller.js metrics
+
+# Check trigger accuracy and timing
+node ~/.claude/hooks/memory-mode-controller.js status --verbose
+
+# Test specific queries
+node ~/.claude/hooks/memory-mode-controller.js test "What did we decide about authentication?"
+```
+
+**Cache Optimization:**
+
+```bash
+# Optimize semantic cache for your usage patterns
+node ~/.claude/hooks/memory-mode-controller.js config set performance.cacheSize 75
+
+# Adjust cache cleanup behavior
+node ~/.claude/hooks/memory-mode-controller.js config set performance.cacheCleanupThreshold 0.8
+
+# Monitor cache effectiveness
+node ~/.claude/hooks/memory-mode-controller.js cache stats
+```
+
+**Advanced Performance Tuning:**
+
+```json
+{
+  "naturalTriggers": {
+    "triggerThreshold": 0.6,
+    "cooldownPeriod": 30000,
+    "maxMemoriesPerTrigger": 5
+  },
+  "performance": {
+    "defaultProfile": "balanced",
+    "enableMonitoring": true,
+    "autoAdjust": true,
+    "profiles": {
+      "custom_profile": {
+        "maxLatency": 250,
+        "enabledTiers": ["instant", "fast"],
+        "backgroundProcessing": true,
+        "description": "Custom optimized profile"
+      }
+    }
+  }
+}
+```
+
 ### Optimize Search Queries
 ```python
 # ❌ Inefficient: Multiple separate searches

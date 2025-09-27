@@ -190,17 +190,46 @@ uv run memory server --http
 
 **Automatic Memory Integration:**
 
-Install memory awareness hooks for automatic context loading:
+### Natural Memory Triggers v7.1.0 (Latest)
+
+Install the intelligent automatic memory awareness system:
 
 ```bash
-# Install Claude Code hooks  
+# Install Natural Memory Triggers v7.1.0
+cd mcp-memory-service/claude-hooks
+./install-natural-triggers.sh
+
+# Test intelligent trigger system
+node ~/.claude/hooks/test-natural-triggers.js
+node ~/.claude/hooks/memory-mode-controller.js status
+```
+
+**What Natural Memory Triggers Provide:**
+- **✅ Intelligent trigger detection** with 85%+ accuracy for memory-seeking patterns
+- **✅ Multi-tier performance** (50ms instant → 150ms fast → 500ms intensive)
+- **✅ CLI management system** for real-time configuration without restart
+- **✅ Git-aware context** integration for enhanced memory relevance
+- **✅ Adaptive learning** based on user preferences and usage patterns
+- **✅ Zero-restart installation** with dynamic hook loading
+
+**Trigger Examples:**
+- "What approach did we use for authentication?" → **Automatic architecture context**
+- "How did we handle similar errors before?" → **Automatic debugging history**
+- "What were the main decisions we made?" → **Automatic decision context**
+
+### Legacy Memory Awareness Hooks
+
+For compatibility with existing setups:
+
+```bash
+# Install legacy Claude Code hooks
 python scripts/install_claude_hooks.py
 
 # Verify installation
 python scripts/test_claude_hooks.py
 ```
 
-**What Memory Awareness Provides:**
+**Legacy Hook Features:**
 - **Automatic context loading** based on conversation topics
 - **Cross-session memory continuity** - remembers project context
 - **Intelligent memory injection** at optimal conversation points
