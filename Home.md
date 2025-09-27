@@ -107,10 +107,11 @@ When you need answers:
 │   AI Clients    │    │  MCP Memory     │    │  Storage        │
 │                 │    │  Service        │    │  Backends       │
 ├─────────────────┤    ├─────────────────┤    ├─────────────────┤
-│ Claude Desktop  │◄──►│ MCP Protocol    │◄──►│ SQLite-vec      │
-│ Claude Code     │    │ HTTP/HTTPS API  │    │ ChromaDB        │
-│ VS Code         │    │ Memory Manager  │    │ Cloudflare      │
-│ Custom Apps     │    │ Search Engine   │    │ Custom Backend  │
+│ Claude Desktop  │◄──►│ MCP Protocol    │◄──►│ Hybrid (Rec)    │
+│ Claude Code     │    │ HTTP/HTTPS API  │    │ SQLite-vec      │
+│ VS Code         │    │ OAuth 2.1 Auth  │    │ ChromaDB        │
+│ Custom Apps     │    │ Memory Manager  │    │ Cloudflare      │
+│                 │    │ Search Engine   │    │ Custom Backend  │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
@@ -118,8 +119,9 @@ When you need answers:
 - 🧠 **Semantic Search**: Find information by meaning, not just keywords
 - 🏷️ **Smart Tagging**: Organize memories with flexible tag systems
 - ⚡ **High Performance**: Sub-second search with optimized backends
-- 🔐 **Secure**: Local storage with optional encryption and auth
+- 🔐 **Enterprise Security**: OAuth 2.1 + API keys + encryption
 - 🔌 **Extensible**: MCP protocol + REST APIs for any integration
+- 🚀 **Team Collaboration**: Claude Code HTTP transport with auto-discovery
 
 ---
 
@@ -140,17 +142,23 @@ When you need answers:
 
 ## 📈 What's New
 
-### Latest Features (v6.4.0)
+### 🚀 **v7.0.0 Major Release - OAuth 2.1 & Claude Code HTTP Transport**
+- ✅ **OAuth 2.1 Dynamic Client Registration**: RFC 7591 & RFC 8414 compliant authentication
+- ✅ **Claude Code HTTP Transport**: Zero-configuration team collaboration support
+- ✅ **Auto-Discovery Endpoints**: Seamless OAuth client registration and authorization
+- ✅ **Enterprise Security**: JWT authentication with RS256 signing and scope validation
+- ✅ **Backward Compatibility**: All existing API key workflows continue unchanged
+
+### Recent Features (v6.4.0+)
 - ✅ **Documentation Revolution**: Streamlined guides, better navigation
 - ✅ **Claude Code Memory Awareness**: Automatic project context loading
 - ✅ **Performance Improvements**: Faster search, better resource usage
-- ✅ **Enhanced Security**: Improved API authentication and HTTPS support
+- ✅ **Hybrid Backend**: SQLite speed with Cloudflare synchronization
 
 ### Coming Soon
-- 🔄 **Real-time Collaboration**: Share memories across team members
 - 🤖 **AI-Powered Insights**: Automatic pattern recognition and suggestions
 - 📊 **Advanced Analytics**: Usage patterns and knowledge mapping
-- 🌐 **Cloud Sync**: Optional cloud backup and sync capabilities
+- 🔧 **Enhanced OAuth Scopes**: Fine-grained permission management
 
 ---
 

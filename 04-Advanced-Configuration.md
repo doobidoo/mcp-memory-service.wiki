@@ -362,6 +362,78 @@ await store_memories_batch(memories)
 
 ## Security Configuration
 
+### OAuth 2.1 Configuration (v7.0.0+)
+
+**Production OAuth Settings:**
+```bash
+# Essential OAuth environment variables
+export MCP_OAUTH_ENABLED=true
+export MCP_OAUTH_SECRET_KEY="your-secure-256-bit-secret-key"
+export MCP_OAUTH_ISSUER="https://your-domain.com"
+export MCP_OAUTH_ACCESS_TOKEN_EXPIRE_MINUTES=30    # Shorter for security
+export MCP_OAUTH_AUTHORIZATION_CODE_EXPIRE_MINUTES=5
+
+# HTTPS enforcement
+export MCP_HTTPS_ENABLED=true
+export MCP_SSL_CERT_FILE="/path/to/cert.pem"
+export MCP_SSL_KEY_FILE="/path/to/key.pem"
+```
+
+**OAuth + API Key Dual Authentication:**
+```bash
+# Support both OAuth and legacy API keys
+export MCP_OAUTH_ENABLED=true
+export MCP_API_KEY="fallback-api-key-for-legacy-clients"
+
+# OAuth takes precedence, API key as fallback
+# Useful for gradual migration to OAuth
+```
+
+**OAuth Client Management:**
+```bash
+# Enable client persistence for production
+export MCP_OAUTH_CLIENT_STORAGE="persistent"
+
+# Client registration rate limiting
+export MCP_OAUTH_REGISTRATION_RATE_LIMIT="10/hour"
+
+# Enable OAuth audit logging
+export MCP_OAUTH_AUDIT_LOG=true
+```
+
+### JWT Token Security
+
+**Token Configuration:**
+```bash
+# Use RS256 for production (requires key pair)
+export MCP_JWT_ALGORITHM="RS256"
+export MCP_JWT_PRIVATE_KEY_FILE="/path/to/private.pem"
+export MCP_JWT_PUBLIC_KEY_FILE="/path/to/public.pem"
+
+# Token security settings
+export MCP_JWT_ISSUER="https://your-memory-service.com"
+export MCP_JWT_AUDIENCE="mcp-memory-clients"
+```
+
+**Token Validation:**
+```python
+# Custom JWT validation example
+from jose import jwt, JWTError
+
+async def validate_oauth_token(token: str):
+    try:
+        payload = jwt.decode(
+            token,
+            settings.oauth_secret_key,
+            algorithms=["HS256"],
+            audience=settings.jwt_audience,
+            issuer=settings.jwt_issuer
+        )
+        return payload
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+```
+
 ### Sensitive Information Guidelines
 ```python
 # ❌ Don't store
@@ -369,9 +441,11 @@ await store_memories_batch(memories)
 - Personal identification numbers
 - Credit card information
 - Private keys
+- OAuth client secrets
 
 # ✅ Store references instead
 "AWS credentials stored in vault under key 'prod-api-key'"
+"OAuth client configured with environment variables"
 ```
 
 ### Access Control
@@ -381,6 +455,11 @@ await store_memory(
     content="Architecture decision for payment system",
     tags=["architecture", "payments", "confidential"]
 )
+
+# OAuth scope-based access
+@require_scope("admin")
+async def admin_endpoint():
+    return sensitive_data
 ```
 
 ### Data Retention
@@ -391,6 +470,10 @@ await store_memory(
     tags=["debug", "temporary"],
     metadata={"expires": "2025-08-01"}
 )
+
+# OAuth token cleanup
+export MCP_OAUTH_CLEANUP_EXPIRED_TOKENS=true
+export MCP_OAUTH_TOKEN_CLEANUP_INTERVAL="1h"
 ```
 
 ### Backup Strategy
@@ -398,6 +481,8 @@ await store_memory(
 - Encrypted backup storage
 - Test restore procedures
 - Version control for configurations
+- **OAuth client backup**: Include client registrations in backups
+- **JWT key rotation**: Regular key rotation for production
 
 ## Quick Reference
 

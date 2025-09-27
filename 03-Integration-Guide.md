@@ -124,7 +124,7 @@ Complete examples: [`claude-desktop-http-config.json`](https://github.com/doobid
 # Store memories during development
 claude /memory-store "Fixed race condition in user authentication by adding proper mutex locks"
 
-# Recall context 
+# Recall context
 claude /memory-recall "authentication race condition solutions"
 
 # Check memory health
@@ -132,6 +132,58 @@ claude /memory-health
 
 # Search by context
 claude /memory-context
+```
+
+### Phase 1.5: Claude Code HTTP Transport (v7.0.0+)
+
+**Zero-Configuration OAuth Setup:**
+
+With v7.0.0, Claude Code can connect via HTTP transport with automatic OAuth 2.1 authentication:
+
+```bash
+# Add HTTP transport MCP server
+claude mcp add --transport http memory-service http://localhost:8000/mcp
+
+# Claude Code will automatically:
+# 1. Discover OAuth endpoints via /.well-known/oauth-authorization-server/mcp
+# 2. Register as an OAuth client
+# 3. Complete authorization flow
+# 4. Use JWT tokens for all requests
+```
+
+**Manual Configuration (if needed):**
+```json
+{
+  "memoryService": {
+    "protocol": "http",
+    "http": {
+      "endpoint": "http://localhost:8000",
+      "oauth": {
+        "enabled": true,
+        "discoveryUrl": "http://localhost:8000/.well-known/oauth-authorization-server/mcp"
+      }
+    }
+  }
+}
+```
+
+**Benefits of HTTP Transport:**
+- ✅ **Team Collaboration**: Multiple Claude Code instances can share memories
+- ✅ **Zero Configuration**: Automatic OAuth discovery and registration
+- ✅ **Enterprise Ready**: JWT authentication with proper scope validation
+- ✅ **Seamless Experience**: Transparent authentication, just like MCP protocol
+
+**Start HTTP Server:**
+```bash
+# Enable OAuth and start HTTP server
+export MCP_OAUTH_ENABLED=true
+export MCP_HTTPS_ENABLED=true  # Recommended for team use
+uv run memory server --http
+
+# Server will be available at:
+# - HTTP API: http://localhost:8000/api/*
+# - MCP-over-HTTP: http://localhost:8000/mcp
+# - OAuth Discovery: http://localhost:8000/.well-known/oauth-authorization-server/mcp
 ```
 
 ### Phase 2: Memory Awareness Hooks (Advanced)
@@ -582,6 +634,23 @@ lsof -i :8000
 
 # Verify SSL certificates
 openssl s_client -connect localhost:8000
+```
+
+**Claude Code OAuth connection issues:**
+```bash
+# Test OAuth discovery endpoint
+curl http://localhost:8000/.well-known/oauth-authorization-server/mcp
+
+# Verify OAuth is enabled
+echo $MCP_OAUTH_ENABLED  # Should be 'true'
+
+# Check OAuth client registration
+curl -X POST http://localhost:8000/oauth/register \
+     -H "Content-Type: application/json" \
+     -d '{"client_name": "Test Client"}'
+
+# Check server logs for OAuth errors
+tail -f logs/mcp-memory-service.log | grep -i oauth
 ```
 
 ### Debug Mode

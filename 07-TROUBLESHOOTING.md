@@ -3,12 +3,231 @@
 This guide covers common issues encountered during deployment, database management, and system maintenance. Based on real-world troubleshooting scenarios and solutions.
 
 ## Table of Contents
+- [OAuth 2.1 Authentication Issues](#oauth-21-authentication-issues)
 - [Version Synchronization Issues](#version-synchronization-issues)
 - [Database and Storage Problems](#database-and-storage-problems)
 - [Deployment and Service Management](#deployment-and-service-management)
 - [Database Cleanup and Maintenance](#database-cleanup-and-maintenance)
 - [Configuration Conflicts](#configuration-conflicts)
 - [Remote Server Issues](#remote-server-issues)
+
+---
+
+## OAuth 2.1 Authentication Issues
+
+### Problem: Claude Code Cannot Connect via HTTP Transport
+**Symptoms:**
+- Claude Code shows "Failed to connect" for HTTP transport MCP server
+- Server logs show OAuth discovery requests (404 Not Found)
+- OAuth endpoints not responding
+
+**Root Cause:**
+OAuth 2.1 not enabled or misconfigured.
+
+**Solution:**
+1. **Enable OAuth 2.1:**
+   ```bash
+   # Set OAuth environment variable
+   export MCP_OAUTH_ENABLED=true
+
+   # Restart server
+   uv run memory server --http
+   ```
+
+2. **Verify OAuth Discovery:**
+   ```bash
+   # Test OAuth discovery endpoint
+   curl http://localhost:8000/.well-known/oauth-authorization-server/mcp
+
+   # Expected response should include:
+   # - issuer
+   # - authorization_endpoint
+   # - token_endpoint
+   # - registration_endpoint
+   ```
+
+3. **Check Server Logs:**
+   ```bash
+   # Monitor OAuth activity
+   tail -f logs/mcp-memory-service.log | grep -i oauth
+   ```
+
+### Problem: OAuth Endpoints Return 404
+**Symptoms:**
+- `/.well-known/oauth-authorization-server/mcp` returns 404
+- `/oauth/register` returns 404
+- OAuth functionality completely unavailable
+
+**Root Cause:**
+`MCP_OAUTH_ENABLED` not set to `true` or server needs restart.
+
+**Solution:**
+1. **Check OAuth Status:**
+   ```bash
+   echo $MCP_OAUTH_ENABLED  # Should output 'true'
+   ```
+
+2. **Enable and Restart:**
+   ```bash
+   export MCP_OAUTH_ENABLED=true
+
+   # Kill existing server
+   pkill -f "memory server"
+
+   # Start fresh
+   uv run memory server --http
+   ```
+
+3. **Verify All OAuth Endpoints:**
+   ```bash
+   # Discovery endpoint
+   curl -v http://localhost:8000/.well-known/oauth-authorization-server/mcp
+
+   # Registration endpoint
+   curl -X POST http://localhost:8000/oauth/register \
+        -H "Content-Type: application/json" \
+        -d '{"client_name": "Test Client"}'
+   ```
+
+### Problem: Invalid JWT Token Errors
+**Symptoms:**
+- API requests fail with "Invalid token" errors
+- JWT validation errors in server logs
+- Token appears valid but rejected
+
+**Root Cause:**
+JWT secret key mismatch or token expiration.
+
+**Solution:**
+1. **Check JWT Secret Consistency:**
+   ```bash
+   # Verify secret key is set
+   echo $MCP_OAUTH_SECRET_KEY
+
+   # If empty, set a consistent key
+   export MCP_OAUTH_SECRET_KEY="your-secure-256-bit-secret-key"
+   ```
+
+2. **Debug Token Validation:**
+   ```bash
+   # Enable debug logging
+   export LOG_LEVEL=DEBUG
+   uv run memory server --http --debug
+
+   # Check JWT validation logs
+   tail -f logs/mcp-memory-service.log | grep -E "(jwt|token|auth)"
+   ```
+
+3. **Re-register Client:**
+   ```bash
+   # Remove existing Claude Code server
+   claude mcp remove memory-service
+
+   # Re-add with fresh OAuth registration
+   claude mcp add --transport http memory-service http://localhost:8000/mcp
+   ```
+
+### Problem: HTTPS Required for OAuth
+**Symptoms:**
+- OAuth works on localhost but fails on remote server
+- "HTTPS required" errors in production
+- OAuth discovery succeeds but authorization fails
+
+**Root Cause:**
+OAuth 2.1 requires HTTPS for non-localhost URLs.
+
+**Solution:**
+1. **Enable HTTPS:**
+   ```bash
+   # Production HTTPS setup
+   export MCP_HTTPS_ENABLED=true
+   export MCP_SSL_CERT_FILE="/path/to/cert.pem"
+   export MCP_SSL_KEY_FILE="/path/to/key.pem"
+   export MCP_OAUTH_ISSUER="https://your-domain.com"
+
+   uv run memory server --http
+   ```
+
+2. **Verify HTTPS Configuration:**
+   ```bash
+   # Test HTTPS OAuth discovery
+   curl https://your-domain.com/.well-known/oauth-authorization-server/mcp
+
+   # Check SSL certificate
+   openssl s_client -connect your-domain.com:443
+   ```
+
+### Problem: OAuth Client Registration Fails
+**Symptoms:**
+- Client registration returns 400/500 errors
+- "Invalid client metadata" errors
+- Registration endpoint works but returns errors
+
+**Root Cause:**
+Invalid client registration request or server configuration.
+
+**Solution:**
+1. **Test Manual Registration:**
+   ```bash
+   # Valid registration request
+   curl -X POST http://localhost:8000/oauth/register \
+        -H "Content-Type: application/json" \
+        -d '{
+          "client_name": "Test Client",
+          "redirect_uris": ["http://localhost:3000/callback"],
+          "grant_types": ["authorization_code"],
+          "response_types": ["code"]
+        }'
+   ```
+
+2. **Check Server OAuth Configuration:**
+   ```bash
+   # Verify OAuth settings
+   echo "OAuth Enabled: $MCP_OAUTH_ENABLED"
+   echo "OAuth Issuer: $MCP_OAUTH_ISSUER"
+   echo "OAuth Secret: ${MCP_OAUTH_SECRET_KEY:0:10}..."
+   ```
+
+3. **Review Registration Logs:**
+   ```bash
+   # Monitor registration attempts
+   tail -f logs/mcp-memory-service.log | grep -i "registration\|client"
+   ```
+
+### Problem: OAuth Scope Authorization Fails
+**Symptoms:**
+- Token received but API calls return 403 Forbidden
+- "Insufficient scope" errors
+- OAuth flow completes but access denied
+
+**Root Cause:**
+Token lacks required scopes for API operations.
+
+**Solution:**
+1. **Check Token Scopes:**
+   ```bash
+   # Decode JWT token to check scopes (requires jwt-cli)
+   jwt decode your-jwt-token
+
+   # Look for "scope" claim in payload
+   ```
+
+2. **Request Proper Scopes:**
+   ```bash
+   # Registration with full scopes
+   curl -X POST http://localhost:8000/oauth/register \
+        -H "Content-Type: application/json" \
+        -d '{
+          "client_name": "Claude Code",
+          "scope": "read write admin"
+        }'
+   ```
+
+3. **Verify Scope Requirements:**
+   ```python
+   # Check which endpoints require which scopes
+   # In server logs, look for scope validation errors
+   ```
 
 ---
 
