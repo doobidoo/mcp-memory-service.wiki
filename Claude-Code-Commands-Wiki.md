@@ -378,7 +378,7 @@ node memory-mode-controller.js profile adaptive
 ```bash
 # Install Natural Memory Triggers v7.1.0
 cd mcp-memory-service/claude-hooks
-./install-natural-triggers.sh
+python install_hooks.py --natural-triggers
 
 # Test installation
 node test-natural-triggers.js
@@ -429,7 +429,7 @@ Unlike commands that require explicit user actions, hooks work **transparently i
 ```bash
 cd /path/to/mcp-memory-service
 cd claude-hooks
-./install.sh
+python install_hooks.py --basic
 ```
 
 **Method 2: Manual Installation**  

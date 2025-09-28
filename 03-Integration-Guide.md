@@ -197,7 +197,7 @@ Install the intelligent automatic memory awareness system:
 ```bash
 # Install Natural Memory Triggers v7.1.0
 cd mcp-memory-service/claude-hooks
-./install-natural-triggers.sh
+python install_hooks.py --natural-triggers
 
 # Test intelligent trigger system
 node ~/.claude/hooks/test-natural-triggers.js

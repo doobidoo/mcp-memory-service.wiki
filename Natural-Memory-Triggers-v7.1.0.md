@@ -2,6 +2,8 @@
 
 **Intelligent Memory Awareness for Claude Code** - Transform your development sessions with automatic memory retrieval that understands when you need context from your project history.
 
+> **🚀 v7.1.4 Update**: All installation commands in this guide now use the new **unified Python installer** (`python install_hooks.py`) which replaced the legacy shell scripts. This provides enhanced cross-platform compatibility, intelligent configuration merging, and comprehensive safety features.
+
 ## Table of Contents
 - [Overview](#overview)
 - [Quick Start](#quick-start)
@@ -49,12 +51,12 @@ node ~/.claude/hooks/memory-mode-controller.js status
 
 ### 2. **Install Natural Memory Triggers**
 ```bash
-# From the MCP Memory Service repository
+# From the MCP Memory Service repository (v7.1.4+ Unified Installer)
 cd mcp-memory-service/claude-hooks
-./install-natural-triggers.sh
+python install_hooks.py --natural-triggers
 
-# Or manually copy the latest version
-cp -r claude-hooks/* ~/.claude/hooks/
+# Or install everything including Natural Memory Triggers
+python install_hooks.py --all
 ```
 
 ### 3. **Test Installation**
@@ -78,8 +80,7 @@ The latest version includes an automated installer:
 
 ```bash
 cd mcp-memory-service/claude-hooks
-chmod +x install-natural-triggers.sh
-./install-natural-triggers.sh
+python install_hooks.py --natural-triggers
 ```
 
 **What the installer does:**
@@ -491,7 +492,7 @@ ls ~/.claude/hooks/memory-mode-controller.js
 
 # Re-install Natural Memory Triggers
 cd mcp-memory-service/claude-hooks
-./install-natural-triggers.sh
+python install_hooks.py --natural-triggers
 
 # Check Node.js is available
 node --version
@@ -565,7 +566,7 @@ cp -r ~/.claude/hooks ~/.claude/hooks.backup
 #### 2. **Install Natural Memory Triggers**
 ```bash
 cd mcp-memory-service/claude-hooks
-./install-natural-triggers.sh
+python install_hooks.py --natural-triggers
 ```
 
 #### 3. **Migrate Configuration**

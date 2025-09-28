@@ -2,6 +2,8 @@
 
 This is the comprehensive guide for Claude Code Memory Awareness Hooks, providing detailed installation, configuration, troubleshooting, and architecture information.
 
+> **🚀 v7.1.4 Update**: All installation commands in this guide now use the new **unified Python installer** (`python install_hooks.py`) which replaced the legacy shell scripts. This provides enhanced cross-platform compatibility, intelligent configuration merging, and comprehensive safety features.
+
 > **🆕 Natural Memory Triggers v7.1.0 Available!** This guide covers the foundational memory hooks system. For the latest intelligent trigger detection with automatic pattern recognition, see our **[Natural Memory Triggers v7.1.0 Guide](./Natural-Memory-Triggers-v7.1.0)** which builds upon this foundation with 85%+ trigger accuracy and multi-tier performance.
 
 ## Table of Contents
@@ -89,7 +91,7 @@ The automated installer handles the complete setup:
 
 ```bash
 cd claude-hooks
-./install.sh
+python install_hooks.py --basic
 ```
 
 **What the installer does:**
@@ -103,10 +105,11 @@ cd claude-hooks
 
 **Installation Options:**
 ```bash
-./install.sh              # Full installation
-./install.sh --help       # Show help
-./install.sh --uninstall  # Remove hooks
-./install.sh --test       # Run tests only
+python install_hooks.py --basic         # Basic memory hooks
+python install_hooks.py --natural-triggers  # With Natural Memory Triggers
+python install_hooks.py --all           # Full installation
+python install_hooks.py --help          # Show help
+python install_hooks.py --uninstall     # Remove hooks
 ```
 
 ### Manual Installation (Advanced Users)
@@ -275,7 +278,7 @@ ls -la ~/.claude/hooks/core/
 ```
 
 **Solutions**:
-1. **Reinstall hooks**: `cd claude-hooks && ./install.sh`
+1. **Reinstall hooks**: `cd claude-hooks && python install_hooks.py --basic`
 2. **Check settings format**: Settings must be valid JSON with proper structure
 3. **Verify file permissions**: `chmod +x ~/.claude/hooks/core/*.js`
 4. **Test Claude Code**: `claude --debug hooks`
@@ -335,7 +338,7 @@ mkdir -p ~/.claude/hooks
 mv ~/.claude-code/hooks/* ~/.claude/hooks/
 ```
 2. **Update settings paths**: Ensure settings.json points to `~/.claude/hooks/`
-3. **Reinstall**: `cd claude-hooks && ./install.sh`
+3. **Reinstall**: `cd claude-hooks && python install_hooks.py --basic`
 
 #### 5. Node.js Issues
 **Problem**: "node: command not found" or version conflicts
@@ -635,7 +638,7 @@ To contribute to the hooks system:
 3. Add your hook in appropriate directory (`core/`, `utilities/`, etc.)
 4. Add tests in `tests/` directory
 5. Update documentation
-6. Test thoroughly: `./install.sh --test`
+6. Test thoroughly: `python install_hooks.py --dry-run --basic`
 7. Submit pull request
 
 ### Architecture Diagrams
