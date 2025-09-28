@@ -10,6 +10,7 @@ This guide covers common issues encountered during deployment, database manageme
 - [Database Cleanup and Maintenance](#database-cleanup-and-maintenance)
 - [Configuration Conflicts](#configuration-conflicts)
 - [Remote Server Issues](#remote-server-issues)
+- [Security Issues](#security-issues)
 
 ---
 
@@ -695,5 +696,71 @@ curl -k https://server:8443/api/health | jq .version
 # Package version  
 python -c "from src.mcp_memory_service import __version__; print(__version__)"
 ```
+
+---
+
+## Security Issues
+
+### Problem: Cloudflare API Tokens Exposed in Git Repository
+**Symptoms:**
+- API tokens accidentally committed to git repository
+- Need to revoke and rotate tokens for security
+- Cannot find tokens in Cloudflare dashboard (OAuth account)
+
+**Root Cause:**
+Personal configuration files (`.claude/settings.local.json`) containing API tokens were tracked in git.
+
+**Solution:**
+
+1. **Find Account-Level API Tokens:**
+   ```
+   # For OAuth/Gmail accounts, tokens are at account level, not user profile
+   https://dash.cloudflare.com/{account-id}/api-tokens
+   # NOT at: https://dash.cloudflare.com/profile/api-tokens
+   ```
+
+2. **Revoke Exposed Tokens:**
+   - Locate the exposed token in account API tokens section
+   - Click "Delete" to revoke immediately
+   - Verify token is no longer active
+
+3. **Create New Token:**
+   ```
+   Token name: MCP-Memory-Service-Secure
+   Permissions:
+   - Account:D1:Edit
+   - Account:Vectorize:Edit
+   Account Resources: Include - Your Account
+   IP Address Filtering: Your IP (recommended)
+   ```
+
+4. **Clean Git History:**
+   ```bash
+   # Remove sensitive files from git tracking
+   git rm --cached .claude/settings.local.json*
+
+   # Remove from entire git history
+   git filter-branch --force --index-filter \
+     'git rm --cached --ignore-unmatch .claude/settings.local.json*' \
+     --prune-empty --tag-name-filter cat -- --all
+
+   # Force push cleaned history
+   git push --force origin main
+   ```
+
+5. **Prevent Future Exposure:**
+   ```bash
+   # Add to .gitignore
+   echo ".claude/settings.local.json*" >> .gitignore
+   echo "scripts/.claude/settings.local.json*" >> .gitignore
+   git add .gitignore && git commit -m "protect sensitive configs"
+   ```
+
+**Security Notes:**
+- IP address restrictions on tokens significantly reduce risk
+- Account-level tokens are correct for service applications
+- Always complete git history cleanup even if risk seems minimal
+
+---
 
 This troubleshooting guide should help the community avoid and resolve common issues encountered during MCP Memory Service deployment and maintenance.
