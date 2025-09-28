@@ -61,6 +61,7 @@ Essential guides to get you productive quickly:
 | **[Platform Setup Guide](./02-Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
 | **[Integration Guide](./03-Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
 | **[Claude Code Commands & Hooks](./Claude-Code-Commands-Wiki)** | Complete guide to commands and automatic memory hooks |
+| **[v7.1.3+ Enhanced Memory Hooks](./Claude-Code-v7.1.3-Enhanced-Memory-Hooks)** | 🆕 Latest natural triggers, mid-conversation hooks & performance profiles |
 
 ### Advanced Topics
 For power users and complex deployments:
@@ -147,25 +148,23 @@ When you need answers:
 
 ## 📈 What's New
 
-### 🧠 **v7.1.0 - Natural Memory Triggers (Latest Release)**
+### 🧠 **v7.1.3 - Enhanced Memory Awareness (Latest Release)**
+- ✅ **Natural Memory Triggers**: Intelligent automatic memory retrieval during conversations
+- ✅ **Mid-conversation Hooks**: Real-time memory injection as topics evolve
+- ✅ **Performance Profiles**: Adaptive latency management (speed_focused, balanced, memory_aware)
+- ✅ **Dual Protocol Support**: MCP primary with HTTP fallback for maximum reliability
+- ✅ **Enhanced Git Analysis**: Automatic commit context and changelog integration
+
+### 🚀 **v7.1.0 - Natural Memory Triggers**
 - ✅ **Intelligent Trigger Detection**: Automatic memory retrieval using advanced semantic analysis
 - ✅ **Multi-Tier Performance**: 50ms instant → 150ms fast → 500ms intensive processing
 - ✅ **CLI Management System**: Real-time configuration with `memory-mode-controller.js`
-- ✅ **Git-Aware Context**: Repository integration for enhanced memory relevance
 - ✅ **Adaptive Learning**: 85%+ trigger accuracy with user preference optimization
-- ✅ **Zero-Restart Installation**: Dynamic hook loading during Claude Code sessions
 
-### 🚀 **v7.0.0 Major Release - OAuth 2.1 & Claude Code HTTP Transport**
+### 🚀 **v7.0.0 - OAuth 2.1 & Claude Code HTTP Transport**
 - ✅ **OAuth 2.1 Dynamic Client Registration**: RFC 7591 & RFC 8414 compliant authentication
 - ✅ **Claude Code HTTP Transport**: Zero-configuration team collaboration support
-- ✅ **Auto-Discovery Endpoints**: Seamless OAuth client registration and authorization
 - ✅ **Enterprise Security**: JWT authentication with RS256 signing and scope validation
-- ✅ **Backward Compatibility**: All existing API key workflows continue unchanged
-
-### Recent Features (v6.4.0+)
-- ✅ **Documentation Revolution**: Streamlined guides, better navigation
-- ✅ **Claude Code Memory Awareness**: Automatic project context loading
-- ✅ **Performance Improvements**: Faster search, better resource usage
 - ✅ **Hybrid Backend**: SQLite speed with Cloudflare synchronization
 
 ### Coming Soon
