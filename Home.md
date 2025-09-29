@@ -35,11 +35,9 @@ uv run memory server
 
 ### 3. Claude Code Integration
 ```bash
-# Install Natural Memory Triggers v7.1.0 (Latest)
+# Install Memory Hooks with Natural Triggers (v7.1.4)
 cd claude-hooks
-cp config.template.json config.json
-# Edit config.json with your settings
-node test-natural-triggers.js
+python install_hooks.py --natural-triggers
 
 # Manage performance profiles
 node memory-mode-controller.js status
@@ -60,8 +58,8 @@ Essential guides to get you productive quickly:
 | **[Installation Guide](./01-Installation-Guide)** | Complete setup for all platforms and backends |
 | **[Platform Setup Guide](./02-Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
 | **[Integration Guide](./03-Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
-| **[Claude Code Commands & Hooks](./Claude-Code-Commands-Wiki)** | Complete guide to commands and automatic memory hooks |
-| **[v7.1.3+ Enhanced Memory Hooks](./Claude-Code-v7.1.3-Enhanced-Memory-Hooks)** | 🆕 Latest natural triggers, mid-conversation hooks & performance profiles |
+| **[Memory Hooks & Natural Triggers](./Memory-Hooks-Complete-Guide)** | 🆕 Complete guide to all memory hooks (v7.1.4) |
+| **[Claude Code Commands](./Claude-Code-Commands-Wiki)** | Conversational memory commands for Claude Code |
 
 ### Advanced Topics
 For power users and complex deployments:

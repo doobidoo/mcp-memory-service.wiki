@@ -395,58 +395,25 @@ For comprehensive setup, configuration, troubleshooting, and advanced features, 
 
 ## Memory Awareness Hooks
 
-### Overview - Legacy Automatic Background Memory System
+### Overview
 
-**Memory Awareness Hooks** transform Claude Code into a **memory-aware development assistant** that automatically maintains perfect context across all interactions without any manual intervention.
+For complete documentation on Memory Awareness Hooks and Natural Memory Triggers:
 
-Unlike commands that require explicit user actions, hooks work **transparently in the background** during your Claude Code sessions:
+**📖 [Memory Hooks & Natural Triggers - Complete Guide](./Memory-Hooks-Complete-Guide)**
 
-- 🚀 **Session Start**: Automatically loads relevant project memories when Claude Code starts
-- 🧠 **Dynamic Context**: Real-time memory injection based on conversation evolution  
-- 📝 **Session End**: Automatically consolidates and stores conversation outcomes
-- 🎯 **Project Awareness**: Intelligent project context detection and memory relevance scoring
+Key benefits over manual commands:
+- 🚀 **Automatic**: No manual intervention required
+- 🧠 **Intelligent**: Natural Memory Triggers with 85%+ accuracy
+- 📝 **Comprehensive**: Session consolidation and insights storage
+- 🎯 **Context-Aware**: Git integration and project detection
 
-#### How It Works
-1. **You start Claude Code** → Hook detects project, loads relevant memories, injects as context
-2. **You have conversations** → Claude Code operates with full historical context
-3. **You end the session** → Hook analyzes outcomes, stores insights with smart tags
-4. **Next session** → Previous insights are available automatically
-
-**Result**: Every Claude Code session builds upon all previous work with zero manual effort.
-
----
-
-### Hooks Installation Guide
-
-#### Prerequisites
-- ✅ Claude Code CLI installed and working
-- ✅ MCP Memory Service running (any backend)
-- ✅ Node.js for hook script execution
-
-#### Installation Methods
-
-**Method 1: Automatic Installation (Recommended)**
+**Quick Install:**
 ```bash
-cd /path/to/mcp-memory-service
-cd claude-hooks
-python install_hooks.py --basic
+cd mcp-memory-service/claude-hooks
+python install_hooks.py --natural-triggers
 ```
 
-**Method 2: Manual Installation**  
-```bash
-# Copy hooks to Claude Code directory
-cp -r claude-hooks/* ~/.claude-code/hooks/
-
-# Configure memory service endpoint
-cd ~/.claude-code/hooks
-cp config.template.json config.json
-# Edit config.json with your memory service details
-```
-
-**Method 3: During MCP Memory Service Installation**
-```bash
-python install.py --install-claude-hooks
-```
+For installation, configuration, troubleshooting, and advanced features, see the comprehensive guide linked above.
 
 #### Post-Installation Verification
 ```bash

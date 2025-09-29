@@ -190,34 +190,30 @@ uv run memory server --http
 
 **Automatic Memory Integration:**
 
-### Natural Memory Triggers v7.1.0 (Latest)
+### Memory Hooks & Natural Triggers
 
-Install the intelligent automatic memory awareness system:
+For complete automatic memory awareness, see the consolidated guide:
 
+**📖 [Memory Hooks & Natural Triggers - Complete Guide](./Memory-Hooks-Complete-Guide)**
+
+**Quick Installation:**
 ```bash
-# Install Natural Memory Triggers v7.1.0
+# Install with Natural Memory Triggers (v7.1.4)
 cd mcp-memory-service/claude-hooks
 python install_hooks.py --natural-triggers
 
-# Test intelligent trigger system
-node ~/.claude/hooks/test-natural-triggers.js
+# Test installation
 node ~/.claude/hooks/memory-mode-controller.js status
 ```
 
-**What Natural Memory Triggers Provide:**
-- **✅ Intelligent trigger detection** with 85%+ accuracy for memory-seeking patterns
-- **✅ Multi-tier performance** (50ms instant → 150ms fast → 500ms intensive)
-- **✅ CLI management system** for real-time configuration without restart
-- **✅ Git-aware context** integration for enhanced memory relevance
-- **✅ Adaptive learning** based on user preferences and usage patterns
-- **✅ Zero-restart installation** with dynamic hook loading
+The consolidated guide covers:
+- ✅ Natural Memory Triggers with 85%+ accuracy
+- ✅ Mid-conversation hooks for real-time updates
+- ✅ Performance profiles and CLI management
+- ✅ Complete troubleshooting and configuration
+- ✅ Migration from legacy hooks
 
-**Trigger Examples:**
-- "What approach did we use for authentication?" → **Automatic architecture context**
-- "How did we handle similar errors before?" → **Automatic debugging history**
-- "What were the main decisions we made?" → **Automatic decision context**
-
-### Legacy Memory Awareness Hooks
+### Legacy Installation (Deprecated)
 
 For compatibility with existing setups:
 
