@@ -560,6 +560,379 @@ systemctl list-units --type=service | grep -i memory
 
 ---
 
+## Backend Configuration Issues
+
+### Problem: Missing Memories in Dashboard
+**Symptoms:**
+- Dashboard shows fewer memories than expected
+- Today's memories not visible in dashboard
+- Memory count discrepancy between services
+- Different memory counts in Claude Code vs Dashboard
+
+**Root Cause:**
+Backend mismatch between services - Dashboard querying one backend (e.g., SQLite-vec) while Claude Code stores to another (e.g., Cloudflare).
+
+**Diagnosis Steps:**
+1. **Check Backend Configuration:**
+   ```bash
+   # Check dashboard backend
+   curl -s "http://localhost:8889/api/health/detailed" | python3 -c "import sys, json; d=json.load(sys.stdin); print('Backend:', d['storage'].get('backend'))"
+
+   # Check Claude Code MCP config
+   cat ~/.claude.json | grep -A10 "memory.*mcp"
+   ```
+
+2. **Verify Memory Counts:**
+   ```bash
+   # SQLite-vec count
+   sqlite3 "$MCP_MEMORY_SQLITE_PATH" "SELECT COUNT(*) FROM memories;"
+
+   # Cloudflare count (via API)
+   curl -s "http://localhost:8889/api/health/detailed" | python3 -c "import sys, json; d=json.load(sys.stdin); print('Total:', d['storage'].get('total_memories'))"
+   ```
+
+3. **Check Last Update Times:**
+   ```bash
+   # Last memory in SQLite-vec
+   sqlite3 "$MCP_MEMORY_SQLITE_PATH" "SELECT datetime(MAX(created_at), 'unixepoch') FROM memories;"
+
+   # Today's memories count
+   sqlite3 "$MCP_MEMORY_SQLITE_PATH" "SELECT COUNT(*) FROM memories WHERE date(created_at, 'unixepoch') = date('now');"
+   ```
+
+**Solution:**
+Use **Hybrid backend** for automatic synchronization:
+
+```bash
+# Stop current dashboard
+pkill -f "uvicorn.*8889"
+
+# Start with Hybrid backend
+MCP_MEMORY_STORAGE_BACKEND=hybrid \
+CLOUDFLARE_API_TOKEN=your-token \
+CLOUDFLARE_ACCOUNT_ID=your-account-id \
+CLOUDFLARE_D1_DATABASE_ID=your-db-id \
+CLOUDFLARE_VECTORIZE_INDEX=mcp-memory-index \
+MCP_MEMORY_SQLITE_PATH="/path/to/sqlite_vec.db" \
+MCP_HTTP_ENABLED=true \
+MCP_OAUTH_ENABLED=false \
+uv run python -m uvicorn src.mcp_memory_service.web.app:app --host 127.0.0.1 --port 8889
+
+# Monitor sync progress
+curl -s "http://localhost:8889/api/health/sync-status"
+```
+
+**Prevention:**
+- Always use Hybrid backend for production
+- Verify `MCP_MEMORY_STORAGE_BACKEND` matches across all services
+- Check `/api/health/detailed` shows expected backend before assuming bugs
+
+### Problem: Environment Variables Not Loading
+**Symptoms:**
+- Service uses SQLite-vec despite Cloudflare configuration in `.env`
+- Backend configuration in `.env` file ignored
+- CLI defaults override environment settings
+
+**Root Cause:**
+CLI default parameters override environment variables (fixed in v6.16.0+).
+
+**Solution:**
+1. **Upgrade to v6.16.0 or later:**
+   ```bash
+   git pull origin main
+   git checkout v6.16.0  # or later
+   uv sync
+   ```
+
+2. **Verify `.env` File Location:**
+   ```bash
+   # Must be in project root
+   ls -la .env
+   cat .env | grep MCP_MEMORY_STORAGE_BACKEND
+   ```
+
+3. **Use Explicit Environment Variables:**
+   ```bash
+   # Set explicitly when starting service
+   export MCP_MEMORY_STORAGE_BACKEND=cloudflare
+   export CLOUDFLARE_API_TOKEN=your-token
+   # ... other vars
+
+   uv run memory server
+   ```
+
+4. **Validate Configuration:**
+   ```bash
+   # Check what backend is actually loaded
+   uv run python -c "from mcp_memory_service.config import STORAGE_BACKEND; print(f'Backend: {STORAGE_BACKEND}')"
+   ```
+
+### Problem: Cloudflare Authentication Failures
+**Symptoms:**
+- "Invalid API Token" errors
+- "Error 9109: Cannot use access token from location"
+- API requests return 401 Unauthorized
+- Vectorize API fails but D1 works
+
+**Root Causes:**
+- Invalid or expired API token
+- IP address restrictions (VPN blocking access)
+- Insufficient permissions for Vectorize/D1/Workers AI
+
+**Diagnosis:**
+```bash
+# Test Cloudflare connectivity
+python scripts/validation/diagnose_backend_config.py
+
+# Manual token verification
+curl -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  https://api.cloudflare.com/client/v4/user/tokens/verify
+
+# Test D1 access
+curl -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$CLOUDFLARE_D1_DATABASE_ID/query" \
+  -X POST -d '{"sql":"SELECT 1"}'
+```
+
+**Solution:**
+1. **Regenerate API Token:**
+   - Go to Cloudflare Dashboard → Account → API Tokens
+   - Delete old token
+   - Create new token with permissions:
+     - Account:D1:Edit
+     - Account:Vectorize:Edit
+     - Account:Workers AI:Edit
+
+2. **Configure IP Restrictions:**
+   - Add your current IP to token allowlist
+   - Or disable IP restrictions for development
+   - Check VPN IP if using VPN: `curl ifconfig.me`
+
+3. **Update Credentials:**
+   ```bash
+   # Update .env file
+   echo "CLOUDFLARE_API_TOKEN=new-token-here" >> .env
+
+   # Update Claude Code config
+   # Edit ~/.claude.json memory server env section
+   ```
+
+### Problem: Configuration File Conflicts
+**Symptoms:**
+- Multiple memory servers in `/mcp` command
+- Unclear which configuration is active
+- Conflicting backends between global and project configs
+- Service connects to wrong backend
+
+**Root Cause:**
+Conflicting configurations in global (`~/.claude.json`) and project (`.mcp.json`) files.
+
+**Diagnosis:**
+```bash
+# Check for duplicate configurations
+grep -r "memory.*mcp" ~/.claude.json ~/.mcp.json 2>/dev/null
+
+# List MCP servers
+claude mcp list
+
+# Verify active backend
+curl -s "http://localhost:8889/api/health/detailed" | jq .storage.backend
+```
+
+**Solution - Single Source of Truth:**
+
+1. **Use Global Config Only:**
+   ```bash
+   # Remove project-level memory server config
+   # Edit .mcp.json and remove memory server entry
+
+   # Keep only global config in ~/.claude.json
+   ```
+
+2. **Configuration Precedence:**
+   - **Global**: `~/.claude.json` → Authoritative for MCP servers
+   - **Project**: `.env` → Credentials only (no server config)
+   - **Shell**: Environment variables → Runtime overrides
+
+3. **Validate Single Instance:**
+   ```bash
+   # Should show only ONE memory server
+   claude mcp list | grep memory
+
+   # Restart Claude Code to apply
+   ```
+
+### Problem: Dashboard Connection Failures
+**Symptoms:**
+- Dashboard returns "401 Unauthorized"
+- "Connection refused" errors
+- OAuth blocking access to API endpoints
+- Wrong port in configuration
+
+**Root Causes:**
+- OAuth enabled blocking local access
+- Dashboard running on different port than expected
+- MCP_HTTP_ENABLED not set
+- Firewall blocking connections
+
+**Diagnosis:**
+```bash
+# Check if dashboard is running
+lsof -i :8889
+lsof -i :8443
+
+# Test health endpoint
+curl -v http://localhost:8889/api/health
+
+# Check OAuth status
+curl http://localhost:8889/.well-known/oauth-authorization-server/mcp
+```
+
+**Solution:**
+1. **Disable OAuth for Local Development:**
+   ```bash
+   # Add to environment or .env
+   export MCP_OAUTH_ENABLED=false
+   export MCP_HTTP_ENABLED=true
+
+   # Restart dashboard
+   pkill -f "uvicorn.*8889"
+   uv run python -m uvicorn src.mcp_memory_service.web.app:app --host 127.0.0.1 --port 8889
+   ```
+
+2. **Fix Port Configuration:**
+   ```bash
+   # Check what port is actually running
+   ps aux | grep uvicorn
+
+   # Update hooks config if needed
+   # ~/.claude/hooks/config.json
+   # Change endpoint from 8443 to actual port
+   ```
+
+3. **Enable HTTP Server:**
+   ```bash
+   # Ensure HTTP server is enabled
+   export MCP_HTTP_ENABLED=true
+
+   # Start server with HTTP
+   uv run memory server --http
+   ```
+
+### Problem: Claude Code Hooks Timeout
+**Symptoms:**
+- Session-start hooks timeout (>3 seconds)
+- Claude Code slow to start
+- MCP connection delays
+- Hook initialization failures
+
+**Root Cause:**
+Cloudflare backend takes 5-10+ seconds to initialize due to network verification (D1 schema check, Vectorize index verification, R2 bucket checks).
+
+**Solution - Use Hybrid Backend:**
+```bash
+# Update ~/.claude/hooks/config.json
+{
+  "memoryService": {
+    "mcp": {
+      "serverCommand": ["uv", "run", "memory", "server", "-s", "hybrid"],
+      "serverWorkingDir": "/path/to/mcp-memory-service"
+    }
+  }
+}
+```
+
+**Benefits:**
+- **~100ms initialization** (vs 5-10s for Cloudflare)
+- **Background sync** to Cloudflare
+- **Works offline** with graceful degradation
+- **Automatic failover** if Cloudflare unavailable
+
+**Verification:**
+```bash
+# Test hook initialization time
+time node ~/.claude/hooks/core/session-start.js
+
+# Should complete in < 2 seconds
+# Check for hybrid backend in output
+```
+
+### Problem: Duplicate MCP Server Configurations
+**Symptoms:**
+- Multiple "memory" entries in `/mcp` command
+- Old servers pointing to dead remote hosts
+- Configuration confusion across projects
+- Service connects to wrong backend
+
+**Root Cause:**
+Legacy configurations not cleaned up after migration or server changes.
+
+**Solution:**
+1. **Identify All Memory Servers:**
+   ```bash
+   # Global config
+   grep -A20 '"memory"' ~/.claude.json
+
+   # Project configs
+   find ~ -name ".mcp.json" -exec grep -l "memory" {} \;
+   ```
+
+2. **Remove Duplicate Configurations:**
+   ```bash
+   # Remove old server entries
+   claude mcp remove old-memory-server
+
+   # Keep only one authoritative config in ~/.claude.json
+   ```
+
+3. **Clean Project Overrides:**
+   ```bash
+   # Edit each .mcp.json found
+   # Remove "memory" or "memory-service" entries
+   # Let global config be authoritative
+   ```
+
+4. **Verify Single Configuration:**
+   ```bash
+   # Should show exactly ONE memory server
+   claude mcp list
+
+   # Restart Claude Code
+   ```
+
+### Configuration Best Practices
+
+**1. Backend Selection:**
+- ✅ **Production**: Hybrid backend (fast + cloud sync)
+- ✅ **Development**: SQLite-vec (local only)
+- ✅ **Team**: Cloudflare (shared cloud storage)
+- ❌ **Never**: Mix backends without sync strategy
+
+**2. Configuration Management:**
+- ✅ Single global MCP config in `~/.claude.json`
+- ✅ Project `.env` for credentials only
+- ✅ Explicit environment variables for clarity
+- ❌ Duplicate memory server configs in projects
+
+**3. Validation Checklist:**
+```bash
+# Before reporting bugs, verify:
+1. Check backend: curl -s http://localhost:8889/api/health/detailed | jq .storage.backend
+2. Verify env vars: env | grep MCP_MEMORY
+3. Count memories in each backend
+4. Test configuration: python scripts/validation/diagnose_backend_config.py
+5. Check service logs for initialization errors
+```
+
+**4. Debugging Methodology:**
+1. **Don't assume bugs first** - Check configuration
+2. **Verify data location** - Where is memory stored vs where is service looking?
+3. **Check service configs separately** - Claude Code ≠ Dashboard ≠ CLI
+4. **Test assumptions** - Count memories in each backend independently
+5. **Follow the data** - Trace memory from storage to retrieval
+
+---
+
 ## Remote Server Issues
 
 ### Problem: Service Restarts But Version Doesn't Update
