@@ -302,6 +302,64 @@ Hardcoded version strings in multiple files instead of dynamic imports.
 
 ## Database and Storage Problems
 
+### Problem: "Database is Locked" Error (✅ Fixed in v8.9.0)
+**Symptoms:**
+- Error: `sqlite3.OperationalError: database is locked`
+- Concurrent HTTP + MCP server access fails
+- Memory operations timeout or fail intermittently
+- Multiple Claude Code/Desktop sessions cause conflicts
+
+**Root Cause:**
+Default SQLite `busy_timeout=5000ms` (5 seconds) is too short when multiple MCP servers and HTTP servers access the same database simultaneously.
+
+**Solution (v8.9.0+):**
+Add SQLite pragma configuration to your `.env` file:
+
+```bash
+# Add to .env file (v8.9.0+ recommended values)
+MCP_MEMORY_SQLITE_PRAGMAS=busy_timeout=15000,cache_size=20000
+```
+
+**What These Pragmas Do:**
+- `busy_timeout=15000`: Waits up to 15 seconds for lock to clear (vs default 5s)
+- `cache_size=20000`: Increases page cache for better concurrent performance
+
+**Verification:**
+1. **Check Current Pragmas:**
+   ```bash
+   sqlite3 "/path/to/sqlite_vec.db" "PRAGMA busy_timeout;"
+   sqlite3 "/path/to/sqlite_vec.db" "PRAGMA cache_size;"
+   ```
+
+2. **Test Concurrent Access:**
+   ```bash
+   # Start HTTP server
+   uv run python scripts/server/run_http_server.py &
+
+   # Run MCP server (Claude Desktop)
+   uv run memory server
+
+   # Both should work without lock errors
+   ```
+
+3. **Monitor Server Logs:**
+   ```bash
+   # Should see:
+   # "Custom pragma from env: busy_timeout=15000"
+   # "Custom pragma from env: cache_size=20000"
+   tail -f /tmp/http_server.log | grep pragma
+   ```
+
+**For Existing Installations:**
+If upgrading from pre-v8.9.0:
+1. Add `MCP_MEMORY_SQLITE_PRAGMAS` to your `.env` file
+2. Restart all MCP servers (Claude Desktop: Quit & Restart, Claude Code: `/mcp`)
+3. Restart HTTP server if running
+
+**Note**: v8.9.0 installer automatically configures these pragmas for new installations.
+
+---
+
 ### Problem: "Database Disk Image is Malformed" Error
 **Symptoms:**
 - MCP memory tools report database corruption

@@ -1,6 +1,6 @@
 # MCP Memory Service - Complete Hybrid Setup Configuration
 
-**Version**: 8.4.0
+**Version**: 8.9.0
 **Backend**: Hybrid (SQLite-vec + Cloudflare)
 **Components**: Claude Code, Claude Desktop, Memory Hooks, HTTP Dashboard
 
@@ -20,6 +20,7 @@ This configuration sets up **Hybrid Memory Service** across all four components:
 - Background cloud sync every 5 minutes
 - Multi-device memory synchronization
 - Zero user-facing latency
+- **🆕 v8.9.0**: Zero database locks with auto-configured SQLite pragmas for concurrent access
 
 ---
 
@@ -82,6 +83,10 @@ CLOUDFLARE_BASE_DELAY=1.0
 # ============================================================================
 # HYBRID BACKEND CONFIGURATION
 # ============================================================================
+
+# SQLite Optimization (v8.9.0+ for concurrent access)
+# Prevents "database is locked" errors when HTTP + MCP servers run together
+MCP_MEMORY_SQLITE_PRAGMAS=busy_timeout=15000,cache_size=20000
 
 # Sync Configuration
 MCP_HYBRID_SYNC_INTERVAL=300          # Background sync every 5 minutes

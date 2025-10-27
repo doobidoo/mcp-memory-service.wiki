@@ -11,6 +11,20 @@ MCP Memory Service delivers bulletproof memory management for AI assistants like
 New to MCP Memory Service? Get up and running in minutes:
 
 ### 1. Install & Setup
+
+**Option A: PyPI (Simplest)**
+```bash
+# Install from PyPI
+pip install mcp-memory-service
+
+# Or with uv (faster)
+uv pip install mcp-memory-service
+
+# Start the service
+memory server
+```
+
+**Option B: From Source**
 ```bash
 # Clone and install
 git clone https://github.com/doobidoo/mcp-memory-service.git

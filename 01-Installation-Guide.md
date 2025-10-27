@@ -1,16 +1,32 @@
 # Installation & Setup Guide
 
-**Version**: 6.3.3+  
-**Last Updated**: 2025-08-23  
-**Supports**: SQLite-vec (recommended), ChromaDB, Cloudflare backends
+**Version**: 8.9.0+
+**Last Updated**: 2025-10-27
+**Supports**: Hybrid (recommended), SQLite-vec, Cloudflare backends
 
 This guide consolidates all installation methods for MCP Memory Service across all platforms and use cases.
 
+> **🆕 v8.9.0 Highlights**: Zero database locks with auto-configured SQLite pragmas, Hybrid backend as default, PyPI installation support
+
 ## 🚀 Quick Start (Recommended)
 
-### Universal Installer (All Platforms)
+### Option 1: PyPI Installation (Simplest)
 
-The fastest way to get started - automatically detects your system and configures everything:
+The fastest way to get started - install from PyPI and configure manually:
+
+```bash
+# Install from PyPI
+pip install mcp-memory-service
+
+# Or with uv (faster)
+uv pip install mcp-memory-service
+
+# Then configure Claude Desktop (see Claude Desktop Integration section below)
+```
+
+### Option 2: Universal Installer (All Platforms)
+
+Full interactive installer with automatic platform detection and configuration:
 
 ```bash
 # Clone the repository
