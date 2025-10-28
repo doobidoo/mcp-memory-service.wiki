@@ -6,6 +6,7 @@ Practical examples and code snippets for common MCP Memory Service use cases.
 - [Basic Operations](#basic-operations)
 - [Development Workflows](#development-workflows)
 - [Integration Examples](#integration-examples)
+- [Web Dashboard Examples](#web-dashboard-examples)
 - [Advanced Patterns](#advanced-patterns)
 
 ## Basic Operations
@@ -228,6 +229,315 @@ const storeCodeSnippet = async () => {
   });
 };
 ```
+
+## Web Dashboard Examples
+
+### Using the Interactive Dashboard
+
+**Access Dashboard:**
+```bash
+# Start HTTP server
+uv run memory server --http
+
+# Open in browser
+open http://127.0.0.1:8000/
+```
+
+### Example 1: Document Upload Workflow
+
+**Scenario:** Upload project documentation for AI access
+
+```bash
+# Navigate to Documents tab in dashboard
+# Or use API directly:
+
+curl -X POST http://127.0.0.1:8000/api/documents/upload \
+  -F "file=@api-spec.pdf" \
+  -F "tags=documentation,api,v2" | jq
+```
+
+**Result:**
+- Document automatically chunked (1000 char chunks, 200 overlap)
+- Multiple memories created (one per chunk)
+- Searchable immediately via semantic search
+
+### Example 2: Visual Search Workflow
+
+**Scenario:** Find all authentication-related decisions
+
+**Via Dashboard:**
+1. Navigate to **Search** tab
+2. Select "Semantic Search"
+3. Enter: `"authentication decisions"`
+4. Review results with relevance scores
+5. Click any result for detailed view
+
+**Via API:**
+```bash
+curl -X POST http://127.0.0.1:8000/api/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "authentication decisions",
+    "limit": 10
+  }' | jq
+```
+
+### Example 3: Tag-Based Exploration
+
+**Scenario:** Explore project memories by category
+
+**Via Dashboard:**
+1. Navigate to **Browse** tab
+2. See tag cloud visualization
+3. Click on `bugfix` tag (size indicates 156 memories)
+4. View all bug fix memories
+5. Refine by clicking additional tags (`authentication`, `production`)
+
+**Via API:**
+```bash
+# Get all tags
+curl http://127.0.0.1:8000/api/tags | jq
+
+# Search by specific tags
+curl -X POST http://127.0.0.1:8000/api/search/by-tag \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tags": ["bugfix", "authentication"],
+    "limit": 20
+  }' | jq
+```
+
+### Example 4: Bulk Cleanup Workflow
+
+**Scenario:** Remove old test data
+
+**Via Dashboard:**
+1. Navigate to **Manage** tab
+2. Scroll to "Delete by Date"
+3. Select date: `2025-01-01` (delete before)
+4. Preview impact: "Will delete 892 memories"
+5. Confirm deletion
+
+**Via API:**
+```bash
+# Delete memories before specific date
+curl -X POST http://127.0.0.1:8000/api/manage/delete-by-date \
+  -H "Content-Type: application/json" \
+  -d '{
+    "before_date": "2025-01-01"
+  }' | jq
+```
+
+**Tag-Specific Cleanup:**
+```bash
+# Delete all memories with "test" tag
+curl -X POST http://127.0.0.1:8000/api/manage/delete-by-tag \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tags": ["test"]
+  }' | jq
+```
+
+### Example 5: Analytics Review
+
+**Scenario:** Review project activity and trends
+
+**Via Dashboard:**
+1. Navigate to **Analytics** tab
+2. View **Memory Growth Chart** - See creation trend over time
+3. View **Tag Usage Distribution** - Top 10 most-used tags
+4. View **Activity Heatmap** - When you're most productive
+5. Export data for external analysis
+
+**Via API:**
+```bash
+# Get overview metrics
+curl http://127.0.0.1:8000/api/analytics/overview | jq
+
+# Get growth data
+curl http://127.0.0.1:8000/api/analytics/growth | jq
+
+# Get tag usage stats
+curl http://127.0.0.1:8000/api/analytics/tag-usage | jq
+```
+
+### Example 6: Real-Time Collaboration
+
+**Scenario:** Multiple team members using shared memory
+
+**Setup:**
+```bash
+# Team member 1: Start server with hybrid backend
+export MCP_MEMORY_STORAGE_BACKEND=hybrid
+export CLOUDFLARE_API_TOKEN="token"
+export CLOUDFLARE_ACCOUNT_ID="account"
+uv run memory server --http
+```
+
+**Workflow:**
+- **Member 1**: Adds memory via dashboard → Syncs to Cloudflare in background
+- **Member 2**: Opens dashboard → SSE automatically updates with new memory
+- **Member 3**: Searches via API → Finds memory immediately (< 30s sync delay)
+
+**Real-Time Updates:**
+```javascript
+// Dashboard automatically connects to SSE
+const eventSource = new EventSource('/api/events');
+
+eventSource.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+
+  if (data.type === 'memory_created') {
+    console.log('New memory:', data.content);
+    // Dashboard auto-updates UI
+  }
+
+  if (data.type === 'sync_complete') {
+    console.log('Synced to cloud:', data.memories_synced);
+  }
+};
+```
+
+### Example 7: Time-Based Search
+
+**Scenario:** Review last week's work
+
+**Via Dashboard:**
+1. Navigate to **Search** tab
+2. Select "Time-Based Search"
+3. Enter: `"last week"`
+4. Results show all memories from past 7 days
+5. Sort by date or relevance
+
+**Via API:**
+```bash
+# Natural language time queries
+curl -X POST http://127.0.0.1:8000/api/search/by-time \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "last week",
+    "n_results": 20
+  }' | jq
+
+# Specific date range
+curl -X POST http://127.0.0.1:8000/api/search/by-time \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "October 2025",
+    "n_results": 50
+  }' | jq
+```
+
+**Supported Time Expressions:**
+- `yesterday`, `today`, `tomorrow`
+- `last week`, `this week`, `next week`
+- `last month`, `this month`
+- `2 days ago`, `3 weeks ago`
+- `October 2025`, `last January`
+
+### Example 8: Document Batch Upload
+
+**Scenario:** Upload entire project documentation folder
+
+**Via Dashboard:**
+1. Navigate to **Documents** tab
+2. Select multiple files (Cmd/Ctrl+Click or drag-and-drop folder)
+3. Choose processing mode: "Batch" (all at once)
+4. Add common tags: `documentation`, `project-alpha`
+5. Click "Upload & Process"
+6. Monitor progress bar and status
+
+**Via API (Script):**
+```bash
+#!/bin/bash
+# upload_docs.sh - Batch upload all PDFs in directory
+
+DOCS_DIR="./documentation"
+ENDPOINT="http://127.0.0.1:8000/api/documents/upload"
+TAGS="documentation,project-alpha"
+
+for file in "$DOCS_DIR"/*.pdf; do
+  echo "Uploading: $file"
+  curl -X POST "$ENDPOINT" \
+    -F "file=@$file" \
+    -F "tags=$TAGS" | jq -r '.message'
+
+  # Delay between uploads to avoid overwhelming server
+  sleep 0.5
+done
+
+echo "Batch upload complete!"
+```
+
+### Example 9: Memory Export & Backup
+
+**Scenario:** Create backup of all memories
+
+**Via Dashboard:**
+1. Navigate to **Dashboard** tab
+2. Click "Export Data" in Quick Actions
+3. Select format: JSON (includes all metadata)
+4. Downloads: `memories-backup-2025-10-28.json`
+
+**Via API:**
+```bash
+# Export all memories
+curl http://127.0.0.1:8000/api/export | jq > backup.json
+
+# Export with specific tags
+curl -X POST http://127.0.0.1:8000/api/search/by-tag \
+  -H "Content-Type: application/json" \
+  -d '{"tags": ["important"], "limit": 10000}' | jq > important-backup.json
+```
+
+**Import Workflow:**
+```bash
+# Import memories from backup
+while IFS= read -r memory; do
+  echo "$memory" | curl -X POST http://127.0.0.1:8000/api/memories \
+    -H "Content-Type: application/json" \
+    -d @-
+  sleep 0.1  # Rate limiting
+done < backup.json
+```
+
+### Example 10: Tag Management
+
+**Scenario:** Rename inconsistent tags
+
+**Via Dashboard:**
+1. Navigate to **Manage** tab
+2. Find "Tag Management" section
+3. Select tag to rename: `bug-fix`
+4. Enter new name: `bugfix`
+5. Preview impact: "Updates 156 memories"
+6. Click "Rename Tag"
+
+**Via API:**
+```bash
+# Rename tag
+curl -X POST http://127.0.0.1:8000/api/manage/rename-tag \
+  -H "Content-Type: application/json" \
+  -d '{
+    "old_tag": "bug-fix",
+    "new_tag": "bugfix"
+  }' | jq
+```
+
+**Merge Similar Tags:**
+```bash
+# Merge documentation-related tags into one
+curl -X POST http://127.0.0.1:8000/api/manage/merge-tags \
+  -H "Content-Type: application/json" \
+  -d '{
+    "source_tags": ["docs", "documentation", "wiki"],
+    "target_tag": "documentation"
+  }' | jq
+```
+
+---
+
+**Complete Dashboard Guide:** For comprehensive documentation, troubleshooting, and advanced features, see **[Web Dashboard Guide](./Web-Dashboard-Guide)**.
 
 ## Advanced Patterns
 

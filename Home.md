@@ -35,7 +35,19 @@ python install.py
 uv run memory server
 ```
 
-### 2. Basic Usage
+### 2. Access Web Dashboard
+```bash
+# Start HTTP server (enables web interface)
+uv run memory server --http
+
+# Open dashboard in browser
+open http://127.0.0.1:8000/
+```
+
+**Features:** Interactive search, document upload, analytics, bulk operations
+**Guide:** [Web Dashboard Guide](./Web-Dashboard-Guide)
+
+### 3. Basic Usage
 ```bash
 # Store important information
 "Remember that we use JWT tokens with 24-hour expiration for authentication"
@@ -47,7 +59,7 @@ uv run memory server
 "Show me what we worked on last week"
 ```
 
-### 3. Advanced Memory Management (Recommended)
+### 4. Advanced Memory Management (Recommended)
 ```bash
 # Install Dual-Layer Memory Intelligence
 cd claude-hooks
@@ -108,7 +120,8 @@ Essential guides to get you productive quickly:
 | **[Installation Guide](./01-Installation-Guide)** | Complete setup for all platforms and backends |
 | **[Platform Setup Guide](./02-Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
 | **[Integration Guide](./03-Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
-| **[Memory Hooks & Natural Triggers](./Memory-Hooks-Complete-Guide)** | 🆕 Complete guide to all memory hooks (v7.1.4) |
+| **[Web Dashboard Guide](./Web-Dashboard-Guide)** | 🆕 Interactive web interface, search, analytics, document upload (v8.9.0) |
+| **[Memory Hooks & Natural Triggers](./Memory-Hooks-Complete-Guide)** | Complete guide to all memory hooks (v7.1.4) |
 | **[Claude Code Commands](./Claude-Code-Commands-Wiki)** | Conversational memory commands for Claude Code |
 
 ### Advanced Topics

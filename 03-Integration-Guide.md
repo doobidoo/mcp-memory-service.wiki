@@ -480,6 +480,75 @@ curl -k -X POST https://localhost:8000/api/search/by-tag \
   -d '{"tags": ["api"], "match_all": false}'
 ```
 
+### Web Dashboard (Interactive UI)
+
+**Overview:**
+The MCP Memory Service includes a production-ready web dashboard providing complete memory management through an intuitive interface. Perfect for:
+- Visual exploration of your memories
+- Document ingestion (PDF, DOCX, PPTX, TXT, MD)
+- Advanced search with semantic, tag, and time-based queries
+- Bulk operations and analytics
+
+**Quick Start:**
+```bash
+# Start HTTP server with dashboard
+uv run memory server --http
+
+# Access dashboard (default port)
+open http://127.0.0.1:8000/
+
+# Or use HTTPS (production)
+open https://localhost:8443/
+```
+
+**Dashboard Features:**
+
+| Tab | Features |
+|-----|----------|
+| **Dashboard** | Overview metrics, recent memories, quick actions, real-time updates (SSE) |
+| **Search** | Semantic search, tag filtering, time-based queries ("last week", "yesterday") |
+| **Browse** | Interactive tag cloud, filter by tags, tag statistics |
+| **Documents** | Drag-and-drop upload, batch/individual processing, upload history |
+| **Manage** | Bulk delete by tag/date, cleanup duplicates, tag management, DB optimization |
+| **Analytics** | Memory growth charts, tag usage, activity heatmap, storage reports |
+| **API Docs** | Interactive API reference with request builder |
+
+**Performance:**
+- Page Load: 25ms (target: <2s) ✅
+- Memory Operations: 26ms (target: <1s) ✅
+- Tag Search: <100ms (target: <500ms) ✅
+
+**Key Features:**
+- **Real-time Updates**: Server-Sent Events (SSE) with 30-second heartbeat
+- **Mobile Responsive**: CSS breakpoints for mobile (768px) and tablet (1024px)
+- **Dark/Light Mode**: Toggle with persistent preferences
+- **Document Ingestion**: Upload documents with automatic chunking
+- **Security**: XSS protection, OAuth 2.1 integration (optional)
+
+**Configuration:**
+```bash
+# Environment variables
+export MCP_HTTP_ENABLED=true
+export MCP_HTTP_PORT=8000              # HTTP port
+export MCP_HTTPS_ENABLED=true          # Enable HTTPS
+export MCP_HTTPS_PORT=8443             # HTTPS port
+export MCP_API_KEY="your-secure-key"   # Optional API key
+
+# CORS for external clients
+export MCP_CORS_ORIGINS="https://example.com"
+
+# Upload limits
+export MCP_MAX_UPLOAD_SIZE=52428800    # 50MB
+```
+
+**Use Cases:**
+1. **Project Documentation Repository** - Upload all project docs for AI access
+2. **Bug Tracking & Solutions** - Visual search for similar issues and fixes
+3. **Development Journal** - Track decisions with analytics
+4. **Team Knowledge Sharing** - Export/import knowledge bases
+
+**Complete Guide:** See **[Web Dashboard Guide](./Web-Dashboard-Guide)** for comprehensive documentation, troubleshooting, and advanced features.
+
 ### JavaScript/TypeScript Integration
 
 **Node.js Client:**
