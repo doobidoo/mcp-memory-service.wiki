@@ -479,7 +479,7 @@ Top 10 Tags:
 └─────────────────┴──────┘
 ```
 
-**c) Memory Types Breakdown**
+**c) Memory Types Breakdown** ⚠️ *Planned Feature*
 ```
 Pie chart showing memory type distribution
 
@@ -492,7 +492,7 @@ Types:
 └─ other: 5% (85)
 ```
 
-**d) Activity Heatmap**
+**d) Activity Heatmap** ⚠️ *Planned Feature*
 ```
 Calendar heatmap showing daily activity
 
@@ -504,7 +504,7 @@ Mon  Tue  Wed  Thu  Fri  Sat  Sun
 Darker = More activity
 ```
 
-**Reports:**
+**Reports:** ⚠️ *Planned Features*
 
 **Top Tags Report**
 - Most frequently used tags (last 30 days)
