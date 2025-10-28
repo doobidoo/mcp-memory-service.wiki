@@ -157,14 +157,16 @@ When you need answers:
 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   AI Clients    │    │  MCP Memory     │    │  Storage        │
-│                 │    │  Service        │    │  Backends       │
-├─────────────────┤    ├─────────────────┤    ├─────────────────┤
-│ Claude Desktop  │◄──►│ MCP Protocol    │◄──►│ Hybrid (Rec)    │
-│ Claude Code     │    │ HTTP/HTTPS API  │    │ SQLite-vec      │
-│ VS Code         │    │ OAuth 2.1 Auth  │    │ ChromaDB        │
-│ Custom Apps     │    │ Memory Manager  │    │ Cloudflare      │
-│                 │    │ Search Engine   │    │ Custom Backend  │
+│   AI Clients    │    │  MCP Memory     │    │ Storage Backend │
+│                 │    │  Service v8.9   │    │                 │
+│ • Claude Desktop│◄──►│ • MCP Protocol  │◄──►│ • Hybrid 🌟     │
+│ • Claude Code   │    │ • HTTP Transport│    │   (5ms local +  │
+│   (HTTP/OAuth)  │    │ • OAuth 2.1 Auth│    │    cloud sync)  │
+│ • VS Code       │    │ • Memory Store  │    │ • SQLite-vec    │
+│ • Cursor        │    │ • Semantic      │    │ • Cloudflare    │
+│ • 13+ AI Apps   │    │   Search        │    │                 │
+│ • Web Dashboard │    │ • Doc Ingestion │    │ Zero DB Locks ✅│
+│   (Port 8888)   │    │ • Zero DB Locks │    │ Auto-Config ✅  │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
