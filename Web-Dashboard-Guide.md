@@ -88,6 +88,8 @@ journalctl --user -u mcp-memory-http.service -f
 
 **Purpose:** Overview and quick access to recent memories
 
+![Dashboard Tab](images/dashboard/01-dashboard.png)
+
 **Layout:**
 - **Header Section**
   - Version badge (v8.9.0)
@@ -130,6 +132,8 @@ journalctl --user -u mcp-memory-http.service -f
 ### 2. Search Tab
 
 **Purpose:** Advanced search with multiple query types
+
+![Search Tab](images/dashboard/02-search.png)
 
 **Search Capabilities:**
 
@@ -194,6 +198,8 @@ journalctl --user -u mcp-memory-http.service -f
 
 **Purpose:** Visual tag exploration and filtering
 
+![Browse Tab](images/dashboard/03-browse.png)
+
 **Features:**
 
 **Tag Cloud**
@@ -233,6 +239,8 @@ documentation (67 memories)
 ### 4. Documents Tab
 
 **Purpose:** Upload and ingest documents into memory
+
+![Documents Tab](images/dashboard/04-documents.png)
 
 **Supported Formats:**
 | Format | Parser | Quality | Features |
@@ -323,6 +331,8 @@ export LLAMAPARSE_API_KEY="llx-..."
 ### 5. Manage Tab
 
 **Purpose:** Bulk operations and database maintenance
+
+![Manage Tab](images/dashboard/05-manage.png)
 
 **Bulk Delete Operations:**
 
@@ -429,6 +439,8 @@ Estimated time: ~5 minutes
 
 **Purpose:** Insights and visualizations
 
+![Analytics Tab](images/dashboard/06-analytics.png)
+
 **Overview Metrics:**
 ```
 ┌─────────────┬────────────┬─────────────┬────────────┐
@@ -522,6 +534,8 @@ Darker = More activity
 ### 7. API Docs Tab
 
 **Purpose:** REST API reference and testing
+
+![API Docs Tab](images/dashboard/07-api-docs.png)
 
 **API Endpoints Documentation:**
 
@@ -652,7 +666,30 @@ sync_complete → Update sync status (hybrid backend)
 - Low overhead (server push)
 - Automatic reconnection
 
+### Add Memory Modal
+
+**Purpose:** Quick memory creation interface
+
+![Add Memory Modal](images/dashboard/08-add-memory-modal.png)
+
+**Fields:**
+- **Content** - Main memory text (required, multiline)
+- **Tags** - Comma-separated tags for organization
+- **Memory Type** - note, reference, milestone, etc.
+- **Metadata** - Additional JSON metadata (optional)
+
+**Features:**
+- Auto-save draft to localStorage
+- Tag suggestions from existing tags
+- Character count indicator
+- Keyboard shortcut: `Ctrl/Cmd + N`
+- Immediate SSE notification on save
+
 ### Settings Modal
+
+**Purpose:** System configuration and preferences
+
+![Settings Modal](images/dashboard/09-settings-modal.png)
 
 **System Information:**
 ```
@@ -692,11 +729,21 @@ Enter         - Select/Open
 - Keyboard: `Ctrl/Cmd + D`
 - Automatically detects system preference
 
+**Dashboard in Dark Mode:**
+
+![Dark Mode - Dashboard](images/dashboard/10-dark-mode-dashboard.png)
+
+**Search Tab in Dark Mode:**
+
+![Dark Mode - Search](images/dashboard/11-dark-mode-search.png)
+
 **Features:**
 - Smooth transition animation
 - Persistent preference (localStorage)
 - All UI elements styled appropriately
 - Reduced eye strain for night usage
+
+---
 
 ### Mobile Responsive Design
 
