@@ -141,6 +141,8 @@ When you need answers:
 | **[Troubleshooting](./07-TROUBLESHOOTING)** | Common issues and solutions ⭐ **NEW: Backend Configuration Issues** |
 | **[FAQ](./08-FAQ)** | Frequently asked questions |
 | **[Examples](./09-Examples)** | Practical code examples and workflows |
+| **[Complete Feature List](./10-Complete-Feature-List)** | 🆕 All 33 features with examples and use cases |
+| **[Agent Integrations Guide](./11-Agent-Integrations-Guide)** | 🆕 Workflow automation with Groq, Gemini, Amp CLI |
 
 ---
 
