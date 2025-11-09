@@ -1140,3 +1140,63 @@ python scripts/migration/migrate_backend.py --source cloudflare --dest hybrid
 - [Agent Integrations Guide](11-Agent-Integrations-Guide.md) - Workflow automation
 - [TROUBLESHOOTING](07-TROUBLESHOOTING.md) - Common issues
 - [GitHub Repository](https://github.com/doobidoo/mcp-memory-service)
+
+---
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center" width="25%">
+<h4>📚 Documentation</h4>
+<a href="./Home">Home</a><br>
+<a href="./01-Installation-Guide">Installation</a><br>
+<a href="./03-Integration-Guide">Integration</a><br>
+<a href="./07-TROUBLESHOOTING">Troubleshooting</a>
+</td>
+<td align="center" width="25%">
+<h4>🚀 Features</h4>
+<a href="./10-Complete-Feature-List">All 33 Features</a><br>
+<a href="./Memory-Hooks-Complete-Guide">Memory Hooks</a><br>
+<a href="./Web-Dashboard-Guide">Web Dashboard</a><br>
+<a href="./OAuth-2.1-Setup-Guide">OAuth 2.1</a>
+</td>
+<td align="center" width="25%">
+<h4>🤖 Automation</h4>
+<a href="./11-Agent-Integrations-Guide">Agent Guide</a><br>
+<a href="./12-Using-Agents-in-Other-Repositories">Cross-Repo Setup</a><br>
+<a href="./Context-Provider-Workflow-Automation">Context Provider</a><br>
+</td>
+<td align="center" width="25%">
+<h4>🌟 Community</h4>
+<a href="https://github.com/doobidoo/mcp-memory-service">GitHub</a><br>
+<a href="https://github.com/doobidoo/mcp-memory-service/discussions">Discussions</a><br>
+<a href="https://github.com/doobidoo/mcp-memory-service/issues">Issues</a><br>
+<a href="https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md">Contribute</a>
+</td>
+</tr>
+</table>
+
+---
+
+**MCP Memory Service** • Zero database locks • 5ms reads • 85% accurate memory triggers
+
+*Maintained by the community • Licensed under [MIT](https://github.com/doobidoo/mcp-memory-service/blob/main/LICENSE)*
+
+</div>
+
+---
+
+## 📚 Documentation | 🚀 Features | 🤖 Automation | 🌟 Community
+
+**Documentation**: [Home](./Home) • [Installation](./01-Installation-Guide) • [Integration](./03-Integration-Guide) • [Troubleshooting](./07-TROUBLESHOOTING)
+
+**Features**: [All 33 Features](./10-Complete-Feature-List) • [Memory Hooks](./Memory-Hooks-Complete-Guide) • [Web Dashboard](./Web-Dashboard-Guide) • [OAuth 2.1](./OAuth-2.1-Setup-Guide)
+
+**Automation**: [Agent Guide](./11-Agent-Integrations-Guide) • [Cross-Repo Setup](./12-Using-Agents-in-Other-Repositories) • [Context Provider](./Context-Provider-Workflow-Automation)
+
+**Community**: [GitHub](https://github.com/doobidoo/mcp-memory-service) • [Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [Issues](https://github.com/doobidoo/mcp-memory-service/issues) • [Contribute](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md)
+
+---
+
+**MCP Memory Service** • Zero database locks • 5ms reads • 85% accurate memory triggers • [MIT License](https://github.com/doobidoo/mcp-memory-service/blob/main/LICENSE)

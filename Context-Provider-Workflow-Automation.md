@@ -392,3 +392,7 @@ When a developer says **"Feature complete, all tests passing"**, the system auto
 ---
 
 **Start automating your workflows today!** Create your first context pattern and experience intelligent workflow guidance.
+
+---
+
+**[MCP Memory Service](https://github.com/doobidoo/mcp-memory-service)** • [🏠 Home](./Home) • [📚 Docs](./01-Installation-Guide) • [🔧 Troubleshooting](./07-TROUBLESHOOTING) • [💬 Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [⭐ Star](https://github.com/doobidoo/mcp-memory-service)

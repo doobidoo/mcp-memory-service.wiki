@@ -1260,3 +1260,7 @@ curl -X POST http://127.0.0.1:8000/api/documents/upload \
 ---
 
 *This guide documents the Web Dashboard as of v8.9.0. For the latest updates, see the [CHANGELOG](https://github.com/doobidoo/mcp-memory-service/blob/main/CHANGELOG.md).*
+
+---
+
+**[MCP Memory Service](https://github.com/doobidoo/mcp-memory-service)** • [🏠 Home](./Home) • [📚 Docs](./01-Installation-Guide) • [🔧 Troubleshooting](./07-TROUBLESHOOTING) • [💬 Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [⭐ Star](https://github.com/doobidoo/mcp-memory-service)

@@ -374,3 +374,6 @@ const stats = await getSessionStats(projectId);
 - **Network security**: Use HTTPS endpoints for production
 
 This reference covers the essential development patterns and integration methods for maximizing productivity with MCP Memory Service.
+---
+
+**[MCP Memory Service](https://github.com/doobidoo/mcp-memory-service)** • [🏠 Home](./Home) • [📚 Docs](./01-Installation-Guide) • [🔧 Troubleshooting](./07-TROUBLESHOOTING) • [💬 Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [⭐ Star](https://github.com/doobidoo/mcp-memory-service)

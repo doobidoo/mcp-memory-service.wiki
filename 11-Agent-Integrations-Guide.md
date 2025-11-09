@@ -1146,3 +1146,19 @@ export GROQ_API_KEY="your-key"
 - [Context Provider Automation](Context-Provider-Workflow-Automation.md) - Rule-based triggers
 - [Advanced Configuration](04-Advanced-Configuration.md) - Production setup
 - [GitHub Repository](https://github.com/doobidoo/mcp-memory-service)
+
+---
+
+## 📚 Documentation | 🚀 Features | 🤖 Automation | 🌟 Community
+
+**Documentation**: [Home](./Home) • [Installation](./01-Installation-Guide) • [Integration](./03-Integration-Guide) • [Troubleshooting](./07-TROUBLESHOOTING)
+
+**Features**: [All 33 Features](./10-Complete-Feature-List) • [Memory Hooks](./Memory-Hooks-Complete-Guide) • [Web Dashboard](./Web-Dashboard-Guide) • [OAuth 2.1](./OAuth-2.1-Setup-Guide)
+
+**Automation**: [Agent Guide](./11-Agent-Integrations-Guide) • [Cross-Repo Setup](./12-Using-Agents-in-Other-Repositories) • [Context Provider](./Context-Provider-Workflow-Automation)
+
+**Community**: [GitHub](https://github.com/doobidoo/mcp-memory-service) • [Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [Issues](https://github.com/doobidoo/mcp-memory-service/issues) • [Contribute](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md)
+
+---
+
+**MCP Memory Service** • Zero database locks • 5ms reads • 85% accurate memory triggers • [MIT License](https://github.com/doobidoo/mcp-memory-service/blob/main/LICENSE)

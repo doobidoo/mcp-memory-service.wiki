@@ -613,3 +613,6 @@ await benchmark_search()
 - **Network**: <1MB/s average throughput
 
 Following these optimization guidelines will ensure your MCP Memory Service performs efficiently at any scale.
+---
+
+**[MCP Memory Service](https://github.com/doobidoo/mcp-memory-service)** • [🏠 Home](./Home) • [📚 Docs](./01-Installation-Guide) • [🔧 Troubleshooting](./07-TROUBLESHOOTING) • [💬 Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [⭐ Star](https://github.com/doobidoo/mcp-memory-service)

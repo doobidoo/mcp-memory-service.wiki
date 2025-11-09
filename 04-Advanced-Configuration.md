@@ -593,3 +593,6 @@ f"TIL: {concept} | Source: {where} | Application: {how}"
 5. **Batch Operations**: Group related memories when possible
 
 These advanced configurations will help you build a powerful, integrated memory system that grows more valuable over time.
+---
+
+**[MCP Memory Service](https://github.com/doobidoo/mcp-memory-service)** • [🏠 Home](./Home) • [📚 Docs](./01-Installation-Guide) • [🔧 Troubleshooting](./07-TROUBLESHOOTING) • [💬 Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [⭐ Star](https://github.com/doobidoo/mcp-memory-service)

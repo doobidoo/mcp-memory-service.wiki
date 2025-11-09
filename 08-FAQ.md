@@ -265,3 +265,6 @@ If you're still having issues:
 3. **Backup data**: Regular exports of important memories
 4. **Update regularly**: Keep service and dependencies updated
 5. **Use appropriate backends**: Choose based on your use case
+---
+
+**[MCP Memory Service](https://github.com/doobidoo/mcp-memory-service)** • [🏠 Home](./Home) • [📚 Docs](./01-Installation-Guide) • [🔧 Troubleshooting](./07-TROUBLESHOOTING) • [💬 Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [⭐ Star](https://github.com/doobidoo/mcp-memory-service)
