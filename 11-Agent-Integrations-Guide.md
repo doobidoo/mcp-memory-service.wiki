@@ -1088,8 +1088,58 @@ time gemini "test"                 # ~2-3s
 
 ---
 
+## Using Agents in Other Repositories
+
+These agents were designed for mcp-memory-service but are **portable to other projects** with appropriate configuration.
+
+### Portability Overview
+
+| Component | Portability | Best For |
+|-----------|-------------|----------|
+| **Amp CLI Bridge** | 95% | ✅ **All languages** - Works as-is |
+| **GraphQL Helpers** | 100% | ✅ **All languages** - Pure GitHub API |
+| **GitHub Release Manager** | 70% | ✅ Python, Node.js, Rust (version file mapping) |
+| **Code Quality Guard** | 60% | ⚠️ Needs file extension and complexity config |
+| **Gemini PR Automator** | 50% | ⚠️ Requires script rewrites per language |
+
+### Quick Start (Python Projects)
+
+```bash
+# 1. Copy agent definitions
+mkdir -p .claude/agents
+curl -o .claude/agents/github-release-manager.md \
+  https://raw.githubusercontent.com/doobidoo/mcp-memory-service/main/.claude/agents/github-release-manager.md
+
+# 2. Copy portable scripts (work with any language)
+mkdir -p scripts/pr/lib
+curl -o scripts/pr/watch_reviews.sh \
+  https://raw.githubusercontent.com/doobidoo/mcp-memory-service/main/scripts/pr/watch_reviews.sh
+chmod +x scripts/pr/*.sh
+
+# 3. Update version file paths in agent definitions
+# 4. Configure GROQ_API_KEY for fast LLM calls
+export GROQ_API_KEY="your-key"
+```
+
+### Language-Specific Guides
+
+**For detailed migration instructions, see:**
+- **[Using Agents in Other Repositories](12-Using-Agents-in-Other-Repositories.md)** - Complete cross-repository guide
+
+**Covers:**
+- ✅ Python projects (30 min setup)
+- ✅ Node.js/TypeScript projects (2-3 hours)
+- ✅ Rust projects (4-6 hours)
+- ✅ Go projects (6-8 hours)
+- ✅ Configuration templates
+- ✅ Migration checklists
+- ✅ Troubleshooting
+
+---
+
 ## Related Resources
 
+- [Using Agents in Other Repositories](12-Using-Agents-in-Other-Repositories.md) - 🆕 Cross-repository agent setup
 - [Complete Feature List](10-Complete-Feature-List.md) - All 33 features
 - [Integration Guide](03-Integration-Guide.md) - Client setup
 - [Memory Hooks Guide](Memory-Hooks-Complete-Guide.md) - Natural Memory Triggers

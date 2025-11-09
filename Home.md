@@ -143,6 +143,7 @@ When you need answers:
 | **[Examples](./09-Examples)** | Practical code examples and workflows |
 | **[Complete Feature List](./10-Complete-Feature-List)** | 🆕 All 33 features with examples and use cases |
 | **[Agent Integrations Guide](./11-Agent-Integrations-Guide)** | 🆕 Workflow automation with Groq, Gemini, Amp CLI |
+| **[Using Agents in Other Repositories](./12-Using-Agents-in-Other-Repositories)** | 🆕 Portable agent setup for Python, Node.js, Rust, Go |
 
 ---
 
