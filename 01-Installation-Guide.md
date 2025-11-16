@@ -446,7 +446,7 @@ After successful installation:
 2. **⚡ [Quick Reference](./Claude-Code-Quick-Reference)** - Essential commands  
 3. **🏷️ [Tag Management](./Tag-System-Migration-and-Management)** - Organize your memories
 4. **🔧 [Troubleshooting](./TROUBLESHOOTING)** - Fix common issues
-5. **🚀 [Performance Optimization](./Performance-Optimization-‐-From-8‐10s-to-Under-1s)** - Speed improvements
+5. **🚀 [Performance Optimization](./05-Performance-Optimization)** - Speed improvements and benchmarks
 
 ---
 
