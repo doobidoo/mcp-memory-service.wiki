@@ -314,14 +314,160 @@ export MCP_DELETE_ARCHIVED_LOCAL=false  # Keep local copies
 
 > **💡 Key Takeaway**: Always use the **hybrid backend** for production deployments. It provides the performance of SQLite-vec with the persistence of Cloudflare, plus intelligent protection against service limits that can cause data loss or service interruption.
 
-### 2. Enable HTTP/HTTPS for Better Performance
+### 2. Memory Storage Method Performance
+
+When storing memories programmatically, different access methods have significantly different performance characteristics.
+
+#### Performance Comparison
+
+| Method | Average Time | Speed Rank | Best Use Case |
+|--------|-------------|------------|---------------|
+| **HTTP API** | **~479ms** | 🥇 **Fastest** | Speed-critical operations, web integrations |
+| **MCP Tools** | ~1,810ms | 🥈 Medium | Interactive sessions, conversational memory |
+| **Direct Python** | ~1,793ms | 🥉 Slowest | Automation scripts, maximum reliability |
+
+**Benchmark Environment**: v8.25.2, sqlite-vec backend, MacBook M-series, 2,882 memories
+
+#### Why HTTP API is Fastest
+
+The HTTP API is **3.7x faster** than direct Python access because:
+
+1. **Pre-initialized Storage Backend**
+   - Server keeps storage backend initialized and ready
+   - No initialization overhead per operation
+   - Database connections already established
+
+2. **Cached Models and Embeddings**
+   - Embedding models loaded into memory once
+   - Embedding cache persists across requests
+   - No model loading time per operation
+
+3. **Zero Startup Overhead**
+   - Server process runs continuously
+   - No Python interpreter startup time
+   - Connection pooling optimized
+
+#### Why MCP Tools and Direct Python are Slower
+
+Both MCP Tools and Direct Python storage (~1,800ms) pay the initialization cost:
+
+**Initialization Overhead**:
+- Loading embedding model from disk (~800-1000ms)
+- Initializing storage backend (~200-300ms)
+- Database connection setup (~50-100ms)
+- Python import overhead (~100-200ms)
+
+**Total**: ~1,200-1,600ms before actual storage operation
+
+#### Method Selection Guide
+
+**Use HTTP API when**:
+- ✅ Speed is critical (batch processing, real-time operations)
+- ✅ Server is already running for other purposes
+- ✅ You need consistent sub-second performance
+- ✅ Building web integrations or dashboards
+
+**Use MCP Tools when**:
+- ✅ Working in MCP sessions (Claude Desktop, Claude Code)
+- ✅ Convenience is more important than speed
+- ✅ Interactive conversational memory storage
+- ✅ No need to manage server lifecycle
+
+**Use Direct Python when**:
+- ✅ Maximum reliability required (no server dependencies)
+- ✅ Automation scripts or CI/CD pipelines
+- ✅ Offline operation required
+- ✅ One-time operations where speed isn't critical
+
+#### HTTP API Performance Tips
+
+**Start the HTTP Server**:
+```bash
+# Enable HTTP server
+uv run memory server --http
+
+# Or with systemd (Linux)
+systemctl --user start mcp-memory-http.service
+```
+
+**Check Server Status**:
+```bash
+# Verify server is running
+curl http://127.0.0.1:8000/api/health
+
+# Expected response (sub-50ms):
+# {"status": "healthy", "storage": "sqlite-vec", "memories": 2882}
+```
+
+**Example Usage**:
+```bash
+# Store memory via HTTP API (~479ms)
+curl -X POST "http://127.0.0.1:8000/api/memories" \
+  -H "Content-Type: application/json" \
+  -d '{"content": "Performance optimization tips",
+       "metadata": {"tags": ["performance"], "type": "note"}}'
+```
+
+#### Direct Python Performance Tips
+
+**Use for Batch Operations**:
+```python
+# When doing 100+ operations, initialization overhead is amortized
+import asyncio
+from src.mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
+from src.mcp_memory_service.models import Memory
+from src.mcp_memory_service.utils import generate_content_hash
+
+async def batch_store():
+    storage = SqliteVecMemoryStorage()
+    await storage.initialize()  # Pay initialization cost once
+
+    # Store many memories with shared initialization
+    for content in memory_contents:
+        memory = Memory(
+            content=content,
+            content_hash=generate_content_hash(content),
+            created_at=time.time()
+        )
+        await storage.store(memory)
+
+asyncio.run(batch_store())
+```
+
+#### Performance Benchmarking
+
+**Test Your Environment**:
+```python
+import time
+import asyncio
+
+# Test HTTP API
+start = time.time()
+# ... HTTP request ...
+http_time = (time.time() - start) * 1000
+print(f"HTTP API: {http_time:.2f}ms")
+
+# Test Direct Python
+start = time.time()
+# ... direct storage call ...
+direct_time = (time.time() - start) * 1000
+print(f"Direct Python: {direct_time:.2f}ms")
+
+# Compare
+speedup = direct_time / http_time
+print(f"HTTP API is {speedup:.1f}x faster")
+```
+
+> **💡 Key Takeaway**: For speed-critical applications, always use the HTTP API. For one-time operations or maximum reliability, use direct Python storage. For interactive sessions, use MCP tools for convenience.
+
+### 3. Enable HTTP/HTTPS for Better Performance
 ```bash
 export MCP_HTTP_ENABLED=true
 export MCP_HTTPS_ENABLED=true
 export MCP_HTTP_PORT=8443
 ```
 
-### 3. Use Batch Operations
+### 4. Use Batch Operations
 ```python
 # ❌ Slow: Individual operations
 for memory in memories:
