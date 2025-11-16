@@ -329,7 +329,7 @@ When storing memories programmatically, different access methods have significan
 
 **Benchmark Environment**: v8.26.0 (with global caching), hybrid backend, MacBook M-series, 2,882 memories
 
-> **🆕 v8.26.0 Game Changer**: MCP tools now feature global caching, making them **411,457x faster** on cache hits (~0.01ms vs ~2,485ms). After the first initialization, MCP tools are essentially instantaneous and **41x faster than HTTP API**!
+> **🆕 v8.26.0 Game Changer**: MCP tools now feature global caching, making them **248,500x faster** on cache hits (0.01ms vs 2,485ms). After the first initialization, MCP tools are essentially instantaneous and **41x faster than HTTP API**!
 
 #### Why MCP Tools Are Now Fastest (v8.26.0+) 🆕
 
@@ -343,7 +343,7 @@ When storing memories programmatically, different access methods have significan
    - Caches everything for subsequent calls
 
 2. **Subsequent Calls (Cache Hit)**: ~0.01ms
-   - **411,457x faster** than uncached
+   - **248,500x faster** than uncached (2,485ms → 0.01ms)
    - Reuses cached storage instance
    - Reuses cached embedding models
    - Essentially instantaneous
@@ -355,7 +355,7 @@ When storing memories programmatically, different access methods have significan
    - Zero memory leaks (cached instances cleaned up on shutdown)
 
 **Why This Works**:
-- Storage backend initialization eliminated (~1,800ms saved)
+- Storage backend initialization eliminated (~1800ms saved)
 - Embedding model loading eliminated (~600ms saved)
 - Only business logic executes (~0.01ms)
 - Cache key: `"{backend_type}:{db_path}"` ensures correct reuse
@@ -381,15 +381,15 @@ Before global caching, the HTTP API was **3.7x faster** than uncached MCP tools 
 
 #### Why MCP Tools and Direct Python are Slower
 
-Both MCP Tools and Direct Python storage (~1,800ms) pay the initialization cost:
+Both MCP Tools and Direct Python storage (~1800ms) pay the initialization cost:
 
 **Initialization Overhead**:
-- Loading embedding model from disk (~800-1000ms)
-- Initializing storage backend (~200-300ms)
-- Database connection setup (~50-100ms)
-- Python import overhead (~100-200ms)
+- Loading embedding model from disk (~800 to 1000ms)
+- Initializing storage backend (~200 to 300ms)
+- Database connection setup (~50 to 100ms)
+- Python import overhead (~100 to 200ms)
 
-**Total**: ~1,200-1,600ms before actual storage operation
+**Total**: ~1200 to 1600ms before actual storage operation
 
 #### Method Selection Guide (Updated for v8.26.0+)
 
@@ -522,9 +522,10 @@ print(f"HTTP API is {speedup:.1f}x faster")
 
 **Key Insights**:
 - ✅ **Exceptional cache performance**: 0.01ms average cache hits
-- ✅ **Fast cold start**: 247ms vs 1,810ms baseline (86% improvement)
+- ✅ **Fast cold start**: 247ms vs 1810ms baseline (86% improvement)
 - ✅ **Warm calls optimized**: All operations <20ms
 - ✅ **90% cache hit rate**: Demonstrates effective global caching
+- ✅ **vs baseline speedup**: 181,000x faster (1810ms → 0.01ms)
 
 ##### MacBook M-series (Referenced)
 **Database**: 2,882 memories, Hybrid backend
