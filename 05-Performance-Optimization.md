@@ -495,6 +495,55 @@ print(f"HTTP API is {speedup:.1f}x faster")
 
 > **💡 Key Takeaway (v8.26.0+)**: For Claude Desktop/Code users, **MCP Tools are now the fastest and most convenient option**. The global caching makes them 41x faster than HTTP API after the first call. HTTP API remains useful for web integrations and non-MCP clients. Direct Python is best for automation scripts and offline operation.
 
+#### Real-World Hardware Performance Benchmarks
+
+**v8.26.0 Performance Results** across different hardware configurations:
+
+##### Linux Desktop (Manjaro, Python 3.13)
+**Hardware**: AMD/Intel CPU, 16GB RAM
+**Database**: 2,851 memories, SQLite-vec backend
+**Test Date**: November 16, 2025
+
+**MCP Server Caching Performance**:
+| Metric | Result | Notes |
+|--------|--------|-------|
+| **Cache Miss (First Call)** | 247.95ms | One-time initialization cost |
+| **Cache Hit (Average)** | 0.01ms | Subsequent calls |
+| **Speedup Factor** | 33,667x | After initial warm-up |
+| **Cache Hit Rate** | 90.0% | Excellent efficiency |
+| **vs Baseline (1,810ms)** | 86% faster | Even on cache miss |
+
+**Code Execution API Performance**:
+| Operation | Cold Call | Warm Call (Avg) | Performance |
+|-----------|-----------|-----------------|-------------|
+| **Search** | 16.6ms | 3.6ms | Sub-20ms response |
+| **Store** | N/A | 13.3ms | Fast writes |
+| **Health** | N/A | 7.4ms | Quick checks |
+
+**Key Insights**:
+- ✅ **Exceptional cache performance**: 0.01ms average cache hits
+- ✅ **Fast cold start**: 247ms vs 1,810ms baseline (86% improvement)
+- ✅ **Warm calls optimized**: All operations <20ms
+- ✅ **90% cache hit rate**: Demonstrates effective global caching
+
+##### MacBook M-series (Referenced)
+**Database**: 2,882 memories, Hybrid backend
+
+**MCP Tools Performance** (from previous benchmarks):
+| Method | Average Time | Notes |
+|--------|-------------|-------|
+| MCP Tools (cached) | ~0.01ms | After warm-up |
+| HTTP API | ~479ms | Server running |
+| MCP Tools (uncached) | ~2,485ms | First call only |
+
+**Performance Comparison**:
+- Similar cache hit performance (~0.01ms) across both systems
+- Linux shows faster cold start (247ms vs ~2,485ms reported)
+- Consistent sub-millisecond cached performance
+- Platform-independent optimization benefits
+
+> **💡 Hardware Insight**: The v8.26.0 global caching optimization delivers consistent sub-millisecond performance across different hardware platforms (Linux x86_64, macOS ARM). Cache hit times of 0.01ms are essentially instantaneous regardless of underlying CPU architecture.
+
 ### 3. Enable HTTP/HTTPS for Better Performance
 ```bash
 export MCP_HTTP_ENABLED=true
