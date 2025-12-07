@@ -121,6 +121,7 @@ Essential guides to get you productive quickly:
 | **[Platform Setup Guide](./02-Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
 | **[Integration Guide](./03-Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
 | **[Web Dashboard Guide](./Web-Dashboard-Guide)** | 🆕 Interactive web interface, search, analytics, document upload (v8.9.0) |
+| **[Memory Quality System Guide](./14-Memory-Quality-System-Guide)** | ✨ AI-powered quality scoring, local SLM, smart consolidation (v8.45.0+) |
 | **[Memory Hooks & Natural Triggers](./Memory-Hooks-Complete-Guide)** | Complete guide to all memory hooks (v7.1.4) |
 | **[Claude Code Commands](./Claude-Code-Commands-Wiki)** | Conversational memory commands for Claude Code |
 

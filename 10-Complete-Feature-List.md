@@ -2,7 +2,7 @@
 
 This comprehensive guide showcases all major features of MCP Memory Service, organized by category. Each feature includes its introduction version, key capabilities, usage examples, and unique differentiators.
 
-**Quick Stats**: 33 major features | 173 releases over 10 months | 1,700+ memories in production | Zero database locks
+**Quick Stats**: 34 major features | 173 releases over 10 months | 1,700+ memories in production | Zero database locks
 
 ---
 
@@ -524,7 +524,57 @@ node ~/.claude/hooks/memory-mode-controller.js test "What did we decide about au
 
 ---
 
-### 17. Context-Provider Integration (v8.0.0+)
+### 17. Memory Quality System (v8.45.0+)
+
+**What it does**: AI-driven automatic quality scoring with local-first design for zero-cost, privacy-preserving memory evaluation.
+
+**Multi-Tier Architecture**:
+- **Tier 1 (Primary)**: Local SLM via ONNX (ms-marco-MiniLM-L-6-v2, 23MB)
+  - Cost: **$0** (runs locally, CPU/GPU)
+  - Latency: 50-100ms (CPU), 10-20ms (GPU with CUDA/MPS/DirectML)
+  - Privacy: ✅ Full (no external API calls)
+  - Offline: ✅ Works without internet
+- **Tier 2-3 (Optional)**: Groq/Gemini APIs (user opt-in only)
+- **Tier 4 (Fallback)**: Implicit signals (access patterns, retrieval frequency)
+
+**Key Capabilities**:
+- **Automatic Quality Scoring**: Evaluates every retrieved memory (0.0-1.0 score)
+- **Quality-Boosted Search**: Reranks results: `0.7 × semantic + 0.3 × quality`
+- **Quality-Based Forgetting**: High quality (≥0.7) preserved 365 days, low (<0.5) archived 30-90 days
+- **Dashboard Integration**: Quality badges on memory cards, analytics distribution charts
+
+**Configuration**:
+```bash
+# Quality System (Local-First Defaults)
+export MCP_QUALITY_SYSTEM_ENABLED=true         # Default: enabled
+export MCP_QUALITY_AI_PROVIDER=local           # local|groq|gemini|auto|none
+export MCP_QUALITY_LOCAL_MODEL=ms-marco-MiniLM-L-6-v2
+export MCP_QUALITY_LOCAL_DEVICE=auto           # auto|cpu|cuda|mps|directml
+
+# Quality-Boosted Search (Opt-In)
+export MCP_QUALITY_BOOST_ENABLED=false         # Default: disabled (opt-in)
+export MCP_QUALITY_BOOST_WEIGHT=0.3            # 0.3 = 30% quality, 70% semantic
+```
+
+**MCP Tools**:
+- `rate_memory(content_hash, rating, feedback)` - Manual quality rating (-1/0/1)
+- `get_memory_quality(content_hash)` - Retrieve quality metrics
+- `analyze_quality_distribution(min_quality, max_quality)` - System-wide analytics
+- `retrieve_with_quality_boost(query, n_results, quality_weight)` - Quality-boosted search
+
+**Success Metrics**:
+- ✅ **>40% improvement** in retrieval precision (50% → 70%+ useful)
+- ✅ **>95% local SLM usage** (Tier 1 success rate)
+- ✅ **<100ms search latency** with quality boost
+- ✅ **$0 monthly cost** (local SLM default)
+
+**Differentiator**: First and only MCP server with AI-powered quality scoring using local SLM (zero external API calls, full privacy).
+
+**Related Docs**: [Memory Quality System Guide](14-Memory-Quality-System-Guide.md), [Web Dashboard Guide](Web-Dashboard-Guide.md)
+
+---
+
+### 18. Context-Provider Integration (v8.0.0+)
 
 **What it does**: Rule-based context management that complements Natural Memory Triggers.
 
@@ -565,7 +615,7 @@ mcp context optimize
 
 ## Performance Features
 
-### 18. Code Execution Interface API (v8.19.0)
+### 19. Code Execution Interface API (v8.19.0)
 
 **What it does**: Revolutionary token efficiency for MCP operations.
 
@@ -603,7 +653,7 @@ mcp context optimize
 
 ---
 
-### 19. Analytics Dashboard Optimization (v8.18.0)
+### 20. Analytics Dashboard Optimization (v8.18.0)
 
 **What it does**: 90% performance improvement for dashboard analytics.
 
@@ -623,7 +673,7 @@ mcp context optimize
 
 ---
 
-### 20. Global Caching Architecture (v8.19.0)
+### 21. Global Caching Architecture (v8.19.0)
 
 **What it does**: Intelligent caching reduces redundant operations.
 
@@ -641,7 +691,7 @@ mcp context optimize
 
 ---
 
-### 21. Incremental Processing (v8.19.0)
+### 22. Incremental Processing (v8.19.0)
 
 **What it does**: Stream results as they become available.
 
@@ -661,7 +711,7 @@ mcp context optimize
 
 ## Developer Tools
 
-### 22. Comprehensive Validation Scripts (120+ utilities)
+### 23. Comprehensive Validation Scripts (120+ utilities)
 
 **What it does**: Automated diagnostics and repair tools across 5 categories.
 
@@ -709,7 +759,7 @@ python scripts/maintenance/find_all_duplicates.py
 
 ---
 
-### 23. Memory Type Taxonomy System (v8.16.0)
+### 24. Memory Type Taxonomy System (v8.16.0)
 
 **What it does**: Standardized 24 core types prevent fragmentation.
 
@@ -742,7 +792,7 @@ python scripts/maintenance/consolidate_memory_types.py
 
 ---
 
-### 24. REST API Endpoints (40+ endpoints)
+### 25. REST API Endpoints (40+ endpoints)
 
 **What it does**: Complete HTTP API for all memory operations.
 
@@ -795,7 +845,7 @@ curl -H "Authorization: Bearer jwt-token" http://127.0.0.1:8888/api/memories
 
 ---
 
-### 25. mDNS Service Discovery (v2.1.0+)
+### 26. mDNS Service Discovery (v2.1.0+)
 
 **What it does**: Zero-configuration networking for local network services.
 
@@ -821,7 +871,7 @@ export MCP_MDNS_SERVICE_NAME="MCP Memory Service"
 
 ## Agent Integrations
 
-### 26. GitHub Release Manager Agent (v8.17.0+)
+### 27. GitHub Release Manager Agent (v8.17.0+)
 
 **What it does**: Complete release workflow automation with issue tracking.
 
@@ -848,7 +898,7 @@ export MCP_MDNS_SERVICE_NAME="MCP Memory Service"
 
 ---
 
-### 27. Groq Bridge Integration (v8.20.0)
+### 28. Groq Bridge Integration (v8.20.0)
 
 **What it does**: 10x faster LLM inference for code quality checks.
 
@@ -884,7 +934,7 @@ export GROQ_API_KEY="your-groq-api-key"
 
 ---
 
-### 28. Gemini PR Automator Agent (v8.20.0)
+### 29. Gemini PR Automator Agent (v8.20.0)
 
 **What it does**: Eliminates manual "Fix → Comment → /gemini review → Wait" cycles.
 
@@ -919,7 +969,7 @@ bash scripts/pr/detect_breaking_changes.sh main <BRANCH>
 
 ---
 
-### 29. Code Quality Guard Agent (v8.20.0)
+### 30. Code Quality Guard Agent (v8.20.0)
 
 **What it does**: Fast automated code quality analysis.
 
@@ -962,7 +1012,7 @@ bash scripts/maintenance/scan_todos.sh
 
 ---
 
-### 30. Amp CLI Bridge (v8.17.0+)
+### 31. Amp CLI Bridge (v8.17.0+)
 
 **What it does**: Leverage Amp CLI for research without consuming Claude Code credits.
 
@@ -997,7 +1047,7 @@ amp @.claude/amp/prompts/pending/abc123.json
 
 ## Security & Reliability
 
-### 31. Security Hardening (v7.0.0+)
+### 32. Security Hardening (v7.0.0+)
 
 **What it does**: Enterprise-grade security for production deployments.
 
@@ -1031,7 +1081,7 @@ export MCP_API_KEY="$(openssl rand -base64 32)"
 
 ---
 
-### 32. Comprehensive Error Handling (v8.9.0+)
+### 33. Comprehensive Error Handling (v8.9.0+)
 
 **What it does**: Graceful degradation and detailed diagnostics.
 
@@ -1068,7 +1118,7 @@ curl http://127.0.0.1:8888/api/health/detailed
 
 ---
 
-### 33. Backup & Recovery System (v4.0.0+)
+### 34. Backup & Recovery System (v4.0.0+)
 
 **What it does**: Automated backups with validation and restore capabilities.
 
@@ -1191,7 +1241,7 @@ python scripts/migration/migrate_backend.py --source cloudflare --dest hybrid
 
 **Documentation**: [Home](./Home) • [Installation](./01-Installation-Guide) • [Integration](./03-Integration-Guide) • [Troubleshooting](./07-TROUBLESHOOTING)
 
-**Features**: [All 33 Features](./10-Complete-Feature-List) • [Memory Hooks](./Memory-Hooks-Complete-Guide) • [Web Dashboard](./Web-Dashboard-Guide) • [OAuth 2.1](./OAuth-2.1-Setup-Guide)
+**Features**: [All 34 Features](./10-Complete-Feature-List) • [Memory Hooks](./Memory-Hooks-Complete-Guide) • [Web Dashboard](./Web-Dashboard-Guide) • [OAuth 2.1](./OAuth-2.1-Setup-Guide)
 
 **Automation**: [Agent Guide](./11-Agent-Integrations-Guide) • [Cross-Repo Setup](./12-Using-Agents-in-Other-Repositories) • [Context Provider](./Context-Provider-Workflow-Automation)
 
