@@ -11,6 +11,7 @@ This guide covers common issues encountered during deployment, database manageme
 - [Configuration Conflicts](#configuration-conflicts)
 - [Remote Server Issues](#remote-server-issues)
 - [Security Issues](#security-issues)
+- [macOS: Claude Desktop "Operation not permitted" Error](#macos-claude-desktop-operation-not-permitted-error)
 
 ---
 
@@ -1191,6 +1192,94 @@ Personal configuration files (`.claude/settings.local.json`) containing API toke
 - IP address restrictions on tokens significantly reduce risk
 - Account-level tokens are correct for service applications
 - Always complete git history cleanup even if risk seems minimal
+
+---
+
+## macOS: Claude Desktop "Operation not permitted" Error
+
+### Problem: Wrapper Scripts Fail with Permission Error
+**Symptoms:**
+- Claude Desktop logs show: `/bin/bash: /path/to/script.sh: Operation not permitted`
+- MCP server connects briefly then immediately disconnects
+- Error persists even with Full Disk Access enabled for Claude.app in System Settings
+
+**Root Cause:**
+macOS App Sandbox blocks `exec` syscalls on scripts located in protected directories (`~/Documents`, `~/Desktop`, `~/Downloads`), even when Full Disk Access is granted. This is a security feature independent of FDA.
+
+**Solution 1: Standalone Wrapper in Unprotected Location (Recommended)**
+
+Create a self-contained wrapper outside protected directories:
+
+```bash
+mkdir -p ~/bin
+cat > ~/bin/mcp-memory-wrapper.sh << 'EOF'
+#!/bin/bash
+set -e
+PROJECT_DIR="$HOME/Documents/GitHub/mcp-memory-service"  # Adjust path
+
+log() { echo "[mcp-memory-wrapper] $1" >&2; }
+
+cleanup_orphans() {
+    for pid in $(pgrep -f "mcp-memory-service" 2>/dev/null || true); do
+        [ "$pid" = "$$" ] && continue
+        ppid=$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d ' ')
+        [ "$ppid" = "1" ] && { log "Killing orphan: $pid"; kill -9 "$pid" 2>/dev/null || true; }
+    done
+}
+
+find_uv() {
+    for p in "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv"; do
+        [ -x "$p" ] && echo "$p" && return
+    done
+    command -v uv 2>/dev/null || { log "ERROR: uv not found"; exit 1; }
+}
+
+log "Starting ($(uname -s))"
+cleanup_orphans
+exec "$(find_uv)" --directory "$PROJECT_DIR" run memory "$@"
+EOF
+chmod +x ~/bin/mcp-memory-wrapper.sh
+```
+
+Configure `claude_desktop_config.json`:
+```json
+{
+  "mcpServers": {
+    "memory": {
+      "command": "/Users/YOUR_USERNAME/bin/mcp-memory-wrapper.sh",
+      "args": [],
+      "env": {
+        "MCP_MEMORY_STORAGE_BACKEND": "hybrid",
+        "MCP_MEMORY_SQLITE_PATH": "/Users/YOUR_USERNAME/Library/Application Support/mcp-memory/sqlite_vec.db"
+      }
+    }
+  }
+}
+```
+
+**Solution 2: Direct `uv` Call (Skip Wrapper)**
+
+If you don't need orphan cleanup, call `uv` directly:
+```json
+{
+  "mcpServers": {
+    "memory": {
+      "command": "/Users/YOUR_USERNAME/.local/bin/uv",
+      "args": [
+        "--directory", "/Users/YOUR_USERNAME/Documents/GitHub/mcp-memory-service",
+        "run", "memory"
+      ],
+      "env": { ... }
+    }
+  }
+}
+```
+
+**Key Points:**
+- This is NOT a Full Disk Access issue—FDA is already granted
+- The macOS sandbox blocks `exec` on protected directory scripts
+- Moving the wrapper to `~/bin`, `/usr/local/bin`, or similar resolves it
+- Using `uv --directory` instead of `cd` + `exec` avoids the restriction
 
 ---
 
