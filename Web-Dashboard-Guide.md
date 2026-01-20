@@ -1,8 +1,10 @@
 # Web Dashboard Guide
 
-**Version:** 8.9.0
+**Version:** 9.3.0
 **Status:** Production-ready since v7.2.2
-**URL:** http://127.0.0.1:8000/ (HTTP) or https://localhost:8443/ (HTTPS)
+**URL:** http://127.0.0.1:8000/ (HTTP) or https://localhost:8000/ (HTTPS)
+
+> **📸 Dashboard Tour GIF:** See the dashboard in action with our [animated tour](images/dashboard/mcp-memory-dashboard-v9.3.0-tour.gif)
 
 ---
 
@@ -21,6 +23,8 @@ The MCP Memory Service Web Dashboard is a production-ready, interactive web inte
 - **Mobile Responsive** - CSS breakpoints for mobile (768px) and tablet (1024px)
 - **Security** - XSS protection via `escapeHtml()` throughout frontend
 - **Themes** - Light/dark mode toggle with persistent preferences
+- **Quality Analytics** - AI-powered memory quality scoring and visualization (NEW in v9.0)
+- **Multi-language Support** - English, German, Spanish, French, Japanese, Korean, Chinese
 
 ### 📊 Performance Benchmarks (Validated v7.2.2)
 
@@ -78,7 +82,7 @@ journalctl --user -u mcp-memory-http.service -f
 2. **Verify Connection** - Check "Connected" indicator in footer
 3. **Check Stats** - Dashboard shows total memories, weekly count, and tags
 4. **Test Search** - Use quick search bar to find existing memories
-5. **Explore Tabs** - Navigate through all 7 dashboard sections
+5. **Explore Tabs** - Navigate through all 8 dashboard sections (Dashboard, Search, Browse, Documents, Manage, Analytics, Quality, API Docs)
 
 ---
 
@@ -92,7 +96,7 @@ journalctl --user -u mcp-memory-http.service -f
 
 **Layout:**
 - **Header Section**
-  - Version badge (v8.9.0)
+  - Version badge (v9.3.0)
   - Quick search bar
   - Add Memory button
   - Theme toggle (light/dark mode)
@@ -537,7 +541,50 @@ Darker = More activity
 
 ---
 
-### 7. API Docs Tab
+### 7. Quality Tab (NEW in v9.0)
+
+**Purpose:** AI-powered memory quality analytics and scoring
+
+![Quality Tab](images/dashboard/13-quality.png)
+
+**Overview:**
+The Quality Tab provides comprehensive analytics for memory quality assessment using AI-powered scoring. This helps identify high-value memories and those that might need improvement.
+
+**Key Metrics:**
+```
+┌─────────────┬────────────┬─────────────┬────────────┬────────────┐
+│ Total       │ High       │ Medium      │ Low        │ Average    │
+│ 5,784       │ 950 (≥0.7) │ 4,263       │ 571 (<0.5) │ 0.53       │
+└─────────────┴────────────┴─────────────┴────────────┴────────────┘
+```
+
+**Quality Score Distribution Chart:**
+- Visual histogram showing the distribution of quality scores
+- Color-coded bars: Green (High ≥0.7), Yellow (Medium 0.5-0.7), Red (Low <0.5)
+- Helps identify the overall health of your memory database
+
+**Quality Scoring Factors:**
+- **Content Specificity** - How detailed and actionable is the memory?
+- **Recency** - More recent memories may be more relevant
+- **Context Relevance** - How well does the memory fit its tags/type?
+- **Retrieval Frequency** - Frequently accessed memories score higher
+- **User Ratings** - Manual quality ratings override AI scores
+
+**Usage:**
+```javascript
+// Quality scores are calculated automatically on memory creation
+// Scores range from 0.0 (lowest) to 1.0 (highest)
+// Use the Quality tab to identify memories that need improvement
+```
+
+**Filtering by Quality:**
+- Click on any quality tier to filter memories
+- Export low-quality memories for review
+- Bulk update tags for unreviewed memories
+
+---
+
+### 8. API Docs Tab
 
 **Purpose:** REST API reference and testing
 
