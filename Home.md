@@ -120,7 +120,7 @@ Essential guides to get you productive quickly:
 | **[Installation Guide](./01-Installation-Guide)** | Complete setup for all platforms and backends |
 | **[Platform Setup Guide](./02-Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
 | **[Integration Guide](./03-Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
-| **[Web Dashboard Guide](./Web-Dashboard-Guide)** | 🆕 Interactive web interface, search, analytics, document upload (v8.9.0) |
+| **[Web Dashboard Guide](./Web-Dashboard-Guide)** | 🆕 Interactive web interface, search, analytics, **Quality tab** (v9.3.0) |
 | **[Memory Quality System Guide](./14-Memory-Quality-System-Guide)** | ✨ AI-powered quality scoring, local SLM, smart consolidation (v8.45.0+) |
 | **[Memory Hooks & Natural Triggers](./Memory-Hooks-Complete-Guide)** | Complete guide to all memory hooks (v7.1.4) |
 | **[Claude Code Commands](./Claude-Code-Commands-Wiki)** | Conversational memory commands for Claude Code |
@@ -250,7 +250,7 @@ When you need answers:
 
 **Features**: [All 33 Features](./10-Complete-Feature-List) • [Memory Hooks](./Memory-Hooks-Complete-Guide) • [Web Dashboard](./Web-Dashboard-Guide) • [OAuth 2.1](./OAuth-2.1-Setup-Guide)
 
-**Automation**: [Agent Guide](./11-Agent-Integrations-Guide) • [Cross-Repo Setup](./12-Using-Agents-in-Other-Repositories) • [Context Provider](./Context-Provider-Workflow-Automation)
+**Automation**: [Agent Guide](./11-Agent-Integrations-Guide) • [Cross-Repo Setup](./12-Using-Agents-in-Other-Repositories) • [Context Provider](./Context-Provider-Workflow-Automation) • [Screenshot Automation](./Screenshot-Automation-Guide)
 
 **Community**: [GitHub](https://github.com/doobidoo/mcp-memory-service) • [Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [Issues](https://github.com/doobidoo/mcp-memory-service/issues) • [Contribute](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md)
 

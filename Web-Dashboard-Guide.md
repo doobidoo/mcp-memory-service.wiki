@@ -92,7 +92,7 @@ journalctl --user -u mcp-memory-http.service -f
 
 **Purpose:** Overview and quick access to recent memories
 
-![Dashboard Tab](images/dashboard/01-dashboard.png)
+![Dashboard Tab](images/dashboard/01-dashboard.gif)
 
 **Layout:**
 - **Header Section**
@@ -137,7 +137,7 @@ journalctl --user -u mcp-memory-http.service -f
 
 **Purpose:** Advanced search with multiple query types
 
-![Search Tab](images/dashboard/02-search.png)
+![Search Tab](images/dashboard/02-search.gif)
 
 **Search Capabilities:**
 
@@ -202,7 +202,7 @@ journalctl --user -u mcp-memory-http.service -f
 
 **Purpose:** Visual tag exploration and filtering
 
-![Browse Tab](images/dashboard/03-browse.png)
+![Browse Tab](images/dashboard/03-browse.gif)
 
 **Features:**
 
@@ -244,7 +244,7 @@ documentation (67 memories)
 
 **Purpose:** Upload and ingest documents into memory
 
-![Documents Tab](images/dashboard/04-documents.png)
+![Documents Tab](images/dashboard/04-documents.gif)
 
 **Supported Formats:**
 | Format | Parser | Quality | Features |
@@ -336,7 +336,7 @@ export LLAMAPARSE_API_KEY="llx-..."
 
 **Purpose:** Bulk operations and database maintenance
 
-![Manage Tab](images/dashboard/05-manage.png)
+![Manage Tab](images/dashboard/05-manage.gif)
 
 **Bulk Delete Operations:**
 
@@ -443,13 +443,13 @@ Estimated time: ~5 minutes
 
 **Purpose:** Insights and visualizations
 
-![Analytics Tab](images/dashboard/06-analytics.png)
+![Analytics Tab](images/dashboard/06-analytics.gif)
 
 **✨ Complete Analytics Implementation (v8.10.0):**
 
 All analytics features are now fully implemented! See the complete dashboard below:
 
-![Complete Analytics Dashboard](images/dashboard/12-analytics-complete.png)
+![Complete Analytics Dashboard](images/dashboard/06-analytics.gif)
 
 **Overview Metrics:**
 ```
@@ -545,7 +545,7 @@ Darker = More activity
 
 **Purpose:** AI-powered memory quality analytics and scoring
 
-![Quality Tab](images/dashboard/13-quality.png)
+![Quality Tab](images/dashboard/13-quality.gif)
 
 **Overview:**
 The Quality Tab provides comprehensive analytics for memory quality assessment using AI-powered scoring. This helps identify high-value memories and those that might need improvement.
@@ -588,7 +588,7 @@ The Quality Tab provides comprehensive analytics for memory quality assessment u
 
 **Purpose:** REST API reference and testing
 
-![API Docs Tab](images/dashboard/07-api-docs.png)
+![API Docs Tab](images/dashboard/07-api-docs.gif)
 
 **API Endpoints Documentation:**
 
