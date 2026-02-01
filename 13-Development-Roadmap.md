@@ -84,9 +84,13 @@
 - [x] **Knowledge Graph Display** (#364) - ✅ Fix "No relationships found" bug (Closed: Jan 19, 2026)
 
 ### Technical Debt Resolution
-- [ ] **CI/CD Stability**
-  - uvx compatibility test failures (#361)
-  - 33 API/HTTP test failures - 'is not a package' error (#351)
+
+**Completed:**
+- [x] **CI/CD Stability** - ✅ All resolved
+  - [x] uvx compatibility test failures (#361) - Closed: Jan 18, 2026
+  - [x] 33 API/HTTP test failures - 'is not a package' error (#351) - Closed: Jan 17, 2026
+
+**In Progress:**
 - [ ] **Performance Testing** (#318) - Re-enable pytest-benchmark suite
 - [ ] **Test Coverage** (#317) - Improve from 57% to 80% target
 - [ ] **CLI Timeout** (#319) - Investigate 10s timeout in CI for `uv run memory --help`
