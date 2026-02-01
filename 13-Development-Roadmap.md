@@ -77,11 +77,11 @@
 
 ## 🎯 Current Focus (Q1 2026 - In Progress)
 
-### High Priority Bug Fixes
-- [ ] **Python 3.14 Support** (#376) - Bump tokenizers to 0.22.2
-- [ ] **Backup Scheduler** (#375) - Fix never-starting scheduler, past date display
-- [ ] **Python Shutdown Error** (#368) - Resolve fatal _enter_buffered_busy lock issue
-- [ ] **Knowledge Graph Display** (#364) - Fix "No relationships found" bug
+### High Priority Bug Fixes (Recently Completed)
+- [x] **Python 3.14 Support** (#376) - ✅ Bump tokenizers to 0.22.2 (Closed: Jan 25, 2026)
+- [x] **Backup Scheduler** (#375) - ✅ Fix never-starting scheduler, past date display (Closed: Jan 25, 2026)
+- [x] **Python Shutdown Error** (#368) - ✅ Resolve fatal _enter_buffered_busy lock issue (Closed: Jan 20, 2026)
+- [x] **Knowledge Graph Display** (#364) - ✅ Fix "No relationships found" bug (Closed: Jan 19, 2026)
 
 ### Technical Debt Resolution
 - [ ] **CI/CD Stability**
