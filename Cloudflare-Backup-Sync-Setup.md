@@ -54,7 +54,13 @@ wrangler vectorize create your-project-memory-backup --dimensions=768 --metric=c
    - **D1**: `Edit`
    - **Vectorize**: `Edit` (if using)
    - **Workers AI**: `Read` (if using)
-4. Save the token securely
+4. **Client IP Address Filtering** (optional):
+
+   > **WARNING — IPv6 Privacy Extensions:** Most operating systems rotate temporary IPv6 addresses every few hours. Python HTTP clients (httpx, aiohttp) prefer IPv6 when available. If you enable IP filtering with only IPv4 addresses, sync will silently fail with `403 Forbidden`. **Either remove IP filtering entirely (recommended) or add your IPv6 /64 network** (e.g., `2a02:xxxx:xxxx:xxxx::/64`).
+   >
+   > Check your IPs: `curl -s4 https://ifconfig.me` (IPv4) and `curl -s6 https://ifconfig.me` (IPv6)
+
+5. Save the token securely
 
 ## Step 3: Configure Environment
 

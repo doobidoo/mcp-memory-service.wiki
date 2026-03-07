@@ -43,6 +43,8 @@ wrangler d1 create mcp-memory-db
 **Required Information to Replace:**
 
 - `YOUR_CLOUDFLARE_API_TOKEN` - Get from: https://dash.cloudflare.com/profile/api-tokens
+
+  > **IPv6 Warning:** If you use Client IP Address Filtering on your API token, you **must** include your IPv6 /64 network — not just IPv4! Python prefers IPv6 and will get `403 Forbidden` if only IPv4 is allowed. Safest option: disable IP filtering entirely. See [Troubleshooting](07-TROUBLESHOOTING) for details.
 - `YOUR_CLOUDFLARE_ACCOUNT_ID` - Find in: Dashboard → Account ID (right sidebar)
 - `YOUR_D1_DATABASE_ID` - From `wrangler d1 list` or creation output
 - `YOUR_VECTORIZE_INDEX` - Default: `mcp-memory-index`

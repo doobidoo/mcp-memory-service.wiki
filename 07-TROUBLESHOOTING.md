@@ -762,9 +762,30 @@ curl -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
      - Account:Vectorize:Edit
      - Account:Workers AI:Edit
 
-2. **Configure IP Restrictions:**
-   - Add your current IP to token allowlist
-   - Or disable IP restrictions for development
+2. **Configure IP Restrictions (IPv6 Warning!):**
+
+   > **IMPORTANT: IPv6 Privacy Extensions can silently break API access.**
+   > Most operating systems (macOS, Windows, Linux) rotate temporary IPv6 addresses every few hours (RFC 4941). Python's httpx/aiohttp **prefer IPv6** when available. If your Cloudflare token uses IP Address Filtering with only IPv4 addresses, API calls from Python will fail with `403 Forbidden` or `"Cannot use the access token from location: <ipv6>"` — even though `curl` works fine (it may default to IPv4).
+   >
+   > **Symptoms:** Sync not running, `secondary_backend: None`, `sync_enabled: false` in health check.
+   >
+   > **Solutions (pick one):**
+   > - **Recommended:** Remove IP Address Filtering entirely (the token itself is the secret)
+   > - Add your IPv6 **/64 network** (e.g., `2a02:xxxx:xxxx:xxxx::/64`) to cover rotating addresses
+   > - Add both your IPv4 AND IPv6 /64 network
+   >
+   > **Diagnostic:**
+   > ```bash
+   > # See which IP Python actually uses (may be IPv6!)
+   > curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+   >   "https://api.cloudflare.com/client/v4/accounts"
+   > # Look for: "Cannot use the access token from location: <ip>"
+   >
+   > # Check your current public IPs
+   > curl -s4 https://ifconfig.me  # IPv4
+   > curl -s6 https://ifconfig.me  # IPv6
+   > ```
+
    - Check VPN IP if using VPN: `curl ifconfig.me`
 
 3. **Update Credentials:**
@@ -1163,7 +1184,10 @@ Personal configuration files (`.claude/settings.local.json`) containing API toke
    - Account:D1:Edit
    - Account:Vectorize:Edit
    Account Resources: Include - Your Account
-   IP Address Filtering: Your IP (recommended)
+   IP Address Filtering: Your IP or None (see IPv6 warning below)
+   # WARNING: If you use IP filtering, you MUST include your IPv6 /64 network!
+   # Python prefers IPv6 — IPv4-only allowlists will silently fail.
+   # Safest option: Remove IP filtering entirely.
    ```
 
 4. **Clean Git History:**

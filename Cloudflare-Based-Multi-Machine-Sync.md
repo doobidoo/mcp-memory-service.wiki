@@ -85,6 +85,9 @@
    - D1:Edit
    - Workers AI:Read
    - R2:Edit (optional)
+
+   > **IPv6 Warning:** If you enable **Client IP Address Filtering** on your token, add your **IPv6 /64 network** — not just IPv4! Python HTTP clients prefer IPv6. IPv4-only allowlists cause silent `403 Forbidden` errors. Safest: disable IP filtering entirely. See [Troubleshooting](07-TROUBLESHOOTING).
+
 3. **MCP Memory Service v6.13.7+** on all machines
 
 ### Step 1: Cloudflare Resource Setup
