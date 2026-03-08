@@ -120,6 +120,7 @@ Essential guides to get you productive quickly:
 | **[Installation Guide](./01-Installation-Guide)** | Complete setup for all platforms and backends |
 | **[Platform Setup Guide](./02-Platform-Setup-Guide)** | Windows, macOS, Linux optimization |
 | **[Integration Guide](./03-Integration-Guide)** | Claude Desktop, Claude Code, VS Code + 13 tools |
+| **[Claude.ai Remote MCP Integration](./Claude-AI-Remote-MCP-Integration)** | Connect to claude.ai via HTTPS (Streamable HTTP + OAuth) |
 | **[Web Dashboard Guide](./Web-Dashboard-Guide)** | 🆕 Interactive web interface, search, analytics, **Quality tab** (v9.3.0) |
 | **[Memory Quality System Guide](./14-Memory-Quality-System-Guide)** | ✨ AI-powered quality scoring, local SLM, smart consolidation (v8.45.0+) |
 | **[Memory Hooks & Natural Triggers](./Memory-Hooks-Complete-Guide)** | Complete guide to all memory hooks (v7.1.4) |
@@ -248,7 +249,7 @@ When you need answers:
 
 **Documentation**: [Home](./Home) • [Installation](./01-Installation-Guide) • [Integration](./03-Integration-Guide) • [Troubleshooting](./07-TROUBLESHOOTING)
 
-**Features**: [All 33 Features](./10-Complete-Feature-List) • [Memory Hooks](./Memory-Hooks-Complete-Guide) • [Web Dashboard](./Web-Dashboard-Guide) • [OAuth 2.1](./OAuth-2.1-Setup-Guide)
+**Features**: [All 33 Features](./10-Complete-Feature-List) • [Memory Hooks](./Memory-Hooks-Complete-Guide) • [Web Dashboard](./Web-Dashboard-Guide) • [OAuth 2.1](./OAuth-2.1-Setup-Guide) • [Claude.ai Remote MCP](./Claude-AI-Remote-MCP-Integration)
 
 **Automation**: [Agent Guide](./11-Agent-Integrations-Guide) • [Cross-Repo Setup](./12-Using-Agents-in-Other-Repositories) • [Context Provider](./Context-Provider-Workflow-Automation) • [Screenshot Automation](./Screenshot-Automation-Guide)
 
