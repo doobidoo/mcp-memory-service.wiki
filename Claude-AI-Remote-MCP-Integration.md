@@ -151,19 +151,19 @@ If your server is behind a firewall, you must allowlist Claude's IP addresses:
 │  claude.ai   │ ◄────────────────► │  MCP Memory Service     │
 │  (Browser)   │   Streamable HTTP  │                         │
 │              │   POST /mcp        │  ┌───────────────────┐  │
-│  Settings >  │                    │  │ Streamable HTTP    │  │
-│  Connectors  │   OAuth 2.0 DCR   │  │ Transport          │  │
-│              │ ◄────────────────► │  │ (Port 8765)        │  │
+│  Settings >  │                    │  │ Streamable HTTP   │  │
+│  Connectors  │   OAuth 2.0 DCR    │  │ Transport         │  │
+│              │ ◄────────────────► │  │ (Port 8765)       │  │
 └──────────────┘                    │  └─────────┬─────────┘  │
-                                    │            │             │
+                                    │            │            │
                                     │  ┌─────────▼─────────┐  │
-                                    │  │ MCP Server         │  │
-                                    │  │ (12 Tools)         │  │
+                                    │  │ MCP Server        │  │
+                                    │  │ (12 Tools)        │  │
                                     │  └─────────┬─────────┘  │
-                                    │            │             │
+                                    │            │            │
                                     │  ┌─────────▼─────────┐  │
-                                    │  │ Storage Backend    │  │
-                                    │  │ (Hybrid/SQLite)    │  │
+                                    │  │ Storage Backend   │  │
+                                    │  │ (Hybrid/SQLite)   │  │
                                     │  └───────────────────┘  │
                                     └─────────────────────────┘
 ```
