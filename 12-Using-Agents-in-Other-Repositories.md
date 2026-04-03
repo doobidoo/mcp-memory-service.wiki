@@ -34,8 +34,8 @@ curl -o .claude/agents/code-quality-guard.md \
   https://raw.githubusercontent.com/doobidoo/mcp-memory-service/main/.claude/agents/code-quality-guard.md
 curl -o .claude/agents/gemini-pr-automator.md \
   https://raw.githubusercontent.com/doobidoo/mcp-memory-service/main/.claude/agents/gemini-pr-automator.md
-curl -o .claude/agents/amp-bridge.md \
-  https://raw.githubusercontent.com/doobidoo/mcp-memory-service/main/.claude/agents/amp-bridge.md
+curl -o .claude/agents/amp-automation.md \
+  https://raw.githubusercontent.com/doobidoo/mcp-memory-service/main/.claude/agents/amp-automation.md
 
 # 2. Copy portable scripts (work with any language)
 mkdir -p scripts/pr/lib
@@ -630,15 +630,15 @@ Place this file in your repository root to configure agent behavior:
 
 1. **Update project name** (optional):
    ```markdown
-   # In .claude/agents/amp-bridge.md
+   # In .claude/agents/amp-automation.md
    # Find: "project": "mcp-memory-service"
    # Replace with: "project": "your-project-name"
    ```
 
 2. **Copy agent definition**:
    ```bash
-   cp mcp-memory-service/.claude/agents/amp-bridge.md \
-      your-project/.claude/agents/amp-bridge.md
+   cp mcp-memory-service/.claude/agents/amp-automation.md \
+      your-project/.claude/agents/amp-automation.md
    ```
 
 **That's it!** This agent works across all languages.

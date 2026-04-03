@@ -223,7 +223,7 @@ Three specialized agents orchestrated the development workflow:
 
 **Time Savings**: 10-30 minutes per PR across 9 total review iterations in Phase 2.
 
-#### 3. amp-bridge
+#### 3. amp-bridge *(renamed to `amp-automation` in April 2026)*
 **Complete code generation** - Not just analysis
 
 **Usage**:
