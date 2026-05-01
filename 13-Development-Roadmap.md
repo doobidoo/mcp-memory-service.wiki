@@ -6,12 +6,13 @@
 
 ## Project Status
 
-**Current Version**: v10.4.1 (Production-ready)
+**Current Version**: v10.47.0 (Production-ready)
 **Architecture**: Dual-Service (MCP + HTTP Dashboard with OAuth 2.1)
-**Test Coverage**: 968 tests passing
-**Platform Reach**: 13+ AI tools (Claude, Cursor, Gemini, ChatGPT, Aider, Continue, Zed, Cody, Windsurf, Raycast, etc.)
+**Test Coverage**: ~1,780 tests passing
+**Platform Reach**: 14+ AI tools (Claude Desktop, Claude Code, Cursor, Gemini, ChatGPT, OpenCode, LangGraph, CrewAI, Aider, Continue, Zed, Cody, Windsurf, Raycast, etc.)
+**Community**: 1,754 stars · 268 forks · 10 open issues · 243 PRs merged since Feb 2026
 
-> **Note**: For real-time development tracking, see [GitHub Projects](https://github.com/doobidoo/mcp-memory-service/projects) and [open issues](https://github.com/doobidoo/mcp-memory-service/issues).
+> **Note**: For real-time development tracking, see [GitHub Projects](https://github.com/doobidoo/mcp-memory-service/projects), [open issues](https://github.com/doobidoo/mcp-memory-service/issues), and the [Daily Triage Digest](https://github.com/doobidoo/mcp-memory-service/issues/805).
 
 ---
 
@@ -23,6 +24,31 @@
 - ✅ 97.5x performance improvement in ontology validation
 - ✅ Asymmetric relationship storage corrections
 - ✅ Migration tooling for legacy types
+
+### Phase 2: Storage Backend Expansion & Quality (v10.5-v10.47 - February-May 2026)
+
+#### v10.41-v10.47 - Quality, Sync, and Maintenance (April-May 2026)
+- ✅ **memory_quality(action='maintain') Orchestrator** (#802) - Unified maintenance entry point covering rescore, dedup, scrub, optimize. Contributor: @filhocf
+- ✅ **Docker DeBERTa Quantization** (#803) - INT8 quantization shrinks Docker image; sub-second cold starts
+- ✅ **stale_days Filter for memory_list** (#796) - Cross-backend stale detection (sqlite_vec, hybrid, cloudflare, milvus). Contributor: @filhocf
+- ✅ **Reciprocal Rank Fusion (RRF)** (#773) - Hybrid search fusion method for combining vector + keyword scoring. Contributor: @filhocf
+- ✅ **Mistake Notes Tools** (#786) - `mistake_note_add` and `mistake_note_search` for capturing learnings. Contributor: @filhocf
+- ✅ **Hybrid Sync Reporting Fixes** (#751, #753, #754) - Accurate sync state + force_sync deduplication
+- ✅ **OpenAI-Compatible Quality Backend** - Support for any OpenAI-compatible LLM as quality scorer
+- ✅ **Soft-Delete UPDATE Guards** (#783, #795) - Prevents resurrection of deleted memories. Contributor: @filhocf
+
+#### v10.20-v10.40 - Milvus Backend & Plugin Distribution (March-April 2026)
+- ✅ **Milvus Storage Backend** (#721) - Full vector backend supporting Milvus Lite, self-hosted, and Zilliz Cloud. Contributor: @zc277584121 (Cheney Zhang)
+- ✅ **Milvus Graph Storage + BM25** (#762) - Knowledge graph storage on Milvus + native BM25 full-text search. Contributor: @henry201605
+- ✅ **Milvus BM25 anns_field Fix** (#775) - Correct field selection for BM25-enabled collections. Contributor: @henry201605
+- ✅ **Claude Code Plugin Distribution** (v10.39.x) - Native plugin install path; legacy installer coexists during 4-week beta
+- ✅ **OAuth 2.1 Refresh Rotation** - Sliding refresh tokens with rotation enforcement
+- ✅ **LoCoMo + DevBench Benchmark Suite** (#646) - DevBench 91% Recall@5, LoCoMo 50% — benchmark methodology validated against published baselines
+
+#### v10.5-v10.19 - Foundation & Stability (February-March 2026)
+- ✅ **Triple Safety Test System** (PR #438) - Forced isolation, pre-test verification, triple-check cleanup. Resolves Feb 8 production incident.
+- ✅ **Memory Field Access Pattern Codification** - Documented anti-pattern; standard fields are top-level dataclass attrs, never `metadata.get()` (PRs #466, #467, #469)
+- ✅ **Test Suite Growth** - From 968 to ~1,780 tests over the quarter
 
 ### Major Feature Releases (v10.0-v10.4 - January 2026)
 
@@ -75,77 +101,80 @@
 
 ---
 
-## 🎯 Current Focus (Q1 2026 - In Progress)
+## 🎯 Current Focus (Q2 2026 - In Progress)
 
-### High Priority Bug Fixes (Recently Completed)
-- [x] **Python 3.14 Support** (#376) - ✅ Bump tokenizers to 0.22.2 (Closed: Jan 25, 2026)
-- [x] **Backup Scheduler** (#375) - ✅ Fix never-starting scheduler, past date display (Closed: Jan 25, 2026)
-- [x] **Python Shutdown Error** (#368) - ✅ Resolve fatal _enter_buffered_busy lock issue (Closed: Jan 20, 2026)
-- [x] **Knowledge Graph Display** (#364) - ✅ Fix "No relationships found" bug (Closed: Jan 19, 2026)
+### Recently Closed (Q1-Q2 2026)
+- [x] **Python 3.14 Support** (#376) - Closed Jan 25, 2026
+- [x] **Backup Scheduler** (#375) - Closed Jan 25, 2026
+- [x] **Python Shutdown Error** (#368) - Closed Jan 20, 2026
+- [x] **Knowledge Graph Display** (#364) - Closed Jan 19, 2026
+- [x] **uvx Compatibility** (#361) / **API/HTTP test failures** (#351) - Closed Jan 17-18, 2026
+- [x] **Hybrid BM25 + Vector Search** (#175) - Delivered via Milvus backend PR #762 (BM25 native on Milvus collections)
+- [x] **Production Database Safeguards** - Triple safety system shipped (PR #438)
+- [x] **Memory Field Access Anti-Pattern** - Documented + reviewed (PRs #466, #467, #469)
 
-### Technical Debt Resolution
-
-**Completed:**
-- [x] **CI/CD Stability** - ✅ All resolved
-  - [x] uvx compatibility test failures (#361) - Closed: Jan 18, 2026
-  - [x] 33 API/HTTP test failures - 'is not a package' error (#351) - Closed: Jan 17, 2026
-
-**In Progress:**
+### Active Technical Debt
 - [ ] **Performance Testing** (#318) - Re-enable pytest-benchmark suite
-- [ ] **Test Coverage** (#317) - Improve from 57% to 80% target
-- [ ] **CLI Timeout** (#319) - Investigate 10s timeout in CI for `uv run memory --help`
+- [ ] **Test Coverage** (#317) - Currently ~1,780 tests; coverage % to be re-measured
+- [ ] **CLI Timeout** (#319) - 10s timeout in CI for `uv run memory --help`
+- [ ] **Benchmark `--limit` Flag** - Cap benchmark scope for dev iteration (memory note)
+- [ ] **glama.ai Link-Check Ignore** - Add to markdown-link-check pattern (follow-up to PR #741)
+
+### Active Discussions
+- [ ] **Graph Visualization: Knwler Ring Layout** ([Discussion #652](https://github.com/doobidoo/mcp-memory-service/discussions/652)) - Concentric ring layout + re-center for graph dashboard
+- [ ] **PR #743 Lazy-Init Takeover** - Scheduled follow-up routine fires 2026-05-08
+- [ ] **Spark Catalog Listing** ([Issue #651](https://github.com/doobidoo/mcp-memory-service/issues/651)) - Entire VC catalog claim verification
 
 ### Code Quality Goals
-- Target: <3% code duplication (currently 4.5%)
+- Target: <3% code duplication
 - Health Score: >70 maintained
 - Complexity: All modules A-B grade (≤8 complexity)
 
 ---
 
-## 🚀 Q2 2026 Roadmap
+## 🚀 Q3 2026 Roadmap
 
-### Priority 1: Stability & Reliability
-1. **Production Hardening**
-   - Resolve Python shutdown errors (#368)
-   - Fix backup scheduler reliability (#375)
-   - CI/CD test suite stabilization (#361, #351)
+### Priority 1: Maintainer Operations & Sustainability
+1. **CODEOWNERS Validation Routine** - Quarterly automated review of contributor activity (next run: 2026-07-01) — see [Contributor Promotion](14-Contributor-Promotion)
+2. **Daily Triage Digest** - Active since 2026-05-01, posted to [#805](https://github.com/doobidoo/mcp-memory-service/issues/805) — monitor effectiveness, tune format
+3. **Auto-Review on PR Open** - Wire `gemini-pr-automator` as a GitHub Action triggered by `pull_request: opened` for first-pass review
 
-2. **Platform Compatibility**
-   - Python 3.14 support (#376)
-   - ChatGPT integration refinements
-   - Knowledge Graph UI/UX fixes (#364)
+### Priority 2: Search & Quality Evolution
+1. **Quality System Evolution**
+   - Agentic RAG implementation (#261)
+   - Quality analytics dashboard
+   - AI-driven memory recommendations
+2. **Search Refinement**
+   - Improved exact match scoring
+   - Query performance optimization across backends
+   - Backend-aware fusion (RRF tuning per backend)
 
-### Priority 2: Developer Experience
-1. **Testing & Quality**
-   - Test coverage to 80% (#317)
-   - Automated performance benchmarking (#318)
-   - CLI timeout reduction (#319)
-
+### Priority 3: Developer Experience
+1. **Testing & Tooling**
+   - Re-enable performance benchmarks (#318)
+   - Coverage measurement + improvement (#317)
+   - CLI startup timeout (#319)
+   - Benchmark `--limit` flag for dev iteration
 2. **Configuration Management**
    - Pydantic config validation (#292)
    - Enhanced error messages
    - Configuration diagnostics tooling
 
-### Priority 3: Advanced Features (Q2-Q3)
-1. **Search Enhancements**
-   - Hybrid BM25 + Vector Search (#175)
-   - Improved exact match scoring
-   - Query performance optimization
-
-2. **Quality System Evolution**
-   - Agentic RAG implementation (#261)
-   - Quality analytics dashboard
-   - AI-driven memory recommendations
-
-3. **Team Collaboration**
+### Priority 4: Team Collaboration & Security
+1. **Team Features**
    - OAuth dashboard status display (#259)
    - Multi-tenant RBAC refinements
    - Team memory sharing workflows
-
-4. **Security & Trust**
+2. **Security & Trust**
    - WFGY Semantic Firewall (#91)
    - Enhanced memory reliability
    - Content validation layers
+
+### Priority 5: Visualization & UX
+1. **Graph Dashboard**
+   - Knwler concentric ring layout ([#652](https://github.com/doobidoo/mcp-memory-service/discussions/652))
+   - Re-center on selected node
+   - Improved relationship type rendering
 
 ---
 
@@ -210,15 +239,18 @@
 - Target: <100ms response time (p95)
 
 ### Quality & Reliability
-- ✅ 968 tests passing (achieved)
+- ✅ ~1,780 tests passing (achieved, up from 968 in Feb 2026)
 - Target: 95%+ test coverage
 - Target: <3% code duplication
 - ✅ Health score >70 (maintained)
 
 ### Adoption & Community
-- ✅ 1.2k+ GitHub stars (achieved)
-- ✅ 13+ supported AI platforms (achieved)
+- ✅ 1,754 GitHub stars (achieved, +46% since last review)
+- ✅ 268 forks
+- ✅ 14+ supported AI platforms (achieved)
 - ✅ Listed on modelcontextprotocol.io (achieved)
+- ✅ 243 PRs merged in Q1-Q2 2026
+- ✅ 120 issues closed in Q1-Q2 2026
 - Target: 50+ active contributors
 - Target: 10+ enterprise pilot partnerships
 
@@ -231,8 +263,14 @@
 - ✅ Active Anthropic collaboration for MCP protocol compliance
 - ✅ Official MCP server listing
 - ✅ Enterprise pilot partnerships welcome
-- ✅ 20+ issues closed in Q4 2025-Q1 2026
-- ✅ 30+ commits in recent quarter
+- ✅ 120 issues closed and 243 PRs merged Feb-May 2026
+- ✅ Top community contributors (since Feb 2026): @filhocf, @lukyrys, @henry201605, @lawrence3699, @irizzant, @chriscoey, @shuaige121, @zc277584121
+
+### Maintainer Operations Infrastructure (since 2026-05-01)
+- ✅ **CODEOWNERS Governance** - Auto-tag (FYI only, non-blocking) for proven contributors. See [`.github/CODEOWNERS`](https://github.com/doobidoo/mcp-memory-service/blob/main/.github/CODEOWNERS) and [Contributor Promotion](14-Contributor-Promotion).
+- ✅ **Daily Triage Digest** - Automated routine posts maintainer cockpit to issue [#805](https://github.com/doobidoo/mcp-memory-service/issues/805) at 08:00 CEST.
+- ✅ **Quarterly CODEOWNERS Review** - Routine `0 7 1 */3 *` UTC analyzes 90-day contributor activity, posts promotion/demotion candidates. Next run: 2026-07-01.
+- ✅ **Public Announcement** - [Discussion #806](https://github.com/doobidoo/mcp-memory-service/discussions/806) documents the trust model.
 
 ### Contribution Opportunities
 - Bug fixes and stability improvements
@@ -240,14 +278,16 @@
 - Documentation improvements
 - Performance optimization
 - Feature development from roadmap
+- **Path to ownership**: ≥3 merged PRs in a focused area earns CODEOWNERS auto-tag — see [Contributor Promotion](14-Contributor-Promotion) for criteria.
 
 ---
 
 ## 📅 Review Schedule
 
-- **Last Updated**: February 1, 2026
-- **Next Quarterly Review**: May 1, 2026 (Q2 2026)
-- **Version at Review**: v10.4.1
+- **Last Updated**: May 1, 2026
+- **Next Quarterly Review**: August 1, 2026 (Q3 2026)
+- **Version at Review**: v10.47.0
+- **Tests at Review**: ~1,780
 
 ---
 
