@@ -211,6 +211,7 @@ When you need answers:
 - **GitHub Issues**: [Report bugs](https://github.com/doobidoo/mcp-memory-service/issues)
 - **Discussions**: [Ask questions](https://github.com/doobidoo/mcp-memory-service/discussions)
 - **Contribute**: [Pull requests welcome](https://github.com/doobidoo/mcp-memory-service/pulls)
+- **Become a code owner**: [Contributor Promotion](./14-Contributor-Promotion) — how trust and CODEOWNERS entries are earned
 
 ---
 
