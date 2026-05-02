@@ -176,7 +176,6 @@ Complete index of all guides (numbered series 01–19 + supplementary pages):
 **Setup & Configuration**
 - [Hybrid Setup Configuration](./Hybrid_Setup_Configuration)
 - [Cloudflare Backup Sync Setup](./Cloudflare-Backup-Sync-Setup)
-- [Cloudflare-Based Multi-Machine Sync](./Cloudflare-Based-Multi-Machine-Sync)
 - [Backend Synchronization Guide](./Backend-Synchronization-Guide)
 - [OAuth 2.1 Setup Guide](./OAuth-2.1-Setup-Guide)
 - [Windows Hybrid Backend Setup](./Windows-Hybrid-Backend-Setup-Example)

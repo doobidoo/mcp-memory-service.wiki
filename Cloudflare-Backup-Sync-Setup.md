@@ -1,5 +1,14 @@
 # Cloudflare Backup Sync Setup Guide
 
+> **📌 Most users want [Hybrid_Setup_Configuration](./Hybrid_Setup_Configuration), not this guide.**
+>
+> The hybrid backend (v6.13.7+) handles bidirectional Cloudflare sync automatically with 5 ms local reads — no cron jobs, no custom scripts, multi-machine sync built in.
+>
+> **Use this guide only if you want**:
+> - A read-only periodic export of your local DB to a separate Cloudflare D1 (pure DR / archive scenario)
+> - Custom one-way sync with your own scripting and schedule
+> - Cloudflare resource provisioning reference (the Step 1 / Step 2 instructions are still the canonical "how to create the D1 + Vectorize + token" reference, even when configuring hybrid mode)
+
 ## Overview
 
 This guide shows how to set up automated daily backups of your local MCP Memory Service database to Cloudflare D1 for global access and disaster recovery.

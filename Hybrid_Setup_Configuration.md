@@ -1,8 +1,8 @@
 # MCP Memory Service - Complete Hybrid Setup Configuration
 
-**Version**: 8.9.0
 **Backend**: Hybrid (SQLite-vec + Cloudflare)
 **Components**: Claude Code, Claude Desktop, Memory Hooks, HTTP Dashboard
+**Multi-Machine**: ✅ Multiple machines pointing at the same Cloudflare D1 + Vectorize index will sync bidirectionally — this is the canonical multi-machine sync solution as of v6.13.7+.
 
 ---
 
@@ -16,11 +16,13 @@ This configuration sets up **Hybrid Memory Service** across all four components:
 4. ✅ **HTTP Dashboard** - Web interface at https://localhost:8443
 
 **Key Benefits:**
-- 5ms read/write performance (SQLite-vec speed)
+- 5 ms read/write performance (SQLite-vec speed)
 - Background cloud sync every 5 minutes
-- Multi-device memory synchronization
+- Bidirectional multi-machine memory synchronization
 - Zero user-facing latency
-- **🆕 v8.9.0**: Zero database locks with auto-configured SQLite pragmas for concurrent access
+- Zero database locks with auto-configured SQLite pragmas for concurrent access (v8.9.0+)
+
+> **Need to provision Cloudflare resources first?** The D1 + Vectorize + API token setup steps are documented in [Cloudflare-Backup-Sync-Setup](./Cloudflare-Backup-Sync-Setup) (Steps 1–2). Skip the cron sync sections — hybrid mode handles sync automatically.
 
 ---
 
