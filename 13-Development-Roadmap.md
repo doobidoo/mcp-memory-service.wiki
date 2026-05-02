@@ -286,7 +286,7 @@
 
 - **Last Updated**: May 1, 2026
 - **Next Quarterly Review**: August 1, 2026 (Q3 2026)
-- **Version at Review**: v10.47.0
+- **Version at Review**: v10.47.2
 - **Tests at Review**: ~1,780
 
 ---
