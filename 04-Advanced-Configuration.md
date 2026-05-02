@@ -431,6 +431,38 @@ for memory in memories:
 await store_memories_batch(memories)
 ```
 
+## Consolidation Schedule Configuration
+
+Set these environment variables to enable automatic consolidation. All default to `disabled` (opt-in only) as of v10.47.2.
+
+| Env Var | Format | Example | Notes |
+|---------|--------|---------|-------|
+| `MCP_SCHEDULE_DAILY` | `HH:MM` | `02:00` | Daily decay scoring |
+| `MCP_SCHEDULE_WEEKLY` | `DAY HH:MM` | `SUN 03:00` | Weekly association discovery |
+| `MCP_SCHEDULE_MONTHLY` | `DD HH:MM` | `01 04:00` | Monthly compression/clustering |
+| `MCP_SCHEDULE_QUARTERLY` | `MM-DD HH:MM` | `01-15 05:00` | Quarterly forgetting review (month is ignored — runs every 3 months from start) |
+| `MCP_SCHEDULE_YEARLY` | `MM-DD HH:MM` | `01-01 06:00` | Yearly archive |
+
+Set any to `disabled` to skip that schedule (the default).
+
+```bash
+# Example: enable daily + weekly consolidation
+export MCP_SCHEDULE_DAILY=02:00
+export MCP_SCHEDULE_WEEKLY="SUN 03:00"
+# leave others as disabled (default)
+```
+
+For manual consolidation without a schedule, use the HTTP API:
+```bash
+curl -X POST http://127.0.0.1:8000/api/consolidation/trigger \
+  -H "Content-Type: application/json" \
+  -d '{"time_horizon": "daily", "immediate": true}'
+```
+
+See also: [Memory Consolidation System Guide](./Memory-Consolidation-System-Guide)
+
+---
+
 ## Security Configuration
 
 ### OAuth 2.1 Configuration (v7.0.0+)
@@ -460,17 +492,16 @@ export MCP_API_KEY="fallback-api-key-for-legacy-clients"
 # Useful for gradual migration to OAuth
 ```
 
-**OAuth Client Management:**
+**OAuth Storage Configuration:**
 ```bash
-# Enable client persistence for production
-export MCP_OAUTH_CLIENT_STORAGE="persistent"
+# OAuth client storage backend (memory = in-process only, sqlite = persistent across restarts)
+export MCP_OAUTH_STORAGE_BACKEND=sqlite  # memory|sqlite
 
-# Client registration rate limiting
-export MCP_OAUTH_REGISTRATION_RATE_LIMIT="10/hour"
-
-# Enable OAuth audit logging
-export MCP_OAUTH_AUDIT_LOG=true
+# SQLite path for OAuth client registrations (when using sqlite backend)
+export MCP_OAUTH_SQLITE_PATH=./data/oauth.db
 ```
+
+> **Note**: OAuth env var coverage was audited 2026-05-02. The vars listed above are confirmed present in `src/mcp_memory_service/config.py`. `MCP_OAUTH_CLIENT_STORAGE`, `MCP_OAUTH_REGISTRATION_RATE_LIMIT`, and `MCP_OAUTH_AUDIT_LOG` were previously documented but are not currently implemented — they have been removed.
 
 ### JWT Token Security
 
@@ -542,9 +573,7 @@ await store_memory(
     metadata={"expires": "2025-08-01"}
 )
 
-# OAuth token cleanup
-export MCP_OAUTH_CLEANUP_EXPIRED_TOKENS=true
-export MCP_OAUTH_TOKEN_CLEANUP_INTERVAL="1h"
+# OAuth token cleanup is handled automatically by the server
 ```
 
 ### Backup Strategy

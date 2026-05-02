@@ -15,9 +15,10 @@ Common questions and answers about MCP Memory Service usage, configuration, and 
 MCP Memory Service is a Model Context Protocol server that provides semantic memory and persistent storage capabilities for AI assistants like Claude. It allows you to store, search, and retrieve information across conversations and sessions.
 
 ### What storage backends are supported?
-- **SQLite-vec** (recommended): Fast, single-file database perfect for individual use
-- **ChromaDB**: Great for multi-client scenarios and team collaboration
-- **Cloudflare**: Production-ready distributed storage for enterprise use
+- **SQLite-vec** (default, out-of-box): Fast, single-file database perfect for individual use
+- **Hybrid** (recommended for production): SQLite-vec for reads + Cloudflare background sync (requires Cloudflare credentials)
+- **Milvus**: Enterprise-grade vector database for multi-client team scenarios
+- **Cloudflare**: Production-ready distributed storage for cloud/edge deployments
 
 ### How does semantic search work?
 MCP Memory Service uses sentence transformers to convert your content into vector embeddings. When you search, it finds semantically similar content, not just exact text matches. This means searching for "authentication issues" will also find memories about "login problems" or "JWT errors."
@@ -26,7 +27,7 @@ MCP Memory Service uses sentence transformers to convert your content into vecto
 Yes! MCP Memory Service implements the standard Model Context Protocol, so it works with any MCP-compatible client. It also provides REST APIs for custom integrations.
 
 ### Is my data secure?
-Yes. Data is stored locally by default (SQLite-vec backend), or in your chosen infrastructure (ChromaDB, Cloudflare). The service supports HTTPS, API key authentication, and you have full control over your data.
+Yes. Data is stored locally by default (SQLite-vec backend), or in your chosen infrastructure (Milvus, Cloudflare). The service supports HTTPS, API key authentication, and you have full control over your data.
 
 ## Installation & Setup
 
@@ -61,7 +62,7 @@ Yes! Enable the HTTP server and configure for multi-client access:
 export MCP_HTTP_ENABLED=true
 export MCP_HTTPS_ENABLED=true
 export MCP_HTTP_PORT=8443
-export MCP_MEMORY_STORAGE_BACKEND=chroma  # Better for multi-client
+export MCP_MEMORY_STORAGE_BACKEND=milvus  # Better for multi-client
 ```
 
 ## Performance & Scaling

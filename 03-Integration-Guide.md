@@ -65,8 +65,7 @@ Restart Claude Desktop and look for the memory tools in the tool list. You shoul
       "command": "uv", 
       "args": ["--directory", "/path/to/mcp-memory-service", "run", "memory", "server"],
       "env": {
-        "MCP_MEMORY_STORAGE_BACKEND": "chroma",
-        "MCP_MEMORY_CHROMA_PATH": "/shared/team-memory"
+        "MCP_MEMORY_STORAGE_BACKEND": "milvus"
       }
     }
   }
@@ -621,15 +620,7 @@ console.log(results);
 
 ### Shared Memory Setup
 
-**ChromaDB Backend for Team Sharing:**
-```bash
-# Setup shared ChromaDB instance
-export MCP_MEMORY_STORAGE_BACKEND=chroma
-export MCP_MEMORY_CHROMA_PATH=/shared/team-memory
-
-# All team members use same path
-python install.py --shared
-```
+> **Note**: ChromaDB backend was removed in v10.x. For team sharing with vector search, use the Milvus backend (see [Advanced Configuration](./04-Advanced-Configuration)) or the Cloudflare backend.
 
 **Network Service for Remote Access:**
 ```bash

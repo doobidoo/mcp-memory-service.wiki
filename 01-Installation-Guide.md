@@ -6,7 +6,7 @@
 
 This guide consolidates all installation methods for MCP Memory Service across all platforms and use cases.
 
-> **🆕 v8.9.0 Highlights**: Zero database locks with auto-configured SQLite pragmas, Hybrid backend as default, PyPI installation support
+> **🆕 v8.9.0 Highlights**: Zero database locks with auto-configured SQLite pragmas, PyPI installation support. **Default backend is SQLite-Vec** (out-of-box, no credentials needed). Hybrid backend is recommended for production deployments with Cloudflare credentials configured.
 
 ## 🚀 Quick Start (Recommended)
 
@@ -262,13 +262,13 @@ MCP_API_KEY=your-secure-api-key-here
 export MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
 ```
 
-### ChromaDB (Multi-client)
-- **Best for**: Team collaboration, multiple clients
-- **Performance**: ~15ms query time
-- **Setup**: 
+### Milvus (Multi-client / Enterprise)
+- **Best for**: Team collaboration, large-scale deployments, multiple clients
+- **Performance**: ~10-20ms query time
+- **Setup**: Requires Milvus server (see [Advanced Configuration](./04-Advanced-Configuration))
 
 ```bash
-export MCP_MEMORY_STORAGE_BACKEND=chroma
+export MCP_MEMORY_STORAGE_BACKEND=milvus
 ```
 
 ### Cloudflare (Production)
@@ -332,7 +332,7 @@ Essential configuration options:
 
 ```bash
 # Storage Backend
-export MCP_MEMORY_STORAGE_BACKEND=sqlite_vec  # sqlite_vec, chroma, or cloudflare
+export MCP_MEMORY_STORAGE_BACKEND=sqlite_vec  # sqlite_vec, cloudflare, hybrid, or milvus
 
 # HTTP API
 export MCP_HTTP_ENABLED=true
