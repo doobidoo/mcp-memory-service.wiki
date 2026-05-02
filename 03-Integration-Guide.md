@@ -806,7 +806,7 @@ npx @modelcontextprotocol/inspector uv run memory server
 
 ---
 
-For specific integration issues, see our **[Troubleshooting Guide](./TROUBLESHOOTING)** or **[Claude Code Quick Reference](./Claude-Code-Quick-Reference)**.
+For specific integration issues, see our **[Troubleshooting Guide](./07-TROUBLESHOOTING)** or **[Claude Code Commands Wiki](./Claude-Code-Commands-Wiki)**.
 ---
 
 ## 📚 Documentation | 🚀 Features | 🤖 Automation | 🌟 Community

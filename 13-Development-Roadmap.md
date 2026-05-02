@@ -6,7 +6,7 @@
 
 ## Project Status
 
-**Current Version**: v10.47.0 (Production-ready)
+**Current Version**: v10.47.2 (Production-ready)
 **Architecture**: Dual-Service (MCP + HTTP Dashboard with OAuth 2.1)
 **Test Coverage**: ~1,780 tests passing
 **Platform Reach**: 14+ AI tools (Claude Desktop, Claude Code, Cursor, Gemini, ChatGPT, OpenCode, LangGraph, CrewAI, Aider, Continue, Zed, Cody, Windsurf, Raycast, etc.)

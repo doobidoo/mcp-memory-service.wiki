@@ -115,7 +115,7 @@ python install.py --claude-code
 python scripts/install_claude_hooks.py
 ```
 
-See our **[Claude Code Memory Awareness Guide](./Claude-Code-Memory-Awareness-Guide)** for complete setup.
+See our **[Claude Code Commands Wiki](./Claude-Code-Commands-Wiki)** for complete setup.
 
 ### 3. HTTP API / Web Dashboard
 
@@ -442,10 +442,10 @@ pip install --force-reinstall -e .
 
 After successful installation:
 
-1. **🧠 [Claude Code Integration](./Claude-Code-Memory-Awareness-Guide)** - Complete development workflow
-2. **⚡ [Quick Reference](./Claude-Code-Quick-Reference)** - Essential commands  
-3. **🏷️ [Tag Management](./Tag-System-Migration-and-Management)** - Organize your memories
-4. **🔧 [Troubleshooting](./TROUBLESHOOTING)** - Fix common issues
+1. **🧠 [Claude Code Integration](./Claude-Code-Commands-Wiki)** - Complete development workflow
+2. **⚡ [Quick Reference](./Claude-Code-Commands-Wiki)** - Essential commands  
+3. **🏷️ [Tag Management](./04-Advanced-Configuration)** - Organize your memories
+4. **🔧 [Troubleshooting](./07-TROUBLESHOOTING)** - Fix common issues
 5. **🚀 [Performance Optimization](./05-Performance-Optimization)** - Speed improvements and benchmarks
 
 ---
@@ -455,7 +455,7 @@ After successful installation:
 - **🔧 Issues**: [GitHub Issues](https://github.com/doobidoo/mcp-memory-service/issues)
 - **💬 Discussions**: [GitHub Discussions](https://github.com/doobidoo/mcp-memory-service/discussions)  
 - **📖 Documentation**: [Wiki Home](./Home)
-- **🔍 Troubleshooting**: [Troubleshooting Guide](./TROUBLESHOOTING)
+- **🔍 Troubleshooting**: [Troubleshooting Guide](./07-TROUBLESHOOTING)
 
 ---
 
