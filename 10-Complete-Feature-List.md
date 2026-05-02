@@ -557,10 +557,10 @@ export MCP_QUALITY_BOOST_WEIGHT=0.3            # 0.3 = 30% quality, 70% semantic
 ```
 
 **MCP Tools**:
-- `rate_memory(content_hash, rating, feedback)` - Manual quality rating (-1/0/1)
-- `get_memory_quality(content_hash)` - Retrieve quality metrics
-- `analyze_quality_distribution(min_quality, max_quality)` - System-wide analytics
-- `retrieve_with_quality_boost(query, n_results, quality_weight)` - Quality-boosted search
+- `memory_quality(action="rate", content_hash=..., rating=..., feedback=...)` - Manual quality rating (-1/0/1)
+- `memory_quality(action="get", content_hash=...)` - Retrieve quality metrics
+- `memory_quality(action="analyze", min_quality=..., max_quality=...)` - System-wide analytics
+- `memory_search(query, mode="hybrid", quality_boost=True, quality_weight=...)` - Quality-boosted search
 
 **Success Metrics**:
 - ✅ **>40% improvement** in retrieval precision (50% → 70%+ useful)

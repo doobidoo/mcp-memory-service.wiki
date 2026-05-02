@@ -79,7 +79,7 @@
   - Contributor: @isiahw1
 
 #### v10.0.0 - API Consolidation
-- ✅ **MCP Tool Consolidation** (#372) - Unified from 34→12 tools
+- ✅ **MCP Tool Consolidation** (#372) - Unified from 34→18 tools (initial milestone: 12; expanded to 18 with quality, graph, conflict resolution, mistake notes, and harvest tools)
   - Enhanced capabilities with backward compatibility
   - Deprecation warnings until v11.0
   - Migration guide provided

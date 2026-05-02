@@ -6,6 +6,14 @@
 > **Feature**: Memento-Inspired Quality System ([Issue #260](https://github.com/doobidoo/mcp-memory-service/issues/260))
 > **Last Updated**: December 7, 2025
 
+> **⚠️ v10.0.0 Tool Name Migration**: Quality tool names were unified in v10.0.0. If you have existing scripts or workflows using the old names, update them as follows:
+> - `rate_memory(content_hash, rating, feedback)` → `memory_quality(action="rate", content_hash=..., rating=..., feedback=...)`
+> - `get_memory_quality(content_hash)` → `memory_quality(action="get", content_hash=...)`
+> - `analyze_quality_distribution(min_quality, max_quality)` → `memory_quality(action="analyze", min_quality=..., max_quality=...)`
+> - `retrieve_with_quality_boost(query, n_results, quality_weight)` → `memory_search(query, mode="hybrid", quality_boost=True, quality_weight=...)`
+>
+> Old tool names continue to work with deprecation warnings until v11.0.
+
 ---
 
 ## Table of Contents
@@ -232,7 +240,8 @@ Override AI scores with manual ratings:
 
 ```bash
 # Rate a memory (MCP tool)
-rate_memory(
+memory_quality(
+    action="rate",
     content_hash="abc123...",
     rating=1,  # -1 (bad), 0 (neutral), 1 (good)
     feedback="This was very helpful!"
@@ -270,9 +279,10 @@ claude /memory-recall "search query"  # Uses quality boost
 **Method 2: Per-Query (MCP Tool)**
 ```bash
 # Search with quality boost (MCP tool)
-retrieve_with_quality_boost(
+memory_search(
     query="search query",
-    n_results=10,
+    mode="hybrid",
+    quality_boost=True,
     quality_weight=0.3  # 30% quality, 70% semantic
 )
 ```
@@ -295,7 +305,7 @@ curl -X POST http://127.0.0.1:8000/api/search \
 
 **MCP Tool**:
 ```bash
-get_memory_quality(content_hash="abc123...")
+memory_quality(action="get", content_hash="abc123...")
 
 # Returns:
 # - quality_score: Current composite score (0.0-1.0)
@@ -315,7 +325,7 @@ curl http://127.0.0.1:8000/api/quality/memories/{hash}
 
 **MCP Tool**:
 ```bash
-analyze_quality_distribution(min_quality=0.0, max_quality=1.0)
+memory_quality(action="analyze", min_quality=0.0, max_quality=1.0)
 
 # Returns:
 # - total_memories: Total count
@@ -705,7 +715,7 @@ python scripts/quality/bulk_evaluate_onnx.py
 
 2. Use explicit MCP tool:
    ```bash
-   retrieve_with_quality_boost(query="test", quality_weight=0.5)
+   memory_search(query="test", mode="hybrid", quality_boost=True, quality_weight=0.5)
    ```
 
 3. Check debug info in results:
@@ -789,7 +799,7 @@ export MCP_QUALITY_BOOST_WEIGHT=0.3  # 30% quality (recommended)
 
 Check analytics regularly:
 ```bash
-analyze_quality_distribution()
+memory_quality(action="analyze")
 
 # Target distribution (realistic after v8.47.1):
 # - High quality (≥0.7): 40-50% of memories
@@ -806,10 +816,10 @@ analyze_quality_distribution()
 Rate important memories manually:
 ```bash
 # After finding a very helpful memory
-rate_memory(content_hash="abc123...", rating=1, feedback="Critical info!")
+memory_quality(action="rate", content_hash="abc123...", rating=1, feedback="Critical info!")
 
 # After finding unhelpful memory
-rate_memory(content_hash="def456...", rating=-1, feedback="Outdated")
+memory_quality(action="rate", content_hash="def456...", rating=-1, feedback="Outdated")
 ```
 
 Manual ratings weighted 60%, AI scores 40%.

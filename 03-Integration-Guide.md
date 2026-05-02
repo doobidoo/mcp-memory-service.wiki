@@ -41,11 +41,11 @@ Add to your Claude Desktop configuration file:
 
 **3. Verify Connection:**
 Restart Claude Desktop and look for the memory tools in the tool list. You should see:
-- `store_memory`
-- `retrieve_memory` 
-- `search_by_tag`
-- `delete_memory`
-- `check_database_health`
+- `memory_store`
+- `memory_search`
+- `memory_list`
+- `memory_delete`
+- `memory_health`
 
 ### Advanced Claude Desktop Configuration
 
@@ -471,7 +471,7 @@ curl -k -X POST https://localhost:8000/api/memories \
 # Search memories  
 curl -k -X POST https://localhost:8000/api/search \
   -H "Content-Type: application/json" \
-  -d '{"query": "integration test", "n_results": 5}'
+  -d '{"query": "integration test", "limit": 5}'
 
 # Search by tags
 curl -k -X POST https://localhost:8000/api/search/by-tag \
@@ -582,7 +582,7 @@ class MCPMemoryClient {
         'Content-Type': 'application/json',
         ...(this.apiKey && { 'Authorization': `Bearer ${this.apiKey}` })
       },
-      body: JSON.stringify({ query, n_results: nResults })
+      body: JSON.stringify({ query, limit: nResults })
     });
     return await response.json();
   }
