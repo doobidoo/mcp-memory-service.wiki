@@ -430,7 +430,7 @@ pip install --force-reinstall -e .
 
 ### Platform-Specific Troubleshooting
 
-**macOS:** See [macOS Intel Legacy Guide](./macOS-Intel-Legacy-Guide) for older Mac issues
+**macOS:** See [Intel Macs (2015-2020) - Legacy Hardware Setup](./02-Platform-Setup-Guide#intel-macs-2015-2020---legacy-hardware-setup) for older Mac issues
 
 **Windows:** Check Windows Service logs in Event Viewer
 
