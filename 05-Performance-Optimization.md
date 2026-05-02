@@ -5,7 +5,7 @@ Guide to optimizing MCP Memory Service for maximum performance and scalability.
 ## Table of Contents
 - [Quick Wins](#quick-wins)
   - [Backend Performance Comparison](#1-choose-the-right-backend)
-  - [⚠️ Critical: Cloudflare Service Limitations](#️-critical-cloudflare-service-limitations)
+  - [⚠️ Critical: Cloudflare Service Limitations](#-critical-cloudflare-service-limitations)
 - [Database Optimization](#database-optimization)
 - [Query Performance](#query-performance)
 - [Memory Management](#memory-management)

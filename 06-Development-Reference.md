@@ -7,7 +7,7 @@ Comprehensive reference for developers using MCP Memory Service with Claude Code
 - [Memory Awareness Hooks](#memory-awareness-hooks)
 - [Development Patterns](#development-patterns)
 - [API Reference](#api-reference)
-- [Debugging & Testing](#debugging--testing)
+- [Debugging & Troubleshooting](#debugging--troubleshooting)
 
 ## Claude Code Integration
 
