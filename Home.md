@@ -6,6 +6,10 @@ MCP Memory Service is a production-ready memory layer accessible via MCP protoco
 
 **v11.7.0** · ~2,780 tests · [Codeberg](https://codeberg.org/doobidoo/mcp-memory-service) · [PyPI](https://pypi.org/project/mcp-memory-service/) · [Apache-2.0 License](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/LICENSE)
 
+> 📰 **In the media:** [Agents Overdrawn at the Memory Bank](https://www.linkedin.com/pulse/humans-loop-deep-dive-agents-overdrawn-rbrcc/) — Heavybit's *Humans in the Loop* interviews maintainer Heinrich Krupp on agent amnesia and why persistent memory is the missing infrastructure layer.
+>
+> 💬 *"Your project has inspired me in many ways. In my view, it's the best implementation of MCP memory I've found so far."* — **Michał Zubkowicz**
+
 ---
 
 ## Quick Start
