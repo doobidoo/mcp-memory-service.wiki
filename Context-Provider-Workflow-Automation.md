@@ -35,7 +35,7 @@ Context provider patterns can detect specific development activities and trigger
         "ready to ship",
         "production ready"
       ],
-      "action": "retrieve_memory",
+      "action": "memory_search",
       "tags": ["release-workflow", "procedure"],
       "reminder_message": "⚠️ REMINDER: Complete release procedure!\n1. Bump version (__init__.py, pyproject.toml, uv lock)\n2. Update CHANGELOG.md\n3. Commit with semantic message\n4. Create annotated tag\n5. Push commit and tag\n6. Verify workflows\n7. Close related issues"
     }
@@ -115,7 +115,7 @@ Create a context file in `MCP-Context-Provider/contexts/`:
         "your pattern 1",
         "your pattern 2"
       ],
-      "action": "retrieve_memory",
+      "action": "memory_search",
       "tags": ["workflow-tag"],
       "reminder_message": "Your checklist here"
     }
@@ -348,7 +348,7 @@ Here's the complete setup used in MCP Memory Service for automated release proce
         "ready to ship",
         "production ready"
       ],
-      "action": "retrieve_memory",
+      "action": "memory_search",
       "tags": ["release-workflow", "procedure"],
       "reminder_message": "⚠️ REMINDER: Complete release procedure!\n1. Bump version (__init__.py, pyproject.toml, uv lock)\n2. Update CHANGELOG.md\n3. Commit with semantic message\n4. Create annotated tag\n5. Push commit and tag\n6. Verify workflows\n7. Close related issues"
     }
