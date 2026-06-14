@@ -7,6 +7,7 @@ This guide covers common issues encountered during deployment, database manageme
 - [Version Synchronization Issues](#version-synchronization-issues)
 - [Database and Storage Problems](#database-and-storage-problems)
 - [Deployment and Service Management](#deployment-and-service-management)
+- [Service Uses Wrong Backend After Port Conflict](#service-uses-wrong-backend-after-port-conflict-sqlite-vec-instead-of-hybrid)
 - [Database Cleanup and Maintenance](#database-cleanup-and-maintenance)
 - [Configuration Conflicts](#configuration-conflicts)
 - [Remote Server Issues](#remote-server-issues)
@@ -483,6 +484,71 @@ Multiple database instances or sync issues between local and remote.
    sudo systemctl edit mcp-memory.service --full  # Update if needed
    sudo systemctl daemon-reload
    ```
+
+
+### Problem: Service Uses Wrong Backend After Port Conflict (sqlite-vec instead of hybrid)
+
+**Symptoms:**
+- Dashboard or `/api/health/detailed` shows `"backend": "sqlite-vec"` even though `.env` has `MCP_MEMORY_STORAGE_BACKEND=hybrid`
+- Hybrid sync not running; `/api/sync/status` returns `"is_hybrid": false`
+- Server logs contain: `[Errno 48] error while attempting to bind on address ... address already in use` followed by immediate shutdown
+
+**Root Cause:**
+A stale process (e.g., a directly-launched `uvicorn` or a previous server instance) already holds port 8000. The LaunchAgent / systemd service starts the new server, which initializes the hybrid backend successfully, but then fails to bind the port and shuts down immediately. The stale process remains active without the correct environment variables and defaults to `sqlite-vec`.
+
+**Diagnosis:**
+1. **Identify which process is actually serving port 8000:**
+   ```bash
+   ps aux | grep -E "uvicorn|run_http_server" | grep -v grep
+   lsof -ti:8000
+   ```
+
+2. **Check startup log for the bind error:**
+   ```bash
+   # macOS (LaunchAgent)
+   grep "address already in use" /tmp/mcp-http-server.err
+
+   # Linux (systemd)
+   journalctl -u mcp-memory.service | grep "address already in use"
+   ```
+
+3. **Verify whether hybrid is truly active (more reliable than the `backend` field):**
+   ```bash
+   curl -s -H "X-API-Key: $MCP_API_KEY" http://localhost:8000/api/sync/status | python3 -m json.tool
+   # is_hybrid: true  →  Hybrid is active
+   # is_hybrid: false →  Stale process is serving; hybrid never started
+   ```
+
+   > **v11 note:** In v11+, `health/detailed` reports `"backend": "sqlite-vec"` even when hybrid is running (it shows the primary backend type). Use `"storage_backend": "Hybrid (SQLite-vec + Cloudflare)"` or `/api/sync/status` → `is_hybrid` as the authoritative indicator.
+
+**Solution:**
+1. **Kill the stale process and let the service manager restart:**
+   ```bash
+   # Find and kill the process on port 8000
+   lsof -ti:8000 | xargs kill
+
+   # LaunchAgent (macOS) will restart automatically (KeepAlive=true)
+   # For systemd: sudo systemctl restart mcp-memory.service
+   ```
+
+2. **Verify the new instance uses hybrid:**
+   ```bash
+   sleep 10
+   curl -s -H "X-API-Key: $MCP_API_KEY" http://localhost:8000/api/sync/status | python3 -m json.tool
+   # Expected: "is_hybrid": true, "status": "synced"
+   ```
+
+**Prevention:**
+Add a pre-start cleanup to your service configuration to free the port before binding:
+
+```bash
+# macOS LaunchAgent — add a short pre-start script or use:
+lsof -ti:8000 | xargs kill -9 2>/dev/null; true
+
+# Linux systemd — add to [Service] section:
+ExecStartPre=/bin/sh -c "fuser -k 8000/tcp 2>/dev/null; true"
+```
+
 
 ### Problem: API Key Mismatch After Updates
 **Symptoms:**
