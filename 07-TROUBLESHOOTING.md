@@ -10,6 +10,7 @@ This guide covers common issues encountered during deployment, database manageme
 - [Service Uses Wrong Backend After Port Conflict](#service-uses-wrong-backend-after-port-conflict-sqlite-vec-instead-of-hybrid)
 - [Database Cleanup and Maintenance](#database-cleanup-and-maintenance)
 - [Configuration Conflicts](#configuration-conflicts)
+- [Backend Configuration Issues](#backend-configuration-issues)
 - [Remote Server Issues](#remote-server-issues)
 - [Security Issues](#security-issues)
 - [macOS: Claude Desktop "Operation not permitted" Error](#macos-claude-desktop-operation-not-permitted-error)
@@ -1076,6 +1077,48 @@ Legacy configurations not cleaned up after migration or server changes.
 3. **Check service configs separately** - Claude Code ≠ Dashboard ≠ CLI
 4. **Test assumptions** - Count memories in each backend independently
 5. **Follow the data** - Trace memory from storage to retrieval
+
+### Problem: MCP Tool Calls Time Out via stdio (Stale Cloudflare Connection)
+**Symptoms:**
+- The MCP client (or an aggregating gateway such as MCPlex) lists the memory tools fine, but **every** `tools/call` (`memory_store`, `memory_search`, `memory_list`) times out after ~30s.
+- Tool discovery (`list_tools`) works — only the actual calls hang.
+- The HTTP server (`run_http_server.py`) on the same machine is healthy (`/api/health` → 200).
+- Typically appears after the stdio server has been running for **days**.
+
+**Root Cause:**
+With `MCP_MEMORY_STORAGE_BACKEND=hybrid`, the stdio server holds a persistent HTTPS connection to Cloudflare for the secondary store. In a long-lived stdio child this connection can go **stale / half-open** with no client-side timeout, so the first storage operation blocks on it indefinitely and every call hits the client's 30s timeout. `list_tools` touches no storage, so it stays responsive — which masks the problem and makes it look like a config issue rather than a hung socket.
+
+> This is **distinct** from the missing-sync-owner case. `MCP_HYBRID_SYNC_OWNER=http` (so only the HTTP server owns Cloudflare sync) is necessary, but even with it set correctly a multi-day process can still hang on a stale connection. The cure is a restart, not a config change.
+
+**Diagnosis Steps:**
+```bash
+# 1. Find the stdio memory child and how long it has been up
+pgrep -fl mcp_memory_service.server
+ps -o pid,etime -p <pid>          # multi-day ELAPSED is the smell
+
+# 2. Confirm the env is already correct (should print http)
+ps eww <pid> | tr ' ' '\n' | grep MCP_HYBRID_SYNC_OWNER
+
+# 3. Look for a long-lived outbound HTTPS socket to Cloudflare
+#    (Cloudflare ranges: IPv6 2606:4700::/32, IPv4 104.16.0.0/13)
+lsof -p <pid> | grep -i https
+```
+
+**Fix — restart the process that spawns the stdio child** (gets a fresh connection):
+```bash
+# Spawned directly by an MCP client → restart that client.
+
+# Spawned by a launchd-managed gateway (e.g. MCPlex):
+launchctl kickstart -k gui/$(id -u)/<gateway-label>
+
+# Verify: a NEW child with low ELAPSED, then any call returns instantly
+pgrep -fl mcp_memory_service.server
+# issue memory_list — should respond immediately, not time out
+```
+
+**Prevention:**
+- Restart long-lived stdio servers periodically (e.g. a daily launchd job) to avoid stale sockets.
+- Keep `MCP_HYBRID_SYNC_OWNER=http` on every non-HTTP consumer of the hybrid backend, so only the HTTP server talks to Cloudflare.
 
 ---
 
