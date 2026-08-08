@@ -4,7 +4,7 @@
 
 MCP Memory Service is a production-ready memory layer accessible via MCP protocol, REST API, and HTTP transport. Store, retrieve, and consolidate memories with local vector search — no cloud lock-in required.
 
-**v10.65.1** · ~1,828 tests · [GitHub](https://github.com/doobidoo/mcp-memory-service) · [PyPI](https://pypi.org/project/mcp-memory-service/) · [MIT License](https://github.com/doobidoo/mcp-memory-service/blob/main/LICENSE)
+**v11.7.0** · ~2,780 tests · [Codeberg](https://codeberg.org/doobidoo/mcp-memory-service) · [PyPI](https://pypi.org/project/mcp-memory-service/) · [Apache-2.0 License](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/LICENSE)
 
 ---
 
@@ -32,7 +32,7 @@ Dashboard: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 | Capability | Details |
 |-----------|---------|
 | **Semantic search** | Local ONNX embeddings (all-MiniLM-L6-v2), no API key needed |
-| **MCP + REST** | 12 unified MCP tools · full REST API · SSE real-time updates |
+| **MCP + REST** | 28 unified MCP tools · full REST API · SSE real-time updates |
 | **Multiple backends** | SQLite-vec (local) · Hybrid (local + Cloudflare sync) · Milvus · Cloudflare |
 | **Memory lifecycle** | Store → consolidate → quality-score → forget (dream-inspired) |
 | **Graph relations** | Associate memories, infer relationship types, query subgraphs |
@@ -114,6 +114,7 @@ memory launch
 ### Features & Subsystems
 | Guide | Description |
 |-------|-------------|
+| [Token-Efficient Retrieval](./20-Token-Efficient-Retrieval) | Bounding oversized search responses, and the memory_explore → memory_detail knowledge map |
 | [Memory Quality System](./14-Memory-Quality-System-Guide) | ONNX local scoring, Groq/Gemini tiers |
 | [Memory Consolidation](./Memory-Consolidation-System-Guide) | Dream-inspired decay, compression, forgetting |
 | [Graph Database Architecture](./19-Graph-Database-Architecture) | Associations, relationship inference, subgraph queries |
@@ -154,7 +155,7 @@ memory launch
 - [Contributor Promotion](./14-Contributor-Promotion)
 - [Issue Templates](./Issue-Templates)
 - [Pull Request Templates](./Pull-Request-Templates)
-- [CONTRIBUTING ↗](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md)
+- [CONTRIBUTING ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CONTRIBUTING.md)
 
 ---
 
@@ -163,8 +164,8 @@ memory launch
 ```
 ┌─────────────────────────┐    ┌──────────────────────────┐    ┌─────────────────┐
 │       AI Clients        │    │   MCP Memory Service     │    │ Storage Backend │
-│                         │    │        v10.65.1          │    │                 │
-│ • Claude Desktop        │◄──►│ • 12 MCP tools           │◄──►│ • Hybrid ⭐     │
+│                         │    │         v11.7.0          │    │                 │
+│ • Claude Desktop        │◄──►│ • 28 MCP tools           │◄──►│ • Hybrid ⭐     │
 │ • Claude Code           │    │ • REST API (port 8000)   │    │   (5ms + sync)  │
 │ • OpenCode              │    │ • OAuth 2.1              │    │ • SQLite-vec    │
 │ • LangGraph / CrewAI    │    │ • Plugin hooks           │    │ • Cloudflare    │
@@ -195,13 +196,13 @@ memory launch
 - Consolidation schedule defaults changed to `disabled` — must now set `MCP_SCHEDULE_*` explicitly
 - Docker slim/quality-cpu dependency fixes
 
-**Full history:** [CHANGELOG ↗](https://github.com/doobidoo/mcp-memory-service/blob/main/CHANGELOG.md)
+**Full history:** [CHANGELOG ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CHANGELOG.md)
 
 ---
 
 ## Getting Help
 
-- **Bug?** → [GitHub Issues](https://github.com/doobidoo/mcp-memory-service/issues)
-- **Question?** → [Discussions](https://github.com/doobidoo/mcp-memory-service/discussions)
+- **Bug?** → [Codeberg Issues](https://codeberg.org/doobidoo/mcp-memory-service/issues)
+- **Question?** → [Codeberg Issues](https://codeberg.org/doobidoo/mcp-memory-service/issues) (Codeberg has no separate Discussions feature)
 - **Not working?** → [Troubleshooting](./07-TROUBLESHOOTING)
-- **Contribute** → [CONTRIBUTING ↗](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md) · [Contributor Promotion](./14-Contributor-Promotion)
+- **Contribute** → [CONTRIBUTING ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CONTRIBUTING.md) · [Contributor Promotion](./14-Contributor-Promotion)
