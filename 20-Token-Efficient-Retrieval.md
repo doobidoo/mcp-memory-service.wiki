@@ -86,7 +86,8 @@ never reached however many times you run it.
 MCP_MAINTAIN_SCAN_LIMIT=0 memory restart
 ```
 
-On a 17,000-memory store, a default run covers roughly the first eighth, permanently.
+On any store larger than the limit, everything past the first N stays unreached, permanently,
+no matter how often you run it.
 
 ## What actually becomes an entity
 
