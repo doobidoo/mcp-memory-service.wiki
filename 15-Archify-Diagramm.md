@@ -4,9 +4,14 @@
 
 Dieses Diagramm wurde mit [Archify](https://github.com/tt-a1i/archify) generiert und visualisiert die komplette Architektur des MCP Memory Service — von Hermes Agent durch das mcplex Gateway bis zum Memory Service mit Storage und Search.
 
-### Live-Version
+### Interaktives Diagramm
 
-Ein interaktives, responsives HTML-Diagramm mit:
+> [!TIP]  
+> Das Diagramm ist vollständig interaktiv — direkt im Wiki einbettet. Scrollen, Zoomen, Routing prüfen, Exportieren.
+
+<iframe src="archify-mcp-memory-service.html" width="100%" height="800px" style="border: 1px solid #ddd; border-radius: 8px;" title="MCP Memory Service Architekturdiagramm"></iframe>
+
+### Features des Diagramms
 
 - **Pan/Zoom** — Frei bewegen und vergrößern
 - **Suche** — Schnelles Finden von Nodes
@@ -15,9 +20,13 @@ Ein interaktives, responsives HTML-Diagramm mit:
 - **Light/Dark Theme** — Umschaltbar per Klick
 - **Export** — PNG, SVG, WebM
 
-🔗 **[Hier öffnen (here.now)](https://arctic-cedar-dv5h.here.now/)**
+### Alternativ: Live-Version
 
-### Diagramm-Typen im Detail
+🔗 [Hier öffnen (here.now)](https://arctic-cedar-dv5h.here.now/) — permanente hosting
+
+---
+
+## Diagramm-Typen im Detail
 
 | Komponente | Rolle | Adresse |
 |------------|-------|---------|
@@ -47,13 +56,3 @@ Das Diagramm enthält drei vordefinierte Views:
 - **Artifact-Hash:** `2d73c6d2...` (HTML SHA256)
 - **Validierung:** 9/9 showcase, 0 errors, 0 warnings
 - **Erstellt:** 2026-08-26
-
----
-
-## HTML-Asset
-
-Die vollständige HTML-Datei (`archify-mcp-memory-service.html`, 706 KB) ist im Wiki-Repository verfügbar als Raw-Download:
-
-📥 [archify-mcp-memory-service.html (Raw)](https://codeberg.org/doobidoo/mcp-memory-service.wiki/raw/branch/main/archify-mcp-memory-service.html)
-
-Nach dem Download kann das Diagramm offline in jedem Browser geöffnet werden — vollständig self-contained, keine externen Abhängigkeiten.
