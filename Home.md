@@ -135,6 +135,8 @@ memory launch
 | [Development Reference](./06-Development-Reference) | API reference, hooks, debugging |
 | [Performance Optimization](./05-Performance-Optimization) | Query tuning, caching, scaling |
 | [Development Roadmap](./13-Development-Roadmap) | Upcoming features and milestones |
+| [Architecture Diagram](./15-Archify-Diagramm) | Interactive Archify diagram of the runtime architecture (German) |
+| [Deployment Landscape](./21-Deployment-Landschaft) | Codeberg, the Hetzner runner and Gitea mirror, GitHub, PyPI, Docker Hub, Cloudflare Pages (German) |
 
 ### All Wiki Pages
 

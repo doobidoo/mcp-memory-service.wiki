@@ -6,10 +6,13 @@ Dieses Diagramm wurde mit [Archify](https://github.com/tt-a1i/archify) generiert
 
 ### Interaktives Diagramm
 
-> [!TIP]  
-> Das Diagramm ist vollständig interaktiv — direkt im Wiki einbettet. Scrollen, Zoomen, Routing prüfen, Exportieren.
+**➜ [Diagramm öffnen](https://mcpmemory.services/architecture/)**
 
-<iframe src="archify-mcp-memory-service.html" width="100%" height="800px" style="border: 1px solid #ddd; border-radius: 8px;" title="MCP Memory Service Architekturdiagramm"></iframe>
+> [!NOTE]
+> Hier stand vorher ein `<iframe>`-Embed. Das Wiki rendert weder iframes noch
+> rohes HTML, das Embed hat also nie funktioniert. Das Diagramm liegt jetzt auf
+> mcpmemory.services und wird von `.forgejo/workflows/deploy-site.yml`
+> mitdeployt. Die Bedienoberfläche des Viewers ist englisch.
 
 ### Features des Diagramms
 
@@ -20,9 +23,10 @@ Dieses Diagramm wurde mit [Archify](https://github.com/tt-a1i/archify) generiert
 - **Light/Dark Theme** — Umschaltbar per Klick
 - **Export** — PNG, SVG, WebM
 
-### Alternativ: Live-Version
+### Verwandt
 
-🔗 [Hier öffnen (here.now)](https://arctic-cedar-dv5h.here.now/) — permanente hosting
+- [Deployment-Landschaft](21-Deployment-Landschaft) — wo dieser Dienst gebaut,
+  gespiegelt und veröffentlicht wird
 
 ---
 
