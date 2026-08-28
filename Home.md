@@ -135,8 +135,8 @@ memory launch
 | [Development Reference](./06-Development-Reference) | API reference, hooks, debugging |
 | [Performance Optimization](./05-Performance-Optimization) | Query tuning, caching, scaling |
 | [Development Roadmap](./13-Development-Roadmap) | Upcoming features and milestones |
-| [Architecture Diagram](./15-Archify-Diagramm) | Interactive Archify diagram of the runtime architecture (German) |
-| [Deployment Landscape](./21-Deployment-Landschaft) | Codeberg, the Hetzner runner and Gitea mirror, GitHub, PyPI, Docker Hub, Cloudflare Pages (German) |
+| [Architecture Diagram](./22-Architecture-Diagram) | Interactive Archify diagram of the runtime architecture, as embedded in a local Hermes agent |
+| [Deployment Landscape](./21-Deployment-Landscape) | Codeberg, the Hetzner runner and Gitea mirror, GitHub, PyPI, Docker Hub, Cloudflare Pages |
 
 ### All Wiki Pages
 
@@ -144,7 +144,7 @@ memory launch
 - [Hybrid Setup Configuration](./Hybrid_Setup_Configuration)
 - [Cloudflare Backup Sync](./Cloudflare-Backup-Sync-Setup)
 - [Backend Synchronization Guide](./Backend-Synchronization-Guide)
-- [Windows Hybrid Setup](./Windows-Hybrid-Backend-Setup)
+- [Windows Hybrid Setup](./Windows-Hybrid-Setup)
 
 **Features**
 - [Complete Feature List](./10-Complete-Feature-List)
@@ -158,7 +158,7 @@ memory launch
 **Community & Governance**
 - [Agent Integrations Guide](./11-Agent-Integrations-Guide)
 - [Using Agents in Other Repos](./12-Using-Agents-in-Other-Repositories)
-- [Contributor Promotion](./14-Contributor-Promotion)
+- [Contributor Promotion](./23-Contributor-Promotion)
 - [Issue Templates](./Issue-Templates)
 - [Pull Request Templates](./Pull-Request-Templates)
 - [CONTRIBUTING ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CONTRIBUTING.md)
@@ -211,4 +211,4 @@ memory launch
 - **Bug?** → [Codeberg Issues](https://codeberg.org/doobidoo/mcp-memory-service/issues)
 - **Question?** → [Codeberg Issues](https://codeberg.org/doobidoo/mcp-memory-service/issues) (Codeberg has no separate Discussions feature)
 - **Not working?** → [Troubleshooting](./07-TROUBLESHOOTING)
-- **Contribute** → [CONTRIBUTING ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CONTRIBUTING.md) · [Contributor Promotion](./14-Contributor-Promotion)
+- **Contribute** → [CONTRIBUTING ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CONTRIBUTING.md) · [Contributor Promotion](./23-Contributor-Promotion)

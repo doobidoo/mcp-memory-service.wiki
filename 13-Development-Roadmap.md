@@ -135,7 +135,7 @@
 ## 🚀 Q3 2026 Roadmap
 
 ### Priority 1: Maintainer Operations & Sustainability
-1. **CODEOWNERS Validation Routine** - Quarterly automated review of contributor activity (next run: 2026-07-01) — see [Contributor Promotion](14-Contributor-Promotion)
+1. **CODEOWNERS Validation Routine** - Quarterly automated review of contributor activity (next run: 2026-07-01) — see [Contributor Promotion](23-Contributor-Promotion)
 2. **Daily Triage Digest** - Active since 2026-05-01, posted to [#805](https://github.com/doobidoo/mcp-memory-service/issues/805) — monitor effectiveness, tune format
 3. **Auto-Review on PR Open** - Wire `gemini-pr-automator` as a GitHub Action triggered by `pull_request: opened` for first-pass review
 
@@ -267,7 +267,7 @@
 - ✅ Top community contributors (since Feb 2026): @filhocf, @lukyrys, @henry201605, @lawrence3699, @irizzant, @chriscoey, @shuaige121, @zc277584121
 
 ### Maintainer Operations Infrastructure (since 2026-05-01)
-- ✅ **CODEOWNERS Governance** - Auto-tag (FYI only, non-blocking) for proven contributors. See [`.github/CODEOWNERS`](https://github.com/doobidoo/mcp-memory-service/blob/main/.github/CODEOWNERS) and [Contributor Promotion](14-Contributor-Promotion).
+- ✅ **CODEOWNERS Governance** - Auto-tag (FYI only, non-blocking) for proven contributors. See [`.github/CODEOWNERS`](https://github.com/doobidoo/mcp-memory-service/blob/main/.github/CODEOWNERS) and [Contributor Promotion](23-Contributor-Promotion).
 - ✅ **Daily Triage Digest** - Automated routine posts maintainer cockpit to issue [#805](https://github.com/doobidoo/mcp-memory-service/issues/805) at 08:00 CEST.
 - ✅ **Quarterly CODEOWNERS Review** - Routine `0 7 1 */3 *` UTC analyzes 90-day contributor activity, posts promotion/demotion candidates. Next run: 2026-07-01.
 - ✅ **Public Announcement** - [Discussion #806](https://github.com/doobidoo/mcp-memory-service/discussions/806) documents the trust model.
@@ -278,7 +278,7 @@
 - Documentation improvements
 - Performance optimization
 - Feature development from roadmap
-- **Path to ownership**: ≥3 merged PRs in a focused area earns CODEOWNERS auto-tag — see [Contributor Promotion](14-Contributor-Promotion) for criteria.
+- **Path to ownership**: ≥3 merged PRs in a focused area earns CODEOWNERS auto-tag — see [Contributor Promotion](23-Contributor-Promotion) for criteria.
 
 ---
 
