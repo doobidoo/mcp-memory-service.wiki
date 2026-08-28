@@ -150,7 +150,7 @@ The agent is configured to trigger automatically when you complete a feature. Ju
    - Creates release on GitHub with CHANGELOG excerpt
    - Triggers workflows: Docker Publish, PyPI Publish, HTTP-MCP Bridge
 7. **Issue Closure**:
-   - Posts comment: "Fixed in v8.20.1. See [CHANGELOG](link) for details."
+   - Posts comment: "Fixed in v8.20.1. See the CHANGELOG for details."
    - Closes issue #123 automatically
 
 **Time**: 8-10 minutes (vs 20-30 minutes manual)

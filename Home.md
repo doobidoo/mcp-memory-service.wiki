@@ -4,7 +4,7 @@
 
 MCP Memory Service is a production-ready memory layer accessible via MCP protocol, REST API, and HTTP transport. Store, retrieve, and consolidate memories with local vector search — no cloud lock-in required.
 
-**v11.7.0** · ~2,780 tests · [Codeberg](https://codeberg.org/doobidoo/mcp-memory-service) · [PyPI](https://pypi.org/project/mcp-memory-service/) · [Apache-2.0 License](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/LICENSE)
+**v11.10.0** · ~3,000 tests · [Codeberg](https://codeberg.org/doobidoo/mcp-memory-service) · [PyPI](https://pypi.org/project/mcp-memory-service/) · [Apache-2.0 License](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/LICENSE)
 
 > 📰 **In the media:** [Agents Overdrawn at the Memory Bank](https://www.linkedin.com/pulse/humans-loop-deep-dive-agents-overdrawn-rbrcc/) — Heavybit's *Humans in the Loop* interviews maintainer Heinrich Krupp on agent amnesia and why persistent memory is the missing infrastructure layer.
 >
@@ -170,7 +170,7 @@ memory launch
 ```
 ┌─────────────────────────┐    ┌──────────────────────────┐    ┌─────────────────┐
 │       AI Clients        │    │   MCP Memory Service     │    │ Storage Backend │
-│                         │    │         v11.7.0          │    │                 │
+│                         │    │         v11.10.0         │    │                 │
 │ • Claude Desktop        │◄──►│ • 28 MCP tools           │◄──►│ • Hybrid ⭐     │
 │ • Claude Code           │    │ • REST API (port 8000)   │    │   (5ms + sync)  │
 │ • OpenCode              │    │ • OAuth 2.1              │    │ • SQLite-vec    │

@@ -277,4 +277,3 @@ Claude:
 
 - [Web Dashboard Guide](./Web-Dashboard-Guide.md) - Full dashboard documentation
 - [Installation Guide](./01-Installation-Guide.md) - Setup instructions
-- [SCREENSHOT_UPLOAD_INSTRUCTIONS.md](./SCREENSHOT_UPLOAD_INSTRUCTIONS.md) - Legacy manual instructions
