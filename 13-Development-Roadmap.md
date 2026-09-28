@@ -332,7 +332,7 @@ Out of scope: a hub is terminal. Two-hop sync (hub onward to Cloudflare) waits u
 
 ### Maintainer Operations Infrastructure (since 2026-05-01)
 - ✅ **CODEOWNERS Governance** - Auto-tag (FYI only, non-blocking) for proven contributors; current owners are @filhocf (quality, reasoning, graph handlers) and @zc277584121 (Milvus). See [`.github/CODEOWNERS`](https://github.com/doobidoo/mcp-memory-service/blob/main/.github/CODEOWNERS) and [Contributor Promotion](23-Contributor-Promotion).
-- [ ] **Daily Triage Digest on GitHub** - The digest was built against the Forgejo API and still reads the frozen Codeberg archive, so it says nothing about GitHub activity. Its GitHub issue #805 closed on 2026-08-23. Porting it to the GitHub API is open.
+- [x] **Daily Triage Digest** - A scheduled workflow posts the maintainer digest to the pinned issue [#1359](https://github.com/doobidoo/mcp-memory-service/issues/1359) every day at 04:00 UTC. It replaced the Codeberg digest in #1358 on 2026-09-28.
 - ✅ **Quarterly CODEOWNERS Review** - Applies the 90-day activity rule from [Contributor Promotion](23-Contributor-Promotion). The scheduled routine that used to post candidates no longer exists, so the review runs by hand; the last one removed @henry201605 after 115 days without activity (#1329, 2026-09-26).
 - ✅ **Public Announcement** - [Discussion #806](https://github.com/doobidoo/mcp-memory-service/discussions/806) documents the trust model.
 
