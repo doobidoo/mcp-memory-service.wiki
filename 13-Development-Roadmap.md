@@ -12,7 +12,7 @@
 **Platform Reach**: 14+ AI tools (Claude Desktop, Claude Code, Cursor, Gemini, ChatGPT, OpenCode, LangGraph, CrewAI, Aider, Continue, Zed, Cody, Windsurf, Raycast, etc.)
 **Community**: 1,967 stars · 330 forks · 25 open issues (September 2026)
 
-> **Note**: For real-time development tracking, see [GitHub Projects](https://github.com/doobidoo/mcp-memory-service/projects), [open issues](https://github.com/doobidoo/mcp-memory-service/issues), and the [Daily Triage Digest](https://github.com/doobidoo/mcp-memory-service/issues/805).
+> **Note**: For real-time development tracking, see [open issues](https://github.com/doobidoo/mcp-memory-service/issues), [milestones](https://github.com/doobidoo/mcp-memory-service/milestones) and [Discussions](https://github.com/doobidoo/mcp-memory-service/discussions).
 
 ---
 
@@ -331,9 +331,9 @@ Out of scope: a hub is terminal. Two-hop sync (hub onward to Cloudflare) waits u
 - ✅ Top community contributors (since Feb 2026): @filhocf, @lukyrys, @henry201605, @lawrence3699, @irizzant, @chriscoey, @shuaige121, @zc277584121
 
 ### Maintainer Operations Infrastructure (since 2026-05-01)
-- ✅ **CODEOWNERS Governance** - Auto-tag (FYI only, non-blocking) for proven contributors. See [`.github/CODEOWNERS`](https://github.com/doobidoo/mcp-memory-service/blob/main/.github/CODEOWNERS) and [Contributor Promotion](23-Contributor-Promotion).
-- ✅ **Daily Triage Digest** - Automated routine posts maintainer cockpit to issue [#805](https://github.com/doobidoo/mcp-memory-service/issues/805) at 08:00 CEST.
-- ✅ **Quarterly CODEOWNERS Review** - Routine `0 7 1 */3 *` UTC analyzes 90-day contributor activity, posts promotion/demotion candidates. Next run: 2026-07-01.
+- ✅ **CODEOWNERS Governance** - Auto-tag (FYI only, non-blocking) for proven contributors; current owners are @filhocf (quality, reasoning, graph handlers) and @zc277584121 (Milvus). See [`.github/CODEOWNERS`](https://github.com/doobidoo/mcp-memory-service/blob/main/.github/CODEOWNERS) and [Contributor Promotion](23-Contributor-Promotion).
+- [ ] **Daily Triage Digest on GitHub** - The digest was built against the Forgejo API and still reads the frozen Codeberg archive, so it says nothing about GitHub activity. Its GitHub issue #805 closed on 2026-08-23. Porting it to the GitHub API is open.
+- ✅ **Quarterly CODEOWNERS Review** - Applies the 90-day activity rule from [Contributor Promotion](23-Contributor-Promotion). The scheduled routine that used to post candidates no longer exists, so the review runs by hand; the last one removed @henry201605 after 115 days without activity (#1329, 2026-09-26).
 - ✅ **Public Announcement** - [Discussion #806](https://github.com/doobidoo/mcp-memory-service/discussions/806) documents the trust model.
 
 ### Contribution Opportunities
