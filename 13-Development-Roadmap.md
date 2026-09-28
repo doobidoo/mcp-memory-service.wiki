@@ -6,17 +6,53 @@
 
 ## Project Status
 
-**Current Version**: v10.47.2 (Production-ready)
+**Current Version**: v11.14.0 (Production-ready, released 2026-09-25)
 **Architecture**: Dual-Service (MCP + HTTP Dashboard with OAuth 2.1)
-**Test Coverage**: ~1,780 tests passing
+**Test Suite**: 3,543 tests collected
 **Platform Reach**: 14+ AI tools (Claude Desktop, Claude Code, Cursor, Gemini, ChatGPT, OpenCode, LangGraph, CrewAI, Aider, Continue, Zed, Cody, Windsurf, Raycast, etc.)
-**Community**: 1,754 stars · 268 forks · 10 open issues · 243 PRs merged since Feb 2026
+**Community**: 1,967 stars · 330 forks · 25 open issues (September 2026)
 
 > **Note**: For real-time development tracking, see [GitHub Projects](https://github.com/doobidoo/mcp-memory-service/projects), [open issues](https://github.com/doobidoo/mcp-memory-service/issues), and the [Daily Triage Digest](https://github.com/doobidoo/mcp-memory-service/issues/805).
 
 ---
 
 ## ✅ Completed Milestones
+
+### Phase 3: Lean Install, Knowledge Graph & Security Hardening (v11.0-v11.14 - June-September 2026)
+
+#### v11.11-v11.14 - Back on GitHub, Retrieval Correctness, Agent Identity (September 2026)
+- [x] **Three Critical Advisories Closed** (v11.11.0) - Local-only tools are filtered on every transport (GHSA-7crr-2r7w-cpfm), the SSE transport requires auth (GHSA-2hh8-qjxc-43x3), and open Dynamic Client Registration no longer hands out read-write tokens (GHSA-6mvm-q4j3-27qg). Reporter: alivirgo
+- [x] **Development Moves Back to GitHub** (v11.11.0) - Origin, CI, issues, PRs and releases live on GitHub again; Codeberg stays readable as a frozen archive. Issue and PR numbers below 341 in older release notes are Codeberg numbers, see [the issue map](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/codeberg-issue-map.md)
+- [x] **Filters Before KNN** (#1128, #1197, v11.12.0) - Soft-deleted, out-of-window, tag-excluded and superseded rows are filtered before the nearest-neighbour limit instead of after it, and `match_all=True` is a real AND. Contributor: @be-student
+- [x] **LLM Backend for NLI** (#1215, v11.12.0) - `MCP_NLI_BACKEND=cascade` routes entailment and contradiction checks through an LLM chain. Contributor: @filhocf
+- [x] **Scheduled Session Harvest** (#1241, v11.12.0) - Autonomous harvest runs on the consolidation scheduler, with backoff and pacing for the LLM classifier (#1234). Contributor: @filhocf
+- [x] **ONNX Honors `MCP_EMBEDDING_MODEL`** (#1242, v11.12.0) - The ONNX backend no longer ignores the configured model. Contributor: @filhocf
+- [x] **Harvest Provenance and `verify_session_coverage`** (#1243, #1252, v11.13.0) - Stored insights carry how they were produced, and a pre-deletion check confirms a transcript is covered before it is removed. Contributor: @filhocf
+- [x] **Milvus, Cloudflare and Hybrid-Sync Retrieval Fixes** (v11.13.0, v11.14.0) - Soft-deleted rows no longer leak through Milvus `get_by_hash` (#1262), Cloudflare tag-filtered retrieval reports when it hits the Vectorize recall ceiling (#1236). Contributor: @massimiliano1991
+- [x] **`agent_id` Author Identity** (#1100, v11.14.0) - A memory can record which agent wrote it, `memory_search` and `memory_list` filter on it, and `/mcp` accepts an `X-Agent-ID` header
+- [x] **`/mcp/health` Stops Disclosing Storage Stats** (#1305, v11.14.0) - Anonymous callers no longer receive memory counts, database size or backend details (GHSA-7w86-2vmv-fqwm). Reporter: manus-pi
+- [x] **Decay Uses Access Timestamps** (v11.14.0) - Consolidation decay reads `last_accessed` instead of the edit timestamp
+
+#### v11.7-v11.10 - Security Releases and Consolidation Correctness (August 2026)
+- [x] **TLS Verification Bypasses Gated** (v11.7.0) - claude-hooks, the opencode plugin and the HTTP bridge example no longer skip certificate checks unless `allowSelfSignedCerts` is set; a credential committed in the bundled hooks config is gone, with a CI gate against its return. Contributor: timkjr
+- [x] **Knowledge Graph Actually Populated** (v11.8.0) - Entity extraction discarded every tag and two features were gated on a storage attribute nothing set, so `memory_explore` returned nothing; both fixed, and token-efficient retrieval is documented
+- [x] **`client_credentials` Bypass Closed** (v11.8.2) - Clients that never registered for the grant are refused (GHSA-5p27-64mv-pr73)
+- [x] **Transport and Logging Hardening** (v11.8.3) - MCP SDK moved past its transport advisories, `memory launch` honors the TLS settings, the API key stays out of the HTTP access log
+- [x] **Hybrid Sync Stops Scanning D1 Every Cycle** (v11.8.4) - Cuts the D1 read volume that was exceeding the Cloudflare free tier
+- [x] **transformers 5.x** (v11.9.0) - Closes two high-severity advisories with no fix in the 4.x line; the `ml` and `nli` extras are now installed and tested in CI
+- [x] **Consolidation Horizons Mean What They Say** (v11.10.0) - Every time horizon honors its documented window, and the configured clustering algorithm is the one that runs (DBSCAN without scikit-learn now fails loudly instead of silently falling back)
+
+#### v11.0-v11.6 - Lean Install, Entity Tools, Beliefs (June-August 2026)
+- [x] **Lean Default Install** (v11.0.0) - torch and transformers become optional extras (`[ml]`, `[full]`); ONNX Runtime is the default embedding backend
+- [x] **Legacy Tool Aliases Removed** (v11.0.0, breaking) - The 34 aliases deprecated in v10.x are gone; the surface is the 28 tools in the registry. See the [Migration Guide](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md)
+- [x] **Two-Phase Entity Tools** (v11.1.0) - `memory_explore` builds a knowledge map, `memory_detail` hydrates chunks with graph context; opt-in composite scoring combines semantic relevance, graph proximity and entity centrality (v11.2.0). Contributor: @filhocf
+- [x] **OAuth Hardening and sqlite-vec Rowid Fix** (v11.2.0) - `client_secret` hashed at rest, request body-size caps; hard deletes no longer leave orphaned embeddings for a reused rowid. Contributor: @mzu
+- [x] **3D Knowledge-Graph Visualization** (v11.3.0) - WebGL galaxy view in the dashboard Analytics tab, with the 2D renderer kept as fallback
+- [x] **Memory Merge and Pluggable NER** (v11.4.0) - `merge` action on `memory_consolidate`, domain-specific entity extractors via `MCP_ENTITY_EXTRACTOR_MODULES`, and the [mcpmemory.services](https://mcpmemory.services) landing page. Contributor: @filhocf
+- [x] **Temporal Decay and Working Belief Derivation** (v11.5.0) - Opt-in recency weighting via `MEMORY_DECAY_WINDOW_DAYS`; `derive_beliefs` groups semantically and actually promotes beliefs; the bootstrap profile carries them. Contributor: @filhocf
+- [x] **Embedding Safety Guards** (v11.5.1-v11.5.2) - Migrations keep the real vector dimension, the hash-embedding fallback is refused on non-empty databases, dimension mismatches fail loudly. Contributors: @nxxxsooo, @jonatanbellido
+- [x] **Locale-Aware NER and NLI** (v11.6.0) - Entity extraction and contradiction detection driven by per-locale YAML pattern files
+- [x] **Re-Embedding Keeps the Graph** (v11.6.0) - The embedding migration script no longer drops graph edges and derived beliefs. Reporter: @tecnobrat
 
 ### Phase 0: Ontology Foundation (v9.0.0 - January 2026)
 - ✅ Formal memory type taxonomy (5 base types, 21 subtypes)
@@ -115,7 +151,7 @@
 
 ### Active Technical Debt
 - [ ] **Performance Testing** (#318) - Re-enable pytest-benchmark suite
-- [ ] **Test Coverage** (#317) - Currently ~1,780 tests; coverage % to be re-measured
+- [ ] **Test Coverage** (#317) - Currently 3,543 tests collected; coverage % to be re-measured
 - [ ] **CLI Timeout** (#319) - 10s timeout in CI for `uv run memory --help`
 - [ ] **Benchmark `--limit` Flag** - Cap benchmark scope for dev iteration (memory note)
 - [ ] **glama.ai Link-Check Ignore** - Add to markdown-link-check pattern (follow-up to PR #741)
@@ -239,14 +275,14 @@
 - Target: <100ms response time (p95)
 
 ### Quality & Reliability
-- ✅ ~1,780 tests passing (achieved, up from 968 in Feb 2026)
+- ✅ 3,543 tests collected (up from 968 in Feb 2026)
 - Target: 95%+ test coverage
 - Target: <3% code duplication
 - ✅ Health score >70 (maintained)
 
 ### Adoption & Community
-- ✅ 1,754 GitHub stars (achieved, +46% since last review)
-- ✅ 268 forks
+- ✅ 1,967 GitHub stars (September 2026)
+- ✅ 330 forks
 - ✅ 14+ supported AI platforms (achieved)
 - ✅ Listed on modelcontextprotocol.io (achieved)
 - ✅ 243 PRs merged in Q1-Q2 2026
@@ -284,10 +320,10 @@
 
 ## 📅 Review Schedule
 
-- **Last Updated**: May 1, 2026
-- **Next Quarterly Review**: August 1, 2026 (Q3 2026)
-- **Version at Review**: v10.47.2
-- **Tests at Review**: ~1,780
+- **Last Updated**: September 28, 2026
+- **Next Quarterly Review**: December 1, 2026 (Q4 2026)
+- **Version at Review**: v11.14.0
+- **Tests at Review**: 3,543 collected
 
 ---
 
