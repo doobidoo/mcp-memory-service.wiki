@@ -61,7 +61,35 @@
 - ✅ Asymmetric relationship storage corrections
 - ✅ Migration tooling for legacy types
 
-### Phase 2: Storage Backend Expansion & Quality (v10.5-v10.47 - February-May 2026)
+### Phase 2: Storage Backend Expansion & Quality (v10.5-v10.74 - February-June 2026)
+
+#### v10.65-v10.74 - Reasoning Layer, Security Fixes, Move to Codeberg (May-June 2026)
+- [x] **Write Scope Enforced on `tools/call`** (#1004, v10.65.3) - Read-only OAuth clients can no longer call mutating MCP tools (GHSA-2r68-g678-7qr3)
+- [x] **Reasoning Phases** (v10.66.0) - Transitive closure and abductive inference, entity grouping, insight cards; time filters enforced at the SQL level
+- [x] **NLI Contradiction Detection** (#1027, v10.67.0) - Natural-language inference replaces embedding similarity for detecting contradictions. Contributor: @filhocf
+- [x] **Full Tool Surface over HTTP** (#1017, v10.67.0) - `/mcp` exposes the same v10 tools as stdio. Contributor: @laanwj
+- [x] **Document Routes Require Auth** (v10.67.1) - All `/api/documents/*` endpoints enforce authentication (GHSA-84hp-mqvj-3p8h, CVSS 9.8)
+- [x] **Log Injection Guard** (v10.68.0-v10.69.0) - 32 CodeQL log and path injection alerts resolved, `_sanitize_log_value()` everywhere, and a pre-PR check that catches unsanitized f-string logger calls
+- [x] **Temporal Edges, Fact Mutability, Multi-Strategy Retrieval** (#1041, #1042, #1043, v10.68.0) - Point-in-time graph queries, stable/volatile/ephemeral facts, concurrent semantic and tag strategies fused with RRF. Contributor: @filhocf
+- [x] **Ranked Search Mode** (v10.70.0) - `mode="ranked"` combines semantic similarity, time decay, access frequency and quality with configurable weights
+- [x] **Development Moves to Codeberg** (v10.71.0) - First release published from Codeberg, with Forgejo CI and release tooling; harvest-quality pipeline and the observation store land in the same release. Contributor: @filhocf
+- [x] **Belief Store and Schema Versioning** (v10.72.0) - Observation-to-belief derivation with confidence scoring, and a checksum-verified migration registry behind `memory schema`
+- [x] **Quarantine, Consolidation Engine v2, Bootstrap Profile** (v10.73.0) - Memories that contradict active beliefs are quarantined; `memory_distill`, `get_onboarding_guide`, `commit_session_legacy` and `get_bootstrap_profile` arrive; `config.py` split into domain modules
+- [x] **Declarative Tool Registry and Storage Mixins** (v10.74.0) - Tool dispatch moves to `TOOL_REGISTRY` plus `ROUTING_TABLE`, and the 5,800-line `sqlite_vec.py` is split into eight mixins
+
+#### v10.48-v10.64 - Lifecycle CLI, Plugins, Contradiction Chains (May 2026)
+- [x] **Superseded Chains** (v10.48.0) - High-confidence contradictions mark the older memory `superseded_by`, and `include_superseded` shows the full chain on every backend
+- [x] **CLI Lifecycle Commands** (v10.49.0) - `memory launch|stop|restart|info|health|logs` manage the HTTP server in the background; heavy ML imports load lazily
+- [x] **Plugin Hooks** (#856, #864, v10.50.0-v10.51.0) - Hook scaffolding and fire points in the `MemoryService` lifecycle, with an audit-log example plugin. Contributor: @filhocf
+- [x] **Versioned Updates and Graph Inference** (#865, v10.51.3) - `memory_update` can keep version history; `memory_graph` suggests transitive relationships. Contributor: @filhocf
+- [x] **Cascading Search Fallback** (#883, v10.52.0) - Sparse semantic results fall back to BM25 and tag intersection. Contributor: @filhocf
+- [x] **Entity Extraction and Insight Cards** (#868, #869, v10.55.0) - Memories are linked to extracted entities, and patterns, trends and gaps surface as insight cards. Contributor: @filhocf
+- [x] **`tag_match` and Session Chunking** (v10.54.0-v10.57.0) - AND/OR tag matching on `memory_search` and `memory_list`; long sessions are chunked automatically. Contributor: @filhocf
+- [x] **Locale Pattern Plugins for Harvest** (#935, v10.58.0) - Multilingual extraction driven by per-locale YAML pattern files. Contributor: @filhocf
+- [x] **OAuth Client Compatibility** (v10.59.x) - File-based PEM keys, `cursor` and `vscode` redirect schemes, RFC-conformant state handling
+- [x] **Temporal Contradiction Detection** (#949, v10.60.0) - Contradictions detected through an embedding-similarity band. Contributor: @filhocf
+- [x] **Milvus Feature Parity** (#966, #970, #978, v10.61.0-v10.63.0) - Native update, search, quality-boosted retrieval and recall on Milvus. Contributor: @henry201605
+- [x] **Incremental Consolidation Horizon** (#985, v10.64.0) - `time_horizon="incremental"` processes only memories created since the last run. Contributor: @filhocf
 
 #### v10.41-v10.47 - Quality, Sync, and Maintenance (April-May 2026)
 - ✅ **memory_quality(action='maintain') Orchestrator** (#802) - Unified maintenance entry point covering rescore, dedup, scrub, optimize. Contributor: @filhocf
