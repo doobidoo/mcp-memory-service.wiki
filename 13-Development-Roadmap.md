@@ -165,29 +165,31 @@
 
 ---
 
-## 🎯 Current Focus (Q2 2026 - In Progress)
+## 🎯 Current Focus (Q4 2026 - In Progress)
 
-### Recently Closed (Q1-Q2 2026)
-- [x] **Python 3.14 Support** (#376) - Closed Jan 25, 2026
-- [x] **Backup Scheduler** (#375) - Closed Jan 25, 2026
-- [x] **Python Shutdown Error** (#368) - Closed Jan 20, 2026
-- [x] **Knowledge Graph Display** (#364) - Closed Jan 19, 2026
-- [x] **uvx Compatibility** (#361) / **API/HTTP test failures** (#351) - Closed Jan 17-18, 2026
-- [x] **Hybrid BM25 + Vector Search** (#175) - Delivered via Milvus backend PR #762 (BM25 native on Milvus collections)
-- [x] **Production Database Safeguards** - Triple safety system shipped (PR #438)
-- [x] **Memory Field Access Anti-Pattern** - Documented + reviewed (PRs #466, #467, #469)
+### Recently Closed (Q3 2026)
+- [x] **`agent_id` Author Identity** (#1100) - Phases 1 and 2 shipped in v11.14.0; cross-agent conflict resolution continues in [Discussion #1285](https://github.com/doobidoo/mcp-memory-service/discussions/1285)
+- [x] **Versioned Updates Link Their History** (#1318) - `memory_update` writes `superseded_by`, `parent_id` and `version`, so the old version leaves default search
+- [x] **Consolidation Calls Only Existing Storage Methods** (#1319) - Three broken calls repaired, with an AST guard across all backends
+- [x] **Off-Lock Rollbacks** (#1328) - Error handlers roll back through the connection lock instead of wiping a concurrent writer's transaction
+- [x] **`limit` on `/api/search/by-tag`** (#1324)
+- [x] **Advisory Hardening No Longer Blocked by the Quality Gate** (#1311)
+- [x] **Computed Quality Separated from User Rating** (#1349) - Merged on main, ships with the next release. Design discussion: [#1312](https://github.com/doobidoo/mcp-memory-service/discussions/1312)
+- [x] **Harvest Coverage Instrument** (#1350) - Counts seen, extracted and dropped blocks per kind; the Phase 0 baseline for [Discussion #1287](https://github.com/doobidoo/mcp-memory-service/discussions/1287)
 
-### Active Technical Debt
-- [ ] **Performance Testing** (#318) - Re-enable pytest-benchmark suite
-- [ ] **Test Coverage** (#317) - Currently 3,543 tests collected; coverage % to be re-measured
-- [ ] **CLI Timeout** (#319) - 10s timeout in CI for `uv run memory --help`
-- [ ] **Benchmark `--limit` Flag** - Cap benchmark scope for dev iteration (memory note)
-- [ ] **glama.ai Link-Check Ignore** - Add to markdown-link-check pattern (follow-up to PR #741)
+### Open Bugs
+- [ ] **Memories Written Without an Embedding** (#1225, high priority) - They drop out of semantic search while counts still look right
+- [ ] **Deleting a Supersession Winner Hides Its Losers** (#1352) - No way to restore them today
+- [ ] **Decay Configuration Has No Effect** (#1354, #1355) - `MCP_DECAY_ENABLED` is ignored, and the `retention_periods` keys do not match real `memory_type` values
+- [ ] **Yearless Dates and Quarters Select Future Windows** (#1347) - Assigned: @breken-ai
+- [ ] **HTTP API and Dashboard Ignore Store Partitions** (#1106)
 
-### Active Discussions
-- [ ] **Graph Visualization: Knwler Ring Layout** ([Discussion #652](https://github.com/doobidoo/mcp-memory-service/discussions/652)) - Concentric ring layout + re-center for graph dashboard
-- [ ] **PR #743 Lazy-Init Takeover** - Scheduled follow-up routine fires 2026-05-08
-- [ ] **Spark Catalog Listing** ([Issue #651](https://github.com/doobidoo/mcp-memory-service/issues/651)) - Entire VC catalog claim verification
+### Active RFCs and Discussions
+- [ ] **Delta Event-Log Sync** (#1345) - Multi-writer memory mesh with per-agent authorship. The multi-writer counterpart to the v12.0 sync hub below. Author: @filhocf
+- [ ] **Harvest Design Extraction** (#1346) - Capturing the long-form reasoning and tool results the pipeline drops today. Author: @filhocf
+- [ ] **Beacon-Style Memory Loop** ([Discussion #1287](https://github.com/doobidoo/mcp-memory-service/discussions/1287)) - External evaluator hook, review gate, Agent Skill
+- [ ] **Background Enrichment Trilogy** ([Discussion #1286](https://github.com/doobidoo/mcp-memory-service/discussions/1286)) - Fact extraction, gap detection, feedback loop
+- [ ] **Cross-Agent Conflict Resolution** ([Discussion #1285](https://github.com/doobidoo/mcp-memory-service/discussions/1285)) - Builds on the `agent_id` work from #1100
 
 ### Code Quality Goals
 - Target: <3% code duplication
@@ -196,49 +198,47 @@
 
 ---
 
-## 🚀 Q3 2026 Roadmap
+## 🚀 Q4 2026 Roadmap
 
-### Priority 1: Maintainer Operations & Sustainability
-1. **CODEOWNERS Validation Routine** - Quarterly automated review of contributor activity (next run: 2026-07-01) — see [Contributor Promotion](23-Contributor-Promotion)
-2. **Daily Triage Digest** - Active since 2026-05-01, posted to [#805](https://github.com/doobidoo/mcp-memory-service/issues/805) — monitor effectiveness, tune format
-3. **Auto-Review on PR Open** - Wire `gemini-pr-automator` as a GitHub Action triggered by `pull_request: opened` for first-pass review
+### Milestone: v12.0 - Self-Hosted Sync Hub (#1304)
 
-### Priority 2: Search & Quality Evolution
-1. **Quality System Evolution**
-   - Agentic RAG implementation (#261)
-   - Quality analytics dashboard
-   - AI-driven memory recommendations
-2. **Search Refinement**
-   - Improved exact match scoring
-   - Query performance optimization across backends
-   - Backend-aware fusion (RRF tuning per backend)
+The `hybrid` backend keeps a 5 ms local SQLite-vec cache and syncs to a secondary in the background, but that secondary can only be Cloudflare. Anyone who wants to drop Cloudflare today chooses between local-only (no sync) and a thin client (no local cache, no offline). v12.0 makes a self-hosted mcp-memory-service instance a valid sync hub for several clients. Owner: @filhocf, who runs this topology in production with a hand-rolled side-car.
 
-### Priority 3: Developer Experience
-1. **Testing & Tooling**
-   - Re-enable performance benchmarks (#318)
-   - Coverage measurement + improvement (#317)
-   - CLI startup timeout (#319)
-   - Benchmark `--limit` flag for dev iteration
-2. **Configuration Management**
-   - Pydantic config validation (#292)
-   - Enhanced error messages
-   - Configuration diagnostics tooling
+1. **Bulk hash-list endpoint on the hub** - `list_content_hashes()` lands first and on its own. Drift detection depends on it, and it is useful to hand-rolled sync setups before anything else exists
+2. **`MCP_HYBRID_SECONDARY_BACKEND=cloudflare|http`** - Plus `MCP_HYBRID_SECONDARY_URL` and an API key. The default stays `cloudflare`, so existing setups do not change
+3. **`storage/remote_http.py`** - A `MemoryStorage` implementation that talks to another instance's REST API
+4. **Backend-neutral sync service** - `BackgroundSyncService` is typed against `MemoryStorage`, and the Cloudflare-only steps (Vectorize capacity, metadata normalization, the 10 KB metadata limit) run behind a capability check instead of unconditionally
+5. **Embedding-model check at startup** - A client refuses to start when its embedding model differs from the hub's, and names both values. A mismatch would otherwise degrade recall silently across every node
 
-### Priority 4: Team Collaboration & Security
-1. **Team Features**
-   - OAuth dashboard status display (#259)
-   - Multi-tenant RBAC refinements
-   - Team memory sharing workflows
-2. **Security & Trust**
-   - WFGY Semantic Firewall (#91)
-   - Enhanced memory reliability
-   - Content validation layers
+Out of scope: a hub is terminal. Two-hop sync (hub onward to Cloudflare) waits until someone needs it. Related: #1113 (hybrid refuses external embedding APIs) and #1345 (delta event-log sync; whichever of the two lands second adapts to the other).
 
-### Priority 5: Visualization & UX
-1. **Graph Dashboard**
-   - Knwler concentric ring layout ([#652](https://github.com/doobidoo/mcp-memory-service/discussions/652))
-   - Re-center on selected node
-   - Improved relationship type rendering
+### Priority 1: Storage Correctness
+1. Close #1225 at the write path and surface the missing-embedding count in the health report
+2. Supersession and decay fixes (#1352, #1354, #1355)
+3. Cloudflare recall ceiling from 50 to 100 neighbours (#1300, PR #1356 open)
+
+### Priority 2: Security and Logging
+1. Replace the SSE `api_key` query parameter with a short-lived ticket or cookie (#1117)
+2. Finish the log-injection sweep: the remaining unsanitized f-string logger calls (#1146)
+3. PyPI Trusted Publishing to replace the classic upload token
+
+### Priority 3: Backends and Stores
+1. Store partitions in the HTTP API and dashboard (#1106)
+2. Milvus storage and graph parity, plus a CI job that actually tests Milvus (#1201, #1112)
+3. External embedding APIs on `hybrid` and `cloudflare` (#1113)
+
+### Priority 4: Harvest and Memory Intelligence
+1. Harvest design extraction (#1346), measured against the coverage instrument from #1350
+2. Background enrichment and the beacon loop, once the discussions settle on a shape
+3. LLM summarization of memories (#1103), LLM fallback for low-confidence auto-capture (#1098)
+
+### Priority 5: Operations and Developer Experience
+1. Optional ML coverage lane in CI (#1093)
+2. Prometheus metrics endpoint (#1097), per-agent rate limiting (#1096), layered embedding cache (#1099)
+3. Beginner-friendly issues for first-time contributors (#1181)
+
+### Priority 6: Visualization
+1. Concentric ring layout with animated re-center for the graph dashboard (#1114, from [Discussion #652](https://github.com/doobidoo/mcp-memory-service/discussions/652))
 
 ---
 
