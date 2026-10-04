@@ -6,7 +6,7 @@
 
 ## Project Status
 
-**Current Version**: v11.14.0 (Production-ready, released 2026-09-25)
+**Current Version**: v11.15.0 (Production-ready, released 2026-10-03)
 **Architecture**: Dual-Service (MCP + HTTP Dashboard with OAuth 2.1)
 **Test Suite**: 3,543 tests collected
 **Platform Reach**: 14+ AI tools (Claude Desktop, Claude Code, Cursor, Gemini, ChatGPT, OpenCode, LangGraph, CrewAI, Aider, Continue, Zed, Cody, Windsurf, Raycast, etc.)
@@ -18,7 +18,20 @@
 
 ## ✅ Completed Milestones
 
-### Phase 3: Lean Install, Knowledge Graph & Security Hardening (v11.0-v11.14 - June-September 2026)
+### Phase 3: Lean Install, Knowledge Graph & Security Hardening (v11.0-v11.15 - June-October 2026)
+
+#### v11.15 - Store Scoping, Retention Correctness, Harvest Coverage (October 2026)
+- [x] **`mcp-memory-server` Refuses Non-Loopback Binds** (#1443, v11.15.0) - The MCP-only entry point no longer serves the unauthenticated tool surface on a network address (GHSA-26rx-6fvr-qjqg). Reporter: NotAFlightRisk
+- [x] **HTTP API Scoped by Store** (#1395, #1337, v11.15.0) - Memory, search, CRUD and analytics endpoints can be scoped by store (#1106); `POST /api/search/by-tag` accepts `limit` (#1324). Contributors: @Harbor404, @mrhard9090
+- [x] **Milvus Implements the Full Storage and Graph Contract** (#1399, v11.15.0) - No more empty analytics or no-op graph operations on Milvus (#1201). Contributors: @ghulands, @Harbor404
+- [x] **Cloudflare Recall Ceiling 50 → 100** (#1356, v11.15.0) - Cloudflare neighbour recall raised from 50 to 100 (#1300). Contributor: @rubenmarcus
+- [x] **Retention and Decay Correctness** (#1302, #1349, #1391, #1368, v11.15.0) - Decay uses UTC as its default reference, a human rating no longer overwrites the machine quality score, `MCP_DECAY_ENABLED=false` takes effect, and type-based retention matches the real ontology. Contributors: @linhongyu510, @filhocf, @timkjr, @rubenmarcus
+- [x] **Hybrid BM25 Matches Keywords** (#1327, v11.15.0) - The BM25 query is an OR of its words instead of one phrase, so hybrid search actually weighs keywords. Contributor: @timkjr
+- [x] **Exact Search and Tag Matching Fixes** (#1316, #1332, v11.15.0) - Exact-mode search treats `%` and `_` literally, and tags containing spaces match exactly on sqlite-vec. Contributor: @breken-ai
+- [x] **Versioned Updates Keep Metadata and Write `superseded_by`** (#1348, #1412, v11.15.0) - Old versions leave search via the real column (#1318) and new versions inherit custom metadata (#1408). Contributors: @filhocf, @rubenmarcus
+- [x] **Contradictions Supersede, `MCP_CONSOLIDATION_AUTO_SUPERSEDE`** (#1317, #1320, v11.15.0) - Contradiction detection supersedes again, and the new flag keeps `contradicts` edges without hiding memories. Contributor: @timkjr
+- [x] **Harvest Coverage and Kiro CLI v3** (#1366, #1378, #1379, #1423, v11.15.0) - Kiro CLI v3 sessions parse from SQLite, payload-wrapped and workspace-layout sessions are discovered, and a coverage report shows in results and logs. Contributor: @filhocf
+- [x] **Log-Injection Sweep Continues** (#1306, #1314, #1341, #1360, #1369, #1374, #1394, #1397, #1398, #1406, #1415, #1416, #1426, #1429, #1430, #1431, #1433, #1434, #1436, #1437, #1439, #1440, #1441, #1442, v11.15.0) - 24 more modules and handlers cleared of unsanitised logger calls (#1146). Contributors: @massimiliano1991, @mrhard9090, @zsxh1990, @filhocf
 
 #### v11.11-v11.14 - Back on GitHub, Retrieval Correctness, Agent Identity (September 2026)
 - [x] **Three Critical Advisories Closed** (v11.11.0) - Local-only tools are filtered on every transport (GHSA-7crr-2r7w-cpfm), the SSE transport requires auth (GHSA-2hh8-qjxc-43x3), and open Dynamic Client Registration no longer hands out read-write tokens (GHSA-6mvm-q4j3-27qg). Reporter: alivirgo
