@@ -6,26 +6,34 @@ This guide covers the bidirectional synchronization capabilities between Cloudfl
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────┐
-│         MCP Memory Service              │
-│                                         │
-│  ┌─────────────┐    ┌─────────────┐   │
-│  │ SQLite-vec  │←→│ Sync Engine  │   │
-│  │  (Local)    │    │             │   │
-│  └─────────────┘    └─────────────┘   │
-│         ↑                  ↓           │
-│         │                  │           │
-│     Fast Access      Bidirectional     │
-│    (5ms reads)          Sync           │
-│         │                  │           │
-│         ↓                  ↓           │
-│  ┌─────────────────────────────────┐   │
-│  │      Cloudflare Backend         │   │
-│  │  (D1 + Vectorize + R2)         │   │
-│  │     Global Distribution        │   │
-│  └─────────────────────────────────┘   │
-└─────────────────────────────────────────┘
+```mermaid
+graph TD
+    subgraph MCP_Memory_Service [MCP Memory Service]
+        direction TB
+        
+        subgraph Local [Local Storage]
+            SQLite[SQLite-vec]
+        end
+        
+        subgraph Logic [Core]
+            Sync[Sync Engine]
+        end
+        
+        subgraph Cloud [Cloudflare Backend]
+            CF[D1 + Vectorize + R2<br/>Global Distribution]
+        end
+
+        %% Connections
+        SQLite <--> Sync
+        Sync -->|Bidirectional Sync| CF
+        CF -->|Fast Access / 5ms reads| SQLite
+    end
+
+    %% Styling
+    style MCP_Memory_Service fill:none,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5
+    style SQLite fill:#e1f5fe,stroke:#01579b
+    style Sync fill:#fff,stroke:#333
+    style CF fill:#fff4dd,stroke:#d4a017
 ```
 
 ## Use Cases
