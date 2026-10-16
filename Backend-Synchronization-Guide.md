@@ -371,14 +371,99 @@ jobs:
 Planned improvements for sync functionality:
 
 1. **Selective Sync**: Sync by tags or time ranges
-2. **Incremental Sync**: Only sync changes since last run
+2. **Incremental Sync**: Only sync changes since last run *(available today via delta-sync / self-hosted hub)*
 3. **Conflict Resolution UI**: Interactive merge tool
 4. **Multi-Backend Support**: Sync with ChromaDB, PostgreSQL
 5. **Compression**: Reduce bandwidth for large syncs
 6. **Encryption**: End-to-end encryption for sensitive memories
 
+## Delta-Sync (Self-Hosted Sync Hub)
+
+For a self-hosted, event-log based alternative to the Cloudflare hybrid sync, MCP Memory
+Service supports **delta-sync** with a *passive hub* (ADR-0027 / ADR-0028). Spokes (clients)
+run periodic pull+push cycles against the hub; the hub never initiates connections. Transport
+is plain HTTPS, so a private network such as Tailscale works well. This mechanism is newer than
+the Cloudflare backup/restore scripts above and is opt-in.
+
+### Architecture
+
+- **Hub** (e.g. a small VM): one HTTP(S) node with `MCP_SYNC_EVENTLOG=on`. Configured with
+  **no** `MCP_SYNC_PEERS`, so it schedules no outbound sync — a passive pivot.
+- **Spoke** (client): `MCP_SYNC_EVENTLOG=on` plus peer config. Each tick it pulls the hub's
+  event log (the delta) and pushes its own queued events.
+
+### Configuration
+
+Hub (`.env`):
+
+```bash
+MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
+MCP_HTTPS_ENABLED=true
+MCP_HTTP_HOST=0.0.0.0
+MCP_HTTP_PORT=8020
+MCP_SSL_CERT_FILE=/path/to/certs/cert.pem
+MCP_SSL_KEY_FILE=/path/to/certs/key.pem
+MCP_SYNC_EVENTLOG=on
+```
+
+Spoke (`.env`):
+
+```bash
+MCP_SYNC_EVENTLOG=on
+MCP_SYNC_SCHEDULE=15m              # pull+push every 15 minutes (also 6h, 90s …); unset/disabled = off
+MCP_SYNC_PEERS=hub
+MCP_SYNC_PEER_URL=https://hub.example.com:8020
+MCP_SYNC_PEER_API_KEY="<the HUB's MCP_API_KEY>"
+# MCP_SYNC_BASIC_USER=… ; MCP_SYNC_BASIC_PASS=…          # alternative auth
+# MCP_SYNC_PUSH_ALLOWED_AGENTS=laptop,desktop            # hub: restrict which agents may push
+```
+
+> **`MCP_SYNC_PEER_API_KEY` is not `MCP_API_KEY`.** On a spoke, `MCP_API_KEY` also enables
+> auth enforcement for the spoke's *own* `/mcp` endpoint — setting it to the hub's value would
+> break every local MCP client. Keep the hub credential in the dedicated variable.
+
+### Hub service
+
+Run the modern, package-managed entrypoint under systemd (`EnvironmentFile=.env` supplies the
+variables):
+
+```ini
+[Service]
+WorkingDirectory=/opt/mcp-memory-service
+EnvironmentFile=/opt/mcp-memory-service/.env
+ExecStart=/opt/mcp-memory-service/.venv/bin/memory launch --foreground
+```
+
+### Verification
+
+```bash
+# Hub reachable + healthy (from the spoke or the hub itself)
+curl -sk -H "X-API-Key: $KEY" https://hub.example.com:8020/api/health/detailed
+
+# Spoke sync cycle — look for "Delta-sync <peer>: pulled N applied, pushed M"
+journalctl -u mcp-memory-http.service | grep -i "delta-sync"
+```
+
+A cycle logs a line such as `Delta-sync hub: pulled 16 applied, pushed 5`.
+
+### Notes & known limitations
+
+- `memory launch` reads `MCP_HTTP_HOST`/`MCP_HTTP_PORT` from the process environment only
+  (defaults `127.0.0.1:8000`); under systemd the `EnvironmentFile` supplies them. It honours
+  `MCP_SSL_CERT_FILE`/`MCP_SSL_KEY_FILE` and only generates a development certificate when
+  neither is set.
+- systemd precedence: an `EnvironmentFile` overrides a drop-in `Environment=` directive.
+- The wheel ships only `src/mcp_memory_service`; `scripts/` is intentionally not packaged.
+  `scripts/server/run_http_server.py` is the legacy entrypoint — `memory launch` is the
+  package-managed equivalent.
+- **Observability gap:** unlike the hybrid/Cloudflare sync, delta-sync currently has no Web GUI
+  status panel, no `MCP_SYNC_*` entry in Settings, and does not feed the dashboard's live
+  refresh. Tracked upstream (see Related Documentation).
+
 ## Related Documentation
 
+- [Self-Hosted Sync Hub (full guide in the repository)](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/self-hosted-sync-hub.md)
+- Delta-sync GUI gaps (tracked): [status display #1555](https://github.com/doobidoo/mcp-memory-service/issues/1555) · [settings #1556](https://github.com/doobidoo/mcp-memory-service/issues/1556) · [auto-refresh #1557](https://github.com/doobidoo/mcp-memory-service/issues/1557)
 - [Cloudflare Backend Setup](Cloudflare-Backup-Sync-Setup.md)
 - [Scripts README](https://github.com/doobidoo/mcp-memory-service/blob/main/scripts/README.md)
 - [Configuration Guide](04-Advanced-Configuration.md)
