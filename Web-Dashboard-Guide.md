@@ -1,5 +1,16 @@
 # Web Dashboard Guide
 
+## Current dashboard changes (v12.5-v12.6)
+
+Updated 2026-11-05:
+
+- The default theme follows the system color scheme; an explicit light or dark choice takes precedence.
+- The interface has ten language catalogs, including Russian, Hindi, Indonesian and Brazilian Portuguese. Search counts, dialogs, analytics, credentials and graph controls now follow the selected language.
+- Delta-sync status shows peers, cursors, cycle results and errors. SSE updates refresh the dashboard, with a 30-second fallback.
+- Memory Growth is a line chart of the running total over the selected period.
+
+The screenshots and version-labelled walkthrough below describe earlier releases. See the [release notes](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.6.0) for current behavior.
+
 **Version:** 9.3.0
 **Status:** Production-ready since v7.2.2
 **URL:** http://127.0.0.1:8000/ (HTTP) or https://localhost:8000/ (HTTPS)

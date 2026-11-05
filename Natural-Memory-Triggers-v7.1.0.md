@@ -21,4 +21,4 @@
 > - Reduce duplicate content across wiki
 > - Better navigation and discoverability
 >
-> For the original version of this page, see [archive/Natural-Memory-Triggers-v7.1.0.md](./archive/Natural-Memory-Triggers-v7.1.0.md)
+> For current installation, use the [maintained hooks guide](https://github.com/doobidoo/mcp-memory-service/blob/main/claude-hooks/README.md).

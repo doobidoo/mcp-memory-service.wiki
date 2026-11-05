@@ -132,7 +132,7 @@ Claude Code automatically handles the complete OAuth flow:
 
 1. **Discovery**: Requests `/.well-known/oauth-authorization-server/mcp`
 2. **Registration**: Automatically registers as OAuth client
-3. **Authorization**: Completes authorization (auto-approved in current version)
+3. **Authorization**: Completes the configured authorization flow; registration does not grant write access by itself
 4. **Token Exchange**: Exchanges authorization code for access token
 5. **API Access**: Uses Bearer token for all MCP-over-HTTP requests
 
@@ -423,3 +423,17 @@ memories = requests.get("http://localhost:8000/api/memories", headers=headers)
 ---
 
 **[MCP Memory Service](https://github.com/doobidoo/mcp-memory-service)** • [🏠 Home](./Home) • [📚 Docs](./01-Installation-Guide) • [🔧 Troubleshooting](./07-TROUBLESHOOTING) • [💬 Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [⭐ Star](https://github.com/doobidoo/mcp-memory-service)
+
+
+## Client administration (v12.6.0)
+
+For the SQLite OAuth store:
+
+```bash
+memory oauth list-clients
+memory oauth delete-client CLIENT_ID
+```
+
+`list-clients` omits secrets. `delete-client` asks for confirmation and removes the client's authorization codes and stored tokens in one transaction. Already-issued JWT access tokens remain valid until expiry. Open Dynamic Client Registration allows an application to register again; deleting a client does not ban the application. Set `MCP_DCR_REGISTRATION_KEY` to close registration.
+
+See [OAuth storage and client management](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/oauth-storage-backends.md) for `--db-path`, `MCP_OAUTH_SQLITE_PATH`, in-memory store limitations and token lifetime details.

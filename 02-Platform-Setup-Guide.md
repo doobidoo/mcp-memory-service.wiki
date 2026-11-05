@@ -1,5 +1,7 @@
 # Platform-Specific Setup Guide
 
+Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Platform installation](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/setup-guide.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+
 Detailed platform-specific instructions for optimal MCP Memory Service configuration on Windows, macOS, and Linux.
 
 ## 🍎 macOS Setup
@@ -173,7 +175,7 @@ Stop-Service MCPMemoryService
 sudo apt update
 
 # Install Python and dependencies
-sudo apt install python3.10 python3.10-venv python3.10-dev python3-pip git build-essential
+sudo apt install python3.11 python3.11-venv python3.11-dev python3-pip git build-essential
 
 # Install additional dependencies for AI/ML
 sudo apt install libblas3 liblapack3 liblapack-dev libblas-dev gfortran

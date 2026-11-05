@@ -1,5 +1,7 @@
 # Frequently Asked Questions
 
+Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Current setup requirements](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/setup-guide.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+
 Common questions and answers about MCP Memory Service usage, configuration, and troubleshooting.
 
 ## Table of Contents
@@ -32,7 +34,7 @@ Yes. Data is stored locally by default (SQLite-vec backend), or in your chosen i
 ## Installation & Setup
 
 ### What are the system requirements?
-- **Python**: 3.10+ (with sentence-transformers support)
+- **Python**: 3.11+ (with sentence-transformers support)
 - **Memory**: 2GB+ recommended for embedding models
 - **Disk Space**: Varies by usage (~1GB for 100K memories)
 - **OS**: Windows, macOS, Linux supported
@@ -143,7 +145,7 @@ Yes! Configure in `claude-hooks/config.json`:
    netstat -tlnp | grep 8443
    ```
 2. **Missing dependencies**: Reinstall with `python install.py`
-3. **Python version**: Requires Python 3.10+
+3. **Python version**: Requires Python 3.11+
    ```bash
    python --version
    ```

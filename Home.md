@@ -4,26 +4,28 @@
 
 MCP Memory Service is a production-ready memory layer accessible via MCP protocol, REST API, and HTTP transport. Store, retrieve, and consolidate memories with local vector search — no cloud lock-in required.
 
-**v11.10.0** · ~3,000 tests · [Codeberg](https://codeberg.org/doobidoo/mcp-memory-service) · [PyPI](https://pypi.org/project/mcp-memory-service/) · [Apache-2.0 License](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/LICENSE)
+**v12.6.0** (2026-11-05) · Python 3.11+ · [GitHub](https://github.com/doobidoo/mcp-memory-service) · [PyPI](https://pypi.org/project/mcp-memory-service/) · [Apache-2.0 License](https://github.com/doobidoo/mcp-memory-service/blob/main/LICENSE)
 
-> 📰 **In the media:** [Agents Overdrawn at the Memory Bank](https://www.linkedin.com/pulse/humans-loop-deep-dive-agents-overdrawn-rbrcc/) — Heavybit's *Humans in the Loop* interviews maintainer Heinrich Krupp on agent amnesia and why persistent memory is the missing infrastructure layer.
+> **In the media:** [Agents Overdrawn at the Memory Bank](https://www.linkedin.com/pulse/humans-loop-deep-dive-agents-overdrawn-rbrcc/) — Heavybit's *Humans in the Loop* interviews maintainer Heinrich Krupp on agent amnesia and why persistent memory is the missing infrastructure layer.
 >
-> 💬 *"Your project has inspired me in many ways. In my view, it's the best implementation of MCP memory I've found so far."* — **Michał Zubkowicz**
+> *"Your project has inspired me in many ways. In my view, it's the best implementation of MCP memory I've found so far."* — **Michał Zubkowicz**
 
 ---
 
 ## Quick Start
 
 ```bash
-# Install
+# Python 3.11 or newer
 pip install mcp-memory-service
 
 # Start HTTP server (dashboard + REST API)
-memory launch
+MCP_ALLOW_ANONYMOUS_ACCESS=true memory server --http
 
 # Or start MCP server (for Claude Desktop / IDE integrations)
 memory server
 ```
+
+The anonymous HTTP example is for local use. For shared deployments, configure [authentication](./OAuth-2.1-Setup-Guide) and HTTPS.
 
 Dashboard: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
@@ -36,7 +38,7 @@ Dashboard: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 | Capability | Details |
 |-----------|---------|
 | **Semantic search** | Local ONNX embeddings (all-MiniLM-L6-v2), no API key needed |
-| **MCP + REST** | 28 unified MCP tools · full REST API · SSE real-time updates |
+| **MCP + REST** | Unified MCP tools · full REST API · SSE real-time updates |
 | **Multiple backends** | SQLite-vec (local) · Hybrid (local + Cloudflare sync) · Milvus · Cloudflare |
 | **Memory lifecycle** | Store → consolidate → quality-score → forget (dream-inspired) |
 | **Graph relations** | Associate memories, infer relationship types, query subgraphs |
@@ -49,14 +51,18 @@ Dashboard: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 ## Connect to Your Client
 
 ### Claude Desktop
-Add to `~/.claude/config.json`:
+Edit the Claude Desktop configuration file:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
 ```json
 {
   "mcpServers": {
     "memory": {
-      "command": "python",
-      "args": ["-m", "mcp_memory_service.server"],
-      "env": { "MCP_MEMORY_STORAGE_BACKEND": "hybrid" }
+      "command": "memory",
+      "args": ["server"]
     }
   }
 }
@@ -64,22 +70,27 @@ Add to `~/.claude/config.json`:
 
 ### Claude Code / OpenCode
 ```bash
-# HTTP transport (recommended for team use)
-memory launch
+# Local HTTP service for OpenCode or REST clients
+MCP_ALLOW_ANONYMOUS_ACCESS=true memory server --http
 
-# OpenCode: /memory slash command available natively in v10.65.0+
+# Claude Code over stdio
+claude mcp add memory -- memory server
+
+# OpenCode requires the repository plugin; see the Integration Guide below.
 ```
 → [Integration Guide](./03-Integration-Guide) · [Claude.ai Remote MCP](./Claude-AI-Remote-MCP-Integration)
 
 ### REST API
 ```bash
 # Store
-curl -X POST http://127.0.0.1:8000/api/memory/store \
+curl -X POST http://127.0.0.1:8000/api/memories \
   -H "Content-Type: application/json" \
   -d '{"content": "JWT tokens expire after 24h", "tags": ["auth"]}'
 
 # Search
-curl "http://127.0.0.1:8000/api/memory/retrieve?query=authentication+tokens"
+curl -X POST http://127.0.0.1:8000/api/search \
+  -H "Content-Type: application/json" \
+  -d '{"query": "authentication tokens", "limit": 5}'
 ```
 
 ---
@@ -89,14 +100,14 @@ curl "http://127.0.0.1:8000/api/memory/retrieve?query=authentication+tokens"
 | Backend | Best For | Read Speed |
 |---------|----------|------------|
 | **SQLite-vec** | Local / single-user | ~5ms |
-| **Hybrid** ⭐ | Production (local reads + Cloudflare sync) | ~5ms |
+| **Hybrid** | Production (local reads + Cloudflare sync) | ~5ms |
 | **Cloudflare** | Cloud-only / edge deployment | network |
 | **Milvus** | Large-scale / distributed | ~5ms |
 
 ```bash
-# Set backend
+# After configuring the Cloudflare credentials described in Hybrid Setup
 export MCP_MEMORY_STORAGE_BACKEND=hybrid
-memory launch
+MCP_ALLOW_ANONYMOUS_ACCESS=true memory server --http
 ```
 → [Advanced Configuration](./04-Advanced-Configuration) · [Hybrid Setup](./Hybrid_Setup_Configuration)
 
@@ -136,7 +147,7 @@ memory launch
 | [Performance Optimization](./05-Performance-Optimization) | Query tuning, caching, scaling |
 | [Development Roadmap](./13-Development-Roadmap) | Upcoming features and milestones |
 | [Architecture Diagram](./22-Architecture-Diagram) | Interactive Archify diagram of the runtime architecture, as embedded in a local Hermes agent |
-| [Deployment Landscape](./21-Deployment-Landscape) | Codeberg, the Hetzner runner and Gitea mirror, GitHub, PyPI, Docker Hub, Cloudflare Pages |
+| [Deployment Landscape](./21-Deployment-Landscape) | GitHub Actions, GitLab mirror, PyPI, Docker Hub and Cloudflare Pages |
 
 ### All Wiki Pages
 
@@ -161,7 +172,7 @@ memory launch
 - [Contributor Promotion](./23-Contributor-Promotion)
 - [Issue Templates](./Issue-Templates)
 - [Pull Request Templates](./Pull-Request-Templates)
-- [CONTRIBUTING ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CONTRIBUTING.md)
+- [CONTRIBUTING ↗](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md)
 
 ---
 
@@ -170,14 +181,14 @@ memory launch
 ```
 ┌─────────────────────────┐    ┌──────────────────────────┐    ┌─────────────────┐
 │       AI Clients        │    │   MCP Memory Service     │    │ Storage Backend │
-│                         │    │         v11.10.0         │    │                 │
-│ • Claude Desktop        │◄──►│ • 28 MCP tools           │◄──►│ • Hybrid ⭐     │
+│                         │    │         v12.6.0          │    │                 │
+│ • Claude Desktop        │◄──►│ • MCP tools              │◄──►│ • Hybrid        │
 │ • Claude Code           │    │ • REST API (port 8000)   │    │   (5ms + sync)  │
 │ • OpenCode              │    │ • OAuth 2.1              │    │ • SQLite-vec    │
 │ • LangGraph / CrewAI    │    │ • Plugin hooks           │    │ • Cloudflare    │
 │ • VS Code / Cursor      │    │ • Memory consolidation   │    │ • Milvus        │
 │ • 14+ AI apps           │    │ • Quality scoring (ONNX) │    │                 │
-│ • Web Dashboard         │    │ • Graph relations        │    │ WAL mode ✅     │
+│ • Web Dashboard         │    │ • Graph relations        │    │ WAL mode        │
 └─────────────────────────┘    └──────────────────────────┘    └─────────────────┘
 ```
 
@@ -185,30 +196,26 @@ memory launch
 
 ## What's New
 
-### v10.65.1 (2026-05-24)
-- Fix placeholder guard in `_prompt_learning_session` (issue #998)
-- Audit-log plugin privacy-safe by default (`MCP_PLUGIN_AUDIT_LOG_PRIVACY_MODE=safe`)
+### v12.6.0 (2026-11-05)
 
-### v10.65.0
-- **OpenCode plugin**: `/memory` slash command — `/memory search <query>`, `/memory health`
-- TUI sidebar widget with live status bridge
-- Session-summary upsert dedup fix
+- Rebuild existing entity graphs with `memory_quality(action="rebuild_entities")`; preview is the default.
+- Manage registered OAuth clients with `memory oauth list-clients` and `memory oauth delete-client`.
+- Dashboard follows the system theme and adds Russian; translations cover more dashboard controls.
+- HTTP `/mcp` preserves tool annotations, answers `ping`, and exposes all graph actions.
+- Local unauthenticated HTTP/SSE transports validate Host and Origin to block cross-origin and DNS-rebinding attacks.
 
-### v10.64.x
-- API consolidation stability: 34 tools → 12 with full backward compatibility
-- Hook system and plugin lifecycle improvements
+### v12.5.0 (2026-11-03)
 
-### v10.47.x
-- Consolidation schedule defaults changed to `disabled` — must now set `MCP_SCHEDULE_*` explicitly
-- Docker slim/quality-cpu dependency fixes
+- Python 3.11+ is required; upgrade Python before updating from a 3.10 installation.
+- Dashboard delta-sync status, entity-tag include/exclude filters and opt-in belief deduplication.
 
-**Full history:** [CHANGELOG ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CHANGELOG.md)
+**Full history:** [CHANGELOG ↗](https://github.com/doobidoo/mcp-memory-service/blob/main/CHANGELOG.md)
 
 ---
 
 ## Getting Help
 
-- **Bug?** → [Codeberg Issues](https://codeberg.org/doobidoo/mcp-memory-service/issues)
-- **Question?** → [Codeberg Issues](https://codeberg.org/doobidoo/mcp-memory-service/issues) (Codeberg has no separate Discussions feature)
+- **Bug?** → [GitHub Issues](https://github.com/doobidoo/mcp-memory-service/issues)
+- **Question?** → [GitHub Discussions](https://github.com/doobidoo/mcp-memory-service/discussions)
 - **Not working?** → [Troubleshooting](./07-TROUBLESHOOTING)
-- **Contribute** → [CONTRIBUTING ↗](https://codeberg.org/doobidoo/mcp-memory-service/src/branch/main/CONTRIBUTING.md) · [Contributor Promotion](./23-Contributor-Promotion)
+- **Contribute** → [CONTRIBUTING ↗](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md) · [Contributor Promotion](./23-Contributor-Promotion)

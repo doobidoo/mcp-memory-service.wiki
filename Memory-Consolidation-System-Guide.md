@@ -315,4 +315,4 @@ CONSOLIDATION_SCHEDULE = {
 
 ---
 
-**Related**: [Code Execution API](../api/code-execution-interface.md) | [Memory Maintenance](../maintenance/memory-maintenance.md) | [HTTP Server Management](../http-server-management.md)
+**Related**: [Code Execution API](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/api/code-execution-interface.md) | [Memory Maintenance](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/maintenance/memory-maintenance.md) | [HTTP Server Management](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/http-server-management.md)

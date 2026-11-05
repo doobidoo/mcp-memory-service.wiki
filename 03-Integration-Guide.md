@@ -1,5 +1,16 @@
 # Integration Guide
 
+Reviewed against v12.6.0 on 2026-11-05. Start with these maintained integration paths:
+
+- **Claude Desktop:** install with `pip install mcp-memory-service`, then configure `"command": "memory", "args": ["server"]` at the platform path below.
+- **Claude Code:** `claude mcp add memory -- memory server` for local stdio. For HTTP, configure authentication and connect to `/mcp`.
+- **OpenCode:** install the repository's local JavaScript plugin; the `/memory` command requires a separate configuration entry. Follow the [OpenCode guide](https://github.com/doobidoo/mcp-memory-service/blob/main/opencode/README.md).
+- **Codex:** run `python3 codex/install_hooks.py` from a repository checkout after configuring the HTTP service. See [Codex hooks](https://github.com/doobidoo/mcp-memory-service/blob/main/codex/README.md).
+- **LangGraph, CrewAI, AutoGen:** use the [REST integration examples](https://github.com/doobidoo/mcp-memory-service/tree/main/docs/agents).
+- **claude.ai and ChatGPT:** follow [Remote MCP Setup](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/remote-mcp-setup.md) for HTTPS and OAuth.
+
+The version-labelled examples below include older integrations. Slash commands and hooks require installation; they are not built into the base Python package. Use the linked client guides for current installation details.
+
 Complete guide for integrating MCP Memory Service with Claude Desktop, Claude Code, VS Code, and other AI development tools.
 
 ## 🧠 Claude Desktop Integration
@@ -106,7 +117,7 @@ For connecting Claude Desktop to a remote MCP Memory Service instance (running o
 
 **Troubleshooting Remote Connections:**
 - **Connection refused**: Verify server is running and accessible, check firewall rules
-- **SSL issues**: Bridge automatically accepts self-signed certificates
+- **SSL issues**: Certificate verification is enabled by default. Configure a trusted certificate or CA; self-signed support requires an explicit opt-in in the client configuration.
 - **Auth failed**: Verify API key is correctly set on both server and bridge
 - **No logs**: Bridge logs appear in Claude Desktop's console/stderr
 

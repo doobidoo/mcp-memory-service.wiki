@@ -1,5 +1,7 @@
 # Complete Feature List
 
+Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Current capabilities and integrations](https://github.com/doobidoo/mcp-memory-service/blob/main/README.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+
 This comprehensive guide showcases all major features of MCP Memory Service, organized by category. Each feature includes its introduction version, key capabilities, usage examples, and unique differentiators.
 
 **Quick Stats**: 34 major features | 173 releases over 10 months | 1,700+ memories in production | Zero database locks
@@ -348,7 +350,7 @@ export MCP_OAUTH_ISSUER="http://127.0.0.1:8888"
 
 **Configuration Examples**:
 ```json
-// Claude Desktop (~/.claude/config.json)
+// Claude Desktop (~/Library/Application Support/Claude/claude_desktop_config.json)
 {
   "mcpServers": {
     "memory": {

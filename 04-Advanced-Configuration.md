@@ -1,5 +1,7 @@
 # Advanced Configuration
 
+Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Configuration](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/mastery/configuration-guide.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+
 Comprehensive guide for advanced MCP Memory Service configuration, integration patterns, and best practices.
 
 ## Table of Contents

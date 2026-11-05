@@ -851,7 +851,7 @@ All components configured correctly when:
 
 This configuration has been tested and validated on:
 - macOS (Darwin 23.4.0)
-- Python 3.10+
+- Python 3.11+
 - Node.js 18+
 - MCP Memory Service v8.4.0
 

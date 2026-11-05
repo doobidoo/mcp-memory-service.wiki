@@ -340,7 +340,7 @@ Result: Complete coverage with zero gaps
 **Why This Matters for MCP Memory Service:**
 
 ##### Technical Complexity Demands Reliability
-- **4 Storage Backends**: sqlite-vec, chromadb, cloudflare, hybrid
+- **4 Storage Backends**: sqlite-vec, Milvus, Cloudflare, Hybrid (ChromaDB was removed; see the migration guide)
 - **Multiple Integration Patterns**: OAuth, dashboard, MCP protocol
 - **Performance-Critical Operations**: 25ms response requirements
 

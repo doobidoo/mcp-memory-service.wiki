@@ -1,5 +1,7 @@
 # Examples
 
+For current REST examples, start with the [agent integration guides](https://github.com/doobidoo/mcp-memory-service/tree/main/docs/agents) and the running server's `/api/docs`. Examples below include older client wrappers; use [the migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for MCP names removed in v11.
+
 Practical examples and code snippets for common MCP Memory Service use cases.
 
 ## Table of Contents

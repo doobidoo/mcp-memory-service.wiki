@@ -1,5 +1,7 @@
 # Development Reference
 
+Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Development and current MCP tool names](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+
 Comprehensive reference for developers using MCP Memory Service with Claude Code and other development tools.
 
 ## Table of Contents

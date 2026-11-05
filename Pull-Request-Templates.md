@@ -1,5 +1,7 @@
 # Pull Request Templates
 
+This is a historical ChromaDB-era PR example, not the current contribution template. ChromaDB is no longer a supported backend. Use [CONTRIBUTING.md](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md) and the [current PR template](https://github.com/doobidoo/mcp-memory-service/blob/main/.github/PULL_REQUEST_TEMPLATE.md).
+
 ## ChromaDB Optional Docker Optimization
 
 ### 🎯 **Overview**
@@ -129,9 +131,9 @@ After merge to develop:
 
 ### 🔗 **Related Documentation**
 
-- 📖 [Docker Optimization Guide](docs/docker-optimized-build.md)
-- 🏗️ [Installation Script Changes](scripts/installation/install.py#L1417)
-- 🗃️ [Storage Backend Configuration](README.md#storage-backends)
+- 📖 [Docker Optimization Guide](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/docker-optimized-build.md)
+- 🏗️ [Installation Script Changes](https://github.com/doobidoo/mcp-memory-service/blob/main/install.py)
+- 🗃️ [Storage Backend Configuration](https://github.com/doobidoo/mcp-memory-service/blob/main/README.md)
 
 ---
 

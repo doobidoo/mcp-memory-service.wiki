@@ -6,17 +6,34 @@
 
 ## Project Status
 
-**Current Version**: v11.15.0 (Production-ready, released 2026-10-03)
+**Current Version**: v12.6.0 (released 2026-11-05)
 **Architecture**: Dual-Service (MCP + HTTP Dashboard with OAuth 2.1)
-**Test Suite**: 3,543 tests collected
+**Validation**: See the [current CI runs](https://github.com/doobidoo/mcp-memory-service/actions); historical test totals below describe their release snapshots.
 **Platform Reach**: 14+ AI tools (Claude Desktop, Claude Code, Cursor, Gemini, ChatGPT, OpenCode, LangGraph, CrewAI, Aider, Continue, Zed, Cody, Windsurf, Raycast, etc.)
-**Community**: 1,967 stars · 330 forks · 25 open issues (September 2026)
+**Community**: See [GitHub](https://github.com/doobidoo/mcp-memory-service) for current activity and project statistics.
 
 > **Note**: For real-time development tracking, see [open issues](https://github.com/doobidoo/mcp-memory-service/issues), [milestones](https://github.com/doobidoo/mcp-memory-service/milestones) and [Discussions](https://github.com/doobidoo/mcp-memory-service/discussions).
 
 ---
 
-## ✅ Completed Milestones
+## Current release milestones
+
+### v12.6.0 (2026-11-05)
+
+- Entity-graph rebuilds with preview by default.
+- OAuth client listing and deletion from the CLI.
+- System-theme dashboard default, Russian language support and wider translation coverage.
+- HTTP MCP annotation, ping and graph-schema fixes; loopback Host/Origin validation.
+
+### v12.5.0 (2026-11-03)
+
+- Python 3.11+ minimum; Python 3.10 retired.
+- Delta-sync status in the dashboard and entity-tag include/exclude filters.
+- Opt-in belief embedding backfill and deduplication, with dry-run as the default.
+
+For all intervening v11.16-v12.4 changes and full release details, see the [changelog](https://github.com/doobidoo/mcp-memory-service/blob/main/CHANGELOG.md). Future work is tracked in [open issues](https://github.com/doobidoo/mcp-memory-service/issues) and [milestones](https://github.com/doobidoo/mcp-memory-service/milestones).
+
+## Historical completed milestones
 
 ### Phase 3: Lean Install, Knowledge Graph & Security Hardening (v11.0-v11.15 - June-October 2026)
 

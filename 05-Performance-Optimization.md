@@ -1,5 +1,7 @@
 # Performance Optimization
 
+Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Retrieval and response budgets](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/token-efficient-retrieval.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+
 Guide to optimizing MCP Memory Service for maximum performance and scalability.
 
 ## Table of Contents

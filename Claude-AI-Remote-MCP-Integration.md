@@ -1,6 +1,6 @@
 # Claude.ai Remote MCP Integration (HTTPS)
 
-Connect MCP Memory Service as a remote MCP server to **claude.ai** via HTTPS — giving Claude web access to all 12 memory tools directly in the browser.
+Connect MCP Memory Service as a remote MCP server to **claude.ai** via HTTPS — giving Claude web access to the unified memory tools directly in the browser.
 
 ---
 
@@ -10,7 +10,7 @@ Since 2025, claude.ai supports **remote MCP servers** via HTTPS. This means you 
 
 ### What This Enables
 
-- Use all 12 memory tools (`memory_store`, `memory_search`, etc.) directly in claude.ai conversations
+- Use the unified memory tools (`memory_store`, `memory_search`, etc.) directly in claude.ai conversations
 - Access your memories from any device with a browser
 - Team collaboration via shared memory server
 - No local installation required on client machines

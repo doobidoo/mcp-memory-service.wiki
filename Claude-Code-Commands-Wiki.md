@@ -1,5 +1,7 @@
 # Claude Code Commands - Complete Wiki Guide
 
+Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Current hook installation](https://github.com/doobidoo/mcp-memory-service/blob/main/claude-hooks/README.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+
 *This content is designed for the GitHub Wiki. Copy and paste sections as needed.*
 
 ---
@@ -36,7 +38,7 @@ claude /memory-health  # Test it works!
 
 ### Prerequisites
 - ✅ Claude Code CLI installed and working (`claude --version`)
-- ✅ Python 3.10+ with pip
+- ✅ Python 3.11+ with pip
 - ✅ Git for cloning the repository
 
 ### Method 1: Integrated Installation (Recommended)
@@ -78,7 +80,7 @@ ls ~/.claude/commands/memory-*.md
 ### Installation Options
 - `--skip-claude-commands-prompt` - Skip interactive prompts
 - `--install-claude-commands` - Force install commands
-- See [Installation Master Guide](../installation/master-guide.md) for all options
+- See [Installation Master Guide](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/setup-guide.md) for all options
 
 ---
 
@@ -990,7 +992,7 @@ claude /memory-search --tags "database,performance"
 - Each approach serves different use cases
 - No conflicts or data compatibility issues
 
-See the complete [Commands vs MCP Server Guide](../guides/commands-vs-mcp-server.md) for detailed comparison.
+See the complete [Commands vs MCP Server Guide](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/commands-vs-mcp-server.md) for detailed comparison.
 
 ---
 
@@ -1063,7 +1065,7 @@ claude /memory-health --fix-issues
 **Issue**: Installation fails or incomplete
 ```bash
 # Check prerequisites
-python --version  # Should be 3.10+
+python --version  # Should be 3.11+
 claude --version  # Should show Claude Code version
 
 # Clean installation
@@ -1130,11 +1132,11 @@ console.log('Session analyzer available:', typeof analyzeSession);
 
 ### Getting Help
 
-- 📖 [Full Documentation](../README.md)
+- 📖 [Full Documentation](https://github.com/doobidoo/mcp-memory-service/blob/main/README.md)
 - 🐛 [Report Issues](https://github.com/doobidoo/mcp-memory-service/issues)
 - 💬 [Discussions](https://github.com/doobidoo/mcp-memory-service/discussions)
 - 🔍 [Search Existing Issues](https://github.com/doobidoo/mcp-memory-service/issues?q=is%3Aissue)
-- 🔧 [Hooks Troubleshooting Guide](../guides/hooks-troubleshooting.md)
+- 🔧 [Hooks Troubleshooting Guide](https://github.com/doobidoo/mcp-memory-service/blob/main/claude-hooks/README.md)
 
 ---
 

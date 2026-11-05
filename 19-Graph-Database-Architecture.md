@@ -1,5 +1,7 @@
 # Graph Database Architecture for Memory Associations
 
+Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Entity extraction, filters and rebuilding](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/token-efficient-retrieval.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+
 **Status**: ✅ Production-Ready (v8.51.0+)
 **Difficulty**: Easy
 **Time to Migrate**: 10-15 minutes

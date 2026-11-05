@@ -1,5 +1,7 @@
 # Issue Templates
 
+This is a historical issue draft, not the current issue submission guide. Report problems through [GitHub Issues](https://github.com/doobidoo/mcp-memory-service/issues/new/choose) and follow [CONTRIBUTING.md](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md).
+
 ## Awareness Hooks MCP Configuration Detection
 
 ### 🎯 **Problem Description**
