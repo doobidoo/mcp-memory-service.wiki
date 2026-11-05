@@ -23,7 +23,7 @@ MCP Memory Service is a Model Context Protocol server that provides semantic mem
 - **Cloudflare**: Production-ready distributed storage for cloud/edge deployments
 
 ### How does semantic search work?
-MCP Memory Service uses sentence transformers to convert your content into vector embeddings. When you search, it finds semantically similar content, not just exact text matches. This means searching for "authentication issues" will also find memories about "login problems" or "JWT errors."
+MCP Memory Service converts your content into vector embeddings using local ONNX embeddings by default. Sentence Transformers is an optional alternative. When you search, it finds semantically similar content, not just exact text matches. This means searching for "authentication issues" will also find memories about "login problems" or "JWT errors."
 
 ### Can I use this with other AI tools besides Claude?
 Yes! MCP Memory Service implements the standard Model Context Protocol, so it works with any MCP-compatible client. It also provides REST APIs for custom integrations.
@@ -34,7 +34,7 @@ Yes. Data is stored locally by default (SQLite-vec backend), or in your chosen i
 ## Installation & Setup
 
 ### What are the system requirements?
-- **Python**: 3.11+ (with sentence-transformers support)
+- **Python**: 3.11+; Sentence Transformers and PyTorch are optional for the default ONNX installation
 - **Memory**: 2GB+ recommended for embedding models
 - **Disk Space**: Varies by usage (~1GB for 100K memories)
 - **OS**: Windows, macOS, Linux supported
@@ -70,10 +70,14 @@ export MCP_MEMORY_STORAGE_BACKEND=milvus  # Better for multi-client
 ## Performance & Scaling
 
 ### How fast are search queries?
-Performance varies by backend:
-- **SQLite-vec**: ~5ms average
-- **ChromaDB**: ~15ms average
-- **Cloudflare**: Network dependent
+Performance depends on the corpus, hardware, embedding model and query:
+
+- **SQLite-vec**: Local vector search; suitable for individual use
+- **Hybrid**: Reads from local SQLite-vec, with Cloudflare synchronization in the background
+- **Milvus**: Performance depends on the Milvus deployment and network
+- **Cloudflare**: Performance depends on network latency and the remote services
+
+See [Storage Backends](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/STORAGE_BACKENDS.md) for current backend configuration.
 
 ### How much memory does it use?
 - **Base service**: ~500MB
