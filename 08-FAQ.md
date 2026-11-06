@@ -1,277 +1,77 @@
 # Frequently Asked Questions
 
-Current setup note (v12.6.0, 2026-11-05). Python 3.11+ is required. [Current setup requirements](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/setup-guide.md) is maintained in the repository. Version-labelled examples and benchmarks below describe their original releases. Deprecated MCP tool aliases were removed in v11; use the [migration mapping](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/MIGRATION.md) for older examples.
+Reviewed 2026-11-06 against v12.6.0 and current GitHub main. Python 3.11+ is required.
 
-Common questions and answers about MCP Memory Service usage, configuration, and troubleshooting.
+## What does the service provide?
 
-## Table of Contents
-- [General Questions](#general-questions)
-- [Installation & Setup](#installation--setup)
-- [Performance & Scaling](#performance--scaling)
-- [Claude Code Integration](#claude-code-integration)
-- [Troubleshooting](#troubleshooting)
+Persistent semantic memory through MCP, REST, a CLI and a dashboard. It can store and retrieve memories, track graph relationships and run configurable consolidation. A stored memory or inferred relationship is not automatically a verified fact.
 
-## General Questions
+## Which backends are supported?
 
-### What is MCP Memory Service?
-MCP Memory Service is a Model Context Protocol server that provides semantic memory and persistent storage capabilities for AI assistants like Claude. It allows you to store, search, and retrieve information across conversations and sessions.
+| Backend | Role |
+|---|---|
+| SQLite-vec | Default local store; no cloud-storage credentials needed. |
+| Hybrid | Local SQLite-vec reads with background sync to Cloudflare or a self-hosted HTTP secondary. |
+| Milvus | Vector-database deployment for applications that need that infrastructure. |
+| Cloudflare | Remote storage using Cloudflare services. |
 
-### What storage backends are supported?
-- **SQLite-vec** (default, out-of-box): Fast, single-file database perfect for individual use
-- **Hybrid** (recommended for production): SQLite-vec for reads + Cloudflare background sync (requires Cloudflare credentials)
-- **Milvus**: Enterprise-grade vector database for multi-client team scenarios
-- **Cloudflare**: Production-ready distributed storage for cloud/edge deployments
+Choose from the [Storage Backends guide](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/STORAGE_BACKENDS.md). A backend choice alone does not configure its credentials, server or model compatibility.
 
-### How does semantic search work?
-MCP Memory Service converts your content into vector embeddings using local ONNX embeddings by default. Sentence Transformers is an optional alternative. When you search, it finds semantically similar content, not just exact text matches. This means searching for "authentication issues" will also find memories about "login problems" or "JWT errors."
+## What do I need to install?
 
-### Can I use this with other AI tools besides Claude?
-Yes! MCP Memory Service implements the standard Model Context Protocol, so it works with any MCP-compatible client. It also provides REST APIs for custom integrations.
+Python 3.11+ and the service package. ML dependencies depend on the selected features: local ONNX inference and source-model export have different requirements. A GPU is not required. Size RAM and disk for the corpus, models, indexes and expected concurrency rather than relying on a universal minimum.
 
-### Is my data secure?
-Yes. Data is stored locally by default (SQLite-vec backend), or in your chosen infrastructure (Milvus, Cloudflare). The service supports HTTPS, API key authentication, and you have full control over your data.
+See [Installation](01-Installation-Guide), [Quality System](14-Memory-Quality-System-Guide) and [ONNX Evaluation](15-ONNX-Quality-Evaluation).
 
-## Installation & Setup
+## How does semantic search differ from quality scoring?
 
-### What are the system requirements?
-- **Python**: 3.11+; Sentence Transformers and PyTorch are optional for the default ONNX installation
-- **Memory**: 2GB+ recommended for embedding models
-- **Disk Space**: Varies by usage (~1GB for 100K memories)
-- **OS**: Windows, macOS, Linux supported
+Semantic search compares embeddings for the query and stored memories. Quality weighting uses stored quality values; optional query-aware reranking evaluates candidate query/memory pairs. Human ratings are recorded separately from machine scores. These mechanisms are configurable and do not establish factual correctness.
 
-### Do I need GPU for good performance?
-No, but it helps. MCP Memory Service automatically detects and uses:
-- **CUDA** (NVIDIA GPUs)
-- **MPS** (Apple Silicon M1/M2)
-- **DirectML** (Windows GPU acceleration)
-- **CPU fallback** for systems without GPU support
+## Can I use clients other than Claude?
 
-### How do I migrate from one backend to another?
+Yes. MCP clients use stdio or a supported authenticated `/mcp` endpoint. REST clients use `/api/...`. OpenCode and Codex hooks have their own installation steps; they do not appear automatically merely because the Python package is installed. See [Integration](03-Integration-Guide).
+
+## How do I start the dashboard?
+
+For local development:
+
 ```bash
-# Export from current backend
-python scripts/export_memories.py --format json > backup.json
-
-# Switch backend in config
-export MCP_MEMORY_STORAGE_BACKEND=sqlite_vec
-
-# Import to new backend
-python scripts/import_memories.py --file backup.json
+MCP_ALLOW_ANONYMOUS_ACCESS=true memory server --http
 ```
 
-### Can I run this on a server for team access?
-Yes! Enable the HTTP server and configure for multi-client access:
+Open `http://127.0.0.1:8000`; the REST reference is at `/api/docs`. The anonymous example is for local use. Shared deployments need authentication and trusted HTTPS, configured through the [production](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/deployment/production-guide.md) or [remote setup](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/remote-mcp-setup.md) guide.
+
+## Does my data leave the machine?
+
+It depends on your configuration. Local storage and inference can keep memory content on-host. Cloud storage, remote embedding endpoints, remote quality providers, synchronization and optional LLM features can send data elsewhere. Check each feature's endpoint and fallback settings. Local model provisioning may still download artifacts before offline use.
+
+## How fast is it, and how much memory does it use?
+
+Both depend on the corpus, filters, backend, models, cold/warm state and concurrency. Measure end-to-end latency and useful results on your workload. See [Performance Optimization](05-Performance-Optimization); historical millisecond figures are not universal guarantees.
+
+## How do I export or import memories?
+
+Use current repository scripts, from a checkout with its environment installed:
+
 ```bash
-export MCP_HTTP_ENABLED=true
-export MCP_HTTPS_ENABLED=true
-export MCP_HTTP_PORT=8443
-export MCP_MEMORY_STORAGE_BACKEND=milvus  # Better for multi-client
+python scripts/sync/export_memories.py --help
+python scripts/sync/import_memories.py --help
 ```
 
-## Performance & Scaling
+Inspect the supported options before choosing paths or writing data. These scripts operate on local SQLite-vec data; do not assume they export every graph, belief, OAuth or deployment setting. Keep a database/deployment backup appropriate to the backend and verify the result. See [Migration](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/migration.md).
 
-### How fast are search queries?
-Performance depends on the corpus, hardware, embedding model and query:
+## Why is context missing or search empty?
 
-- **SQLite-vec**: Local vector search; suitable for individual use
-- **Hybrid**: Reads from local SQLite-vec, with Cloudflare synchronization in the background
-- **Milvus**: Performance depends on the Milvus deployment and network
-- **Cloudflare**: Performance depends on network latency and the remote services
+Check service reachability, client installation, credentials, store selection, filters and whether matching memories exist. MCP uses `limit`, whereas REST search uses `n_results`. Inspect logs for embedding/model errors. See [Troubleshooting](07-TROUBLESHOOTING).
 
-See [Storage Backends](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/STORAGE_BACKENDS.md) for current backend configuration.
+## Does a low rating delete a memory?
 
-### How much memory does it use?
-- **Base service**: ~500MB
-- **Embedding models**: ~1GB
-- **Memory cache**: ~200MB per 1000 memories
-- **Total**: 2GB typical for active development use
+No. A human rating changes the effective quality score. Consolidation reads the separate machine-origin score for quality-based retention, with a compatibility fallback for older memories. Deletion depends on the actual maintenance/consolidation operation and its configuration, not one down-vote. See [Quality System](14-Memory-Quality-System-Guide).
 
-### Can I limit resource usage?
-Yes, configure resource limits:
-```bash
-export MCP_MAX_MEMORY_MB=2048
-export MCP_MAX_CONCURRENT_OPERATIONS=10
-export MCP_EMBEDDING_BATCH_SIZE=50
-```
+## How do I install and test hooks?
 
-### How do I handle large numbers of memories?
-- Use appropriate result limits in searches
-- Implement memory cleanup routines
-- Consider database partitioning for >1M memories
-- Monitor performance with built-in metrics
+Choose the [Claude Code plugin](https://github.com/doobidoo/mcp-memory-service/blob/main/claude-hooks/PLUGIN.md) or the [legacy hooks installer](https://github.com/doobidoo/mcp-memory-service/blob/main/claude-hooks/README.md). Follow that installation's checks. The old `claude-hooks/test-hooks.js` path is not a current test command. See [Quality Hooks Integration](17-Quality-Hooks-Integration).
 
-## Claude Code Integration
+## Where should I report a problem?
 
-### How do I install Claude Code hooks?
-1. Download the hook system from the MCP Memory Service repository
-2. Configure `claude-hooks/config.json` with your settings
-3. Test with `node test-hooks.js`
-4. Start using Claude Code normally
-
-### Why isn't my context loading automatically?
-Check these common issues:
-- Memory service not running: `curl -k https://localhost:8443/api/health`
-- Hook configuration error: Check `claude-hooks/config.json`
-- Project not detected: Verify git repository and package files
-- No memories found: Check if you have relevant memories stored
-
-### How does the memory scoring algorithm work?
-The algorithm uses four factors:
-- **Time decay** (25%): Recent memories weighted higher
-- **Tag relevance** (35%): Project and technology tag matches
-- **Content relevance** (15%): Semantic similarity to current context
-- **Conversation relevance** (25%): Related to ongoing conversation
-
-### Can I customize which memories are loaded?
-Yes! Configure in `claude-hooks/config.json`:
-```json
-{
-  "memoryService": {
-    "maxMemoriesPerSession": 8,
-    "minRelevanceScore": 0.3
-  },
-  "memoryScoring": {
-    "weights": {
-      "timeDecay": 0.25,
-      "tagRelevance": 0.35,
-      "contentRelevance": 0.15,
-      "conversationRelevance": 0.25
-    }
-  }
-}
-```
-
-## Troubleshooting
-
-### The service won't start
-**Common causes:**
-1. **Port conflict**: Check if port 8443 is in use
-   ```bash
-   netstat -tlnp | grep 8443
-   ```
-2. **Missing dependencies**: Reinstall with `python install.py`
-3. **Python version**: Requires Python 3.11+
-   ```bash
-   python --version
-   ```
-4. **Disk space**: Ensure sufficient space for models and data
-
-### Search returns no results
-**Troubleshooting steps:**
-1. **Check if memories exist**:
-   ```bash
-   curl -k "https://localhost:8443/api/memories/count"
-   ```
-2. **Try exact text search**: Use quotes for exact matching
-3. **Check tag search**: `search_by_tags(["your-tag"])`
-4. **Verify embedding model**: Check if sentence transformers loaded correctly
-
-### "Database is locked" error
-This typically happens with SQLite-vec under high load:
-```bash
-# Enable WAL mode for better concurrent access
-sqlite3 your_db.db "PRAGMA journal_mode=WAL;"
-
-# Check for hanging connections
-lsof | grep your_db.db
-
-# Restart service if needed
-systemctl restart mcp-memory-service
-```
-
-### Memory usage keeps growing
-**Solutions:**
-1. **Reduce cache sizes**:
-   ```bash
-   export MCP_EMBEDDING_CACHE_SIZE=500
-   export MCP_QUERY_CACHE_SIZE=50
-   ```
-2. **Enable garbage collection**:
-   ```python
-   import gc
-   gc.collect()  # Add to periodic maintenance
-   ```
-3. **Implement memory cleanup**:
-   ```bash
-   # Remove old temporary memories
-   python scripts/cleanup_memories.py --older-than 30 --tag temporary
-   ```
-
-### Claude Code hooks not working
-**Debug checklist:**
-1. **Verify hook installation**:
-   ```bash
-   node claude-hooks/test-hooks.js
-   ```
-2. **Check Claude Code CLI version**:
-   ```bash
-   claude --version  # Should be recent version
-   ```
-3. **Test memory service connection**:
-   ```bash
-   curl -k https://localhost:8443/api/health
-   ```
-4. **Enable debug logging**:
-   ```json
-   {
-     "logging": {
-       "level": "debug",
-       "enableDebug": true,
-       "logToFile": true
-     }
-   }
-   ```
-
-### Performance is slow
-**Optimization steps:**
-1. **Check backend choice**: SQLite-vec is fastest for single users
-2. **Optimize search queries**: Use specific terms, not vague searches
-3. **Limit result sizes**: Don't retrieve more than you need
-4. **Enable hardware acceleration**: GPU/MPS if available
-5. **Monitor resource usage**:
-   ```bash
-   htop  # Check CPU and memory usage
-   iotop  # Check disk I/O
-   ```
-
-### Can't connect to remote instance
-**Network troubleshooting:**
-1. **Check firewall**: Ensure port 8443 is open
-2. **Verify HTTPS certificates**: Use `-k` flag for self-signed
-3. **Test connectivity**:
-   ```bash
-   telnet your-server 8443
-   ```
-4. **Check DNS resolution**:
-   ```bash
-   nslookup your-server
-   ```
-
-### Import/Export issues
-**Common solutions:**
-1. **JSON format validation**:
-   ```bash
-   python -m json.tool < export.json
-   ```
-2. **Check file permissions**: Ensure read/write access
-3. **Memory limits**: Large imports may need increased memory
-4. **Backup before import**: Always backup existing data
-
-### Getting help
-If you're still having issues:
-1. Check the [Troubleshooting Guide](./07-TROUBLESHOOTING)
-2. Search existing [GitHub issues](https://github.com/doobidoo/mcp-memory-service/issues)
-3. Create a new issue with:
-   - Operating system and Python version
-   - Configuration files (remove sensitive data)
-   - Error logs and stack traces
-   - Steps to reproduce the problem
-
-### Best practices to avoid issues
-1. **Regular maintenance**: Weekly cleanup and optimization
-2. **Monitor resources**: Keep an eye on memory and disk usage
-3. **Backup data**: Regular exports of important memories
-4. **Update regularly**: Keep service and dependencies updated
-5. **Use appropriate backends**: Choose based on your use case
----
-
-**[MCP Memory Service](https://github.com/doobidoo/mcp-memory-service)** • [🏠 Home](./Home) • [📚 Docs](./01-Installation-Guide) • [🔧 Troubleshooting](./07-TROUBLESHOOTING) • [💬 Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) • [⭐ Star](https://github.com/doobidoo/mcp-memory-service)
+Search [GitHub Issues](https://github.com/doobidoo/mcp-memory-service/issues) and include a reproducible example, service/client versions, backend and sanitized logs. Use [Discussions](https://github.com/doobidoo/mcp-memory-service/discussions) for design questions. Earlier FAQ answers are in the [page history](https://github.com/doobidoo/mcp-memory-service/wiki/08-FAQ/_history).
