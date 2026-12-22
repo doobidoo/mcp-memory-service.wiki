@@ -1,55 +1,63 @@
 # Development Roadmap
 
-**Last reviewed:** 2026-11-06 · **Latest release:** [v12.6.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.6.0) (2026-11-05)
+**Reviewed 22 December 2026** · Latest release [v13.6.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.6.0) (19 December) · [Changes since release](https://github.com/doobidoo/mcp-memory-service/compare/v13.6.0...main)
 
-This page summarizes current work, the next priorities and proposals still under discussion. It is not a release schedule. Priorities can change as fixes, reviews and design decisions land; a closed issue alone does not establish that a feature has shipped.
+The year-end target is v14 with a smaller default tool list. For Q1 2027, I propose we focus on data integrity, store isolation and client compatibility after the switch.
 
 [Home](Home) · [Setup](01-Installation-Guide) · [Open issues](https://github.com/doobidoo/mcp-memory-service/issues) · [Open pull requests](https://github.com/doobidoo/mcp-memory-service/pulls) · [Releases](https://github.com/doobidoo/mcp-memory-service/releases)
 
-## In progress
+## December 2026 · v14 release decision
 
-These changes have open, non-draft pull requests as of the review date. They are not part of a release until merged and published.
+The [community announcement](https://discord.com/channels/872122924180590643/872122924180590645/1583826006160965632) set **22 December 2026** as a tentative release target. Before approving the switch, review Discord and GitHub feedback, CI and code reviews for both profiles. Check retrieval by hash, session saving and distillation previews across clients and models.
 
-| Work | Intended result | Status and next step |
-|---|---|---|
-| Consistent deletion of untagged memories | Dashboard bulk deletion uses the storage layer so graph cleanup, citation retraction and sync events follow the normal delete path. | [Issue #1870](https://github.com/doobidoo/mcp-memory-service/issues/1870), [PR #1871](https://github.com/doobidoo/mcp-memory-service/pull/1871) open; review and validate the cleanup behavior. |
-| Dashboard credential connection test | The Credentials tab's Test Connection button sends its request with the expected method and data. | [Issue #1839](https://github.com/doobidoo/mcp-memory-service/issues/1839), [PR #1841](https://github.com/doobidoo/mcp-memory-service/pull/1841) open; review the request and result handling. |
+With v14, the planned default is `core`. Local clients will see 12 tools instead of 29, remote clients 11 instead of 27. To keep the existing list, set `MCP_MEMORY_TOOL_PROFILE=full` before upgrading. Stored memories need no migration. You can try [the profiles on v13.5 and later](https://github.com/doobidoo/mcp-memory-service/blob/v13.5.0/docs/mastery/configuration-guide.md#mcp-tool-profiles).
 
-## Next priorities
+## Q1 2027 proposal
 
-These are open work areas, not promised release contents. An assignment records responsibility; it does not by itself mean implementation is under way. The linked issues carry the current scope, dependencies and acceptance criteria.
+### First, keep data intact and stores separate
 
-| Priority | Outcome | Tracking and next step |
-|---|---|---|
-| Store isolation | Store-restricted credentials can use supported hash, search, graph and resource operations without reading another partition. Existing fail-closed guards remain until their replacements enforce the same boundary. | [#1683](https://github.com/doobidoo/mcp-memory-service/issues/1683): finish scoped search fallbacks [#1876](https://github.com/doobidoo/mcp-memory-service/issues/1876) and backend hash lookups [#1878](https://github.com/doobidoo/mcp-memory-service/issues/1878), [#1879](https://github.com/doobidoo/mcp-memory-service/issues/1879); then complete graph/resource partitioning [#1880](https://github.com/doobidoo/mcp-memory-service/issues/1880) after its prerequisites. |
-| Relationship correctness | Entity linking preserves contradiction edges, and inferred relationship labels have evidence beyond a pair of memory types. | Fix edge replacement [#1874](https://github.com/doobidoo/mcp-memory-service/issues/1874). Review threshold correctness [#1457](https://github.com/doobidoo/mcp-memory-service/issues/1457) and the proposed typed-edge default [#1883](https://github.com/doobidoo/mcp-memory-service/issues/1883). Judgment and NLI work continue separately in [#1460](https://github.com/doobidoo/mcp-memory-service/issues/1460) and [#1848](https://github.com/doobidoo/mcp-memory-service/issues/1848). |
-| Sync and concurrent-write correctness | Metadata survives concurrent access tracking; revived memories and downstream sync copies reflect the intended state. | Address metadata overwrite [#1464](https://github.com/doobidoo/mcp-memory-service/issues/1464), stale metadata after revival [#1565](https://github.com/doobidoo/mcp-memory-service/issues/1565), and forwarding applied delta-sync events to a hybrid hub's secondary [#1506](https://github.com/doobidoo/mcp-memory-service/issues/1506). |
-| Dashboard usability | Remaining translations, provider configuration and graph navigation work consistently. | Finish the localization tracker [#1806](https://github.com/doobidoo/mcp-memory-service/issues/1806), OpenAI-compatible quality-provider settings [#1668](https://github.com/doobidoo/mcp-memory-service/issues/1668), and graph focus/filter/navigation improvements [#1855](https://github.com/doobidoo/mcp-memory-service/issues/1855). |
-| Maintenance and integration | Reduce unnecessary CI runs, continue logging hardening, and resolve embedding-backend limitations. | Follow the scoped work in [#1514](https://github.com/doobidoo/mcp-memory-service/issues/1514), [#1146](https://github.com/doobidoo/mcp-memory-service/issues/1146) and [#1113](https://github.com/doobidoo/mcp-memory-service/issues/1113). |
-
-## Under discussion
-
-These proposals need design decisions or narrower implementation scopes. Listing them here does not commit the project to a release or deadline.
-
-| Proposal | Decision or next increment | Discussion |
-|---|---|---|
-| Pluggable harvest ingestion and design extraction | Keep the per-agent ingestion refactor separate from extractor changes; measure coverage and preserve compatibility before expanding extraction. | [Tracking #1481](https://github.com/doobidoo/mcp-memory-service/issues/1481), [design-extraction RFC #1346](https://github.com/doobidoo/mcp-memory-service/issues/1346), [Discussion #1393](https://github.com/doobidoo/mcp-memory-service/discussions/1393). |
-| Evidence-backed remedy relationships | Define what context and source evidence support a candidate remedy relationship before treating it as established knowledge. | [RFC #1580](https://github.com/doobidoo/mcp-memory-service/issues/1580). |
-| Evaluation and background enrichment | Agree on the evaluator, review gate and operator controls; distinguish enrichment of captured memories from extraction of missing session content. | [Beacon loop #1287](https://github.com/doobidoo/mcp-memory-service/discussions/1287), [enrichment trilogy #1286](https://github.com/doobidoo/mcp-memory-service/discussions/1286). |
-| Cross-agent conflict resolution | Build on existing agent identity while defining how conflicting evidence from different agents is reviewed and resolved. | [Discussion #1285](https://github.com/doobidoo/mcp-memory-service/discussions/1285). |
-| Entity-map export | Define and review a Markdown-vault export with one page per entity, links between entities and source hashes. | [#1856](https://github.com/doobidoo/mcp-memory-service/issues/1856). |
-| Linked-data interoperability | Evaluate the optional YAML-LD/RDF/SHACL layer and its compatibility cost before committing to an implementation. | [#1094](https://github.com/doobidoo/mcp-memory-service/issues/1094). |
-
-## Recently shipped
-
-These milestones are supported by published release notes. This is a short orientation list; the [changelog](https://github.com/doobidoo/mcp-memory-service/blob/main/CHANGELOG.md) contains the full history and contributor credits.
-
-| Release | Milestone |
+| Work | What would close it |
 |---|---|
-| [v12.6.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.6.0) | Preview/apply rebuilds of existing entity graphs; OAuth client listing and deletion; system-theme dashboard default and wider translation coverage; HTTP MCP protocol and local transport hardening. |
-| [v12.5.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.5.0) | Python 3.11+ minimum, dashboard delta-sync status, entity-tag include/exclude filters, and opt-in belief embedding backfill and deduplication with dry-run as the default. |
-| [v12.0.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.0.0) | Self-hosted HTTP sync secondary, separately configured delta event-log sync, concentric-ring graph navigation, and explicit operator permission for search summaries. |
-| [v11.15.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v11.15.0) | HTTP store scoping, Milvus storage/graph parity, Cloudflare recall improvements, and retention/decay fixes. Subsequent store-isolation work is tracked above. |
+| Imports ([#2319](https://github.com/doobidoo/mcp-memory-service/issues/2319), open [PR #2320](https://github.com/doobidoo/mcp-memory-service/pull/2320)) | Check CSV and JSON with zero and small overlaps. Keep the last short value exactly once when no other chunk covers it. Run the checks alongside the chunk settings change in [PR #2299](https://github.com/doobidoo/mcp-memory-service/pull/2299). |
+| Deletes across nodes ([#2315](https://github.com/doobidoo/mcp-memory-service/issues/2315), [#1506](https://github.com/doobidoo/mcp-memory-service/issues/1506)) | Verify that single-tag and multi-tag deletes reach a second node and stay deleted on replay. Separately, repeat a spoke delete on a live hub running [v13.2.2](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.2.2) or later. Check that drift reconciliation leaves the row deleted and the tombstone reaches D1. |
+| Store isolation ([#1880](https://github.com/doobidoo/mcp-memory-service/issues/1880)) | Add an explicit store selector to `resources/read`. Test that restricted credentials see only granted data. Cover `find_connected`, `shortest_path` and `get_subgraph` with a path through a second store. That path must never affect results or ranking in `memory_explore` or `memory_detail`. Keep guards until each replacement passes. |
+| Tag discovery ([#2316](https://github.com/doobidoo/mcp-memory-service/issues/2316)) | Check that `memory://tags` and per-tag resources agree with stored tags on SQLite-vec and hybrid. Include empty stores and check visibility with restricted credentials against [#1880](https://github.com/doobidoo/mcp-memory-service/issues/1880). |
+
+### Follow up on client compatibility and startup
+
+- **After v14 ships.** Track client reports of missing tools or incorrect calls, reproduce them with both profiles and add regression cases. Document when clients need the `full` override.
+- **Startup ([#2242](https://github.com/doobidoo/mcp-memory-service/issues/2242)).** Measure cold stdio startup through the first tool listing, then time the first search separately. Verify whether deferring optional model imports moves the wait to first use.
+- **SDK 2.x ([discussion #2146](https://github.com/doobidoo/mcp-memory-service/discussions/2146), [#2157](https://github.com/doobidoo/mcp-memory-service/issues/2157)).** Check client compatibility and actual Skills support before scheduling a migration. Evaluate it independently of tool profiles.
+
+### If capacity permits, test retrieval quality
+
+Use the replay fixture in [PR #2303](https://github.com/doobidoo/mcp-memory-service/pull/2303) to check ranking logic for [#2301](https://github.com/doobidoo/mcp-memory-service/issues/2301). Then run real searches with a fixed model, tokenizer, candidate budget and paraphrase set. Report how often the first five hits contain **both** the cause and the test plan, alongside single-question accuracy and latency. Decide whether to expand the experiment after comparing against hybrid search ([discussion #2283](https://github.com/doobidoo/mcp-memory-service/discussions/2283)).
+
+For contradiction handling ([#1460](https://github.com/doobidoo/mcp-memory-service/issues/1460), [#1848](https://github.com/doobidoo/mcp-memory-service/issues/1848)), settle the label split first. Evaluate on held-out pairs and count both recovered updates and memories retired incorrectly. Keep automatic replacement on hold pending that review.
+
+## Current work
+
+**Open for review.** [PR #2320](https://github.com/doobidoo/mcp-memory-service/pull/2320) addresses the import issue above. [PR #2314](https://github.com/doobidoo/mcp-memory-service/pull/2314) addresses the dashboard version badge after a language switch ([#2258](https://github.com/doobidoo/mcp-memory-service/issues/2258)). Check navigation icons separately ([#2219](https://github.com/doobidoo/mcp-memory-service/issues/2219)).
+
+**Merged since v13.6.0.** The dashboard can jump to a node in 2D and 3D ([PR #2307](https://github.com/doobidoo/mcp-memory-service/pull/2307), [#1855](https://github.com/doobidoo/mcp-memory-service/issues/1855)). Callers can record evidence on a `fixes` edge and supply context when exploring remedies ([PR #2309](https://github.com/doobidoo/mcp-memory-service/pull/2309), [#1580](https://github.com/doobidoo/mcp-memory-service/issues/1580)). The adaptive retrieval benchmark gained a fixture and deterministic replay ([PR #2303](https://github.com/doobidoo/mcp-memory-service/pull/2303), [#2301](https://github.com/doobidoo/mcp-memory-service/issues/2301)). Check the next release notes before marking these as shipped.
+
+## What changed since the November review
+
+Of the 26 issues linked on 6 November, 15 are closed and 11 remain open. Some open issues cover only the final checks or a later phase.
+
+| Release or record | Outcome |
+|---|---|
+| [v12.7.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.7.0) | Untagged deletion uses the SQLite storage path ([#1870](https://github.com/doobidoo/mcp-memory-service/issues/1870)). Credential testing and saving work again ([#1839](https://github.com/doobidoo/mcp-memory-service/issues/1839)). Entity links preserve contradictions ([#1874](https://github.com/doobidoo/mcp-memory-service/issues/1874)). Typed inference thresholds were corrected ([#1457](https://github.com/doobidoo/mcp-memory-service/issues/1457)) and inferred typed labels became opt-in ([#1883](https://github.com/doobidoo/mcp-memory-service/issues/1883)). Search fallbacks stay in the selected store ([#1876](https://github.com/doobidoo/mcp-memory-service/issues/1876)). |
+| [v12.8.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.8.0) and [v12.9.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.9.0) | Cloudflare, remote HTTP and Milvus gained scoped hash operations ([#1878](https://github.com/doobidoo/mcp-memory-service/issues/1878), [#1879](https://github.com/doobidoo/mcp-memory-service/issues/1879)). Access tracking preserves concurrent metadata edits ([#1464](https://github.com/doobidoo/mcp-memory-service/issues/1464)), and delta sync restores recreated fields before later edits ([#1565](https://github.com/doobidoo/mcp-memory-service/issues/1565)). Markdown vault export shipped ([#1856](https://github.com/doobidoo/mcp-memory-service/issues/1856)). The ONNX-backed classifier shipped separately from the pending decision in [#1848](https://github.com/doobidoo/mcp-memory-service/issues/1848). |
+| Dashboard and CI | The translation tracker closed ([#1806](https://github.com/doobidoo/mcp-memory-service/issues/1806)), with catalog checks in [v12.8.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.8.0). The OpenAI-compatible quality provider reached dashboard settings in [v12.11.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.11.0) ([#1668](https://github.com/doobidoo/mcp-memory-service/issues/1668)). Site-only CI skips were verified on GitHub ([#1514](https://github.com/doobidoo/mcp-memory-service/issues/1514)). |
+| [v13.0.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.0.0) through [v13.2.2](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.2.2) | Five tools moved to the `memory_*` prefix. Scoped entity reads and hash operations landed ([#1683](https://github.com/doobidoo/mcp-memory-service/issues/1683)), with traversal and resources still tracked in [#1880](https://github.com/doobidoo/mcp-memory-service/issues/1880). Hybrid forwarding shipped in [v13.1.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.1.0), followed by echo and delete-race fixes in [v13.2.1](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.2.1) and [v13.2.2](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.2.2) ([#1506](https://github.com/doobidoo/mcp-memory-service/issues/1506)). |
+| [v13.4.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.4.0) through v13.6.0 | Graph relationship filters shipped ([#1855](https://github.com/doobidoo/mcp-memory-service/issues/1855)). [v13.5.0](https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.5.0) introduced opt-in `core` and `minimal` profiles with `full` still the default. v13.6.0 fixed the dashboard document viewer, added a forgetting preview and restored semantic search on fresh ONNX installations. |
+
+## Other open work
+
+- Continue the logging guard rollout ([#1146](https://github.com/doobidoo/mcp-memory-service/issues/1146)). For external embeddings on Cloudflare and hybrid ([#1113](https://github.com/doobidoo/mcp-memory-service/issues/1113)), agree how existing stores identify their embedding model before switching providers.
+- Keep per-agent harvest rules ([#1481](https://github.com/doobidoo/mcp-memory-service/issues/1481), [discussion #1393](https://github.com/doobidoo/mcp-memory-service/discussions/1393)) separate from design extraction ([#1346](https://github.com/doobidoo/mcp-memory-service/issues/1346)).
+- Review valid-time queries ([#2293](https://github.com/doobidoo/mcp-memory-service/issues/2293)), job claims ([#2269](https://github.com/doobidoo/mcp-memory-service/issues/2269)) and linked data ([#1094](https://github.com/doobidoo/mcp-memory-service/issues/1094)) as proposals. Earlier discussions on [agent conflicts](https://github.com/doobidoo/mcp-memory-service/discussions/1285), [background enrichment](https://github.com/doobidoo/mcp-memory-service/discussions/1286) and [evaluation](https://github.com/doobidoo/mcp-memory-service/discussions/1287) remain open.
 
 Earlier milestone summaries remain available in this page's [revision history](https://github.com/doobidoo/mcp-memory-service/wiki/13-Development-Roadmap/_history).
 
@@ -64,7 +72,13 @@ Earlier milestone summaries remain available in this page's [revision history](h
 
 Use [CONTRIBUTING.md](https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md) before taking an issue. Check existing claims and pull requests; follow the issue's claim and assignment process before implementation. Documentation of a work item here does not assign it.
 
-Review this page after releases and when a tracked item's status changes. Move shipped work out of the active lists only after checking the relevant release notes; update the review date when the remaining scope has been checked. The issue and PR links are the source of truth between reviews.
+### Review cycle
+
+- **When a target is announced**, link the public source and record the date, whether it is tentative or confirmed, and what remains to be checked. If the date passes, record the decision or mark it pending.
+- **After each release**, compare the release notes with the items above. Move delivered work to the release summary and keep any remaining acceptance checks visible. A merge or a closed issue alone does not establish that a feature shipped.
+- **On 15 March, June, September and December**, review the quarter so far and propose up to three priorities for the next one. For each, state the outcome, dependencies and acceptance checks. Identify what will wait. Check changes since the review before the quarter starts.
+
+The next review is **15 March 2027** for Q2. The maintainer reviews the proposal before publication. Between reviews, follow the linked issues, pull requests and release notes.
 
 - [Open issues](https://github.com/doobidoo/mcp-memory-service/issues)
 - [Pull requests](https://github.com/doobidoo/mcp-memory-service/pulls)
